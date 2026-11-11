@@ -1,8 +1,40 @@
-"""Xep hang lai bang Cross-encoder ms-marco-TinyBERT.
+"""Xep hang lai bang Cross-encoder (ms-marco-TinyBERT).
+
+Khac biet voi truy xuat hai thap: truy xuat nhung truy van va tai lieu rieng roi
+so sanh, con Cross-encoder doc CA CAP cung luc nen bat duoc quan he tinh te hon.
+Doi lai no cham, nen chi chay tren danh sach da rut gon (probe_depth).
+
+Cau hinh C0 tat khau nay. Hieu so C' tru C0 chinh la dong gop cua Cross-encoder.
 """
+TEN_MO_HINH = "cross-encoder/ms-marco-TinyBERT-L-2-v2"
+DAI_TOI_DA = 2000
+
+_mo_hinh = None
 
 
-def xep_lai(truy_van, ung_vien):
-    raise NotImplementedError(
-        "Chua viet. Xem muc 7.2 ke hoach de biet khau nay thuoc tuan nao."
-    )
+def _nap():
+    global _mo_hinh
+    if _mo_hinh is None:
+        try:
+            from sentence_transformers import CrossEncoder
+        except ImportError:
+            raise SystemExit(
+                "Thieu sentence-transformers cho khau xep hang lai.\n"
+                "    pip install sentence-transformers\n"
+                "Hoac do voi cau hinh C0 (rerank: false) de bo qua khau nay.")
+        _mo_hinh = CrossEncoder(TEN_MO_HINH)
+    return _mo_hinh
+
+
+def xep_lai(truy_van, cac_muc, chi_so):
+    """cac_muc: danh sach muc kho (co 'van_ban'); chi_so: chi so goc tuong ung.
+
+    Tra ve chi_so da sap xep lai theo diem Cross-encoder giam dan.
+    """
+    if not cac_muc:
+        return []
+    m = _nap()
+    tv = truy_van[:DAI_TOI_DA]
+    cap = [(tv, muc["van_ban"][:DAI_TOI_DA]) for muc in cac_muc]
+    diem = m.predict(cap)
+    return [c for _, c in sorted(zip(diem, chi_so), key=lambda x: -x[0])]

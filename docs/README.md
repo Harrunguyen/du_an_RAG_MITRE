@@ -287,3 +287,48 @@ không nằm trong danh sách ứng viên.
 
 `doc_dac_trung()` đệm vào `data/kb/dac_trung_evtx.json`, tự bỏ đệm khi manifest
 đổi. Rút đặc trưng từ 266 tệp `.evtx` mất 2 phút 28; đọc từ đệm mất 0,2 giây.
+
+## 11/11/2026 — bộ lọc Tactic với n_tactics=2 đang làm hại, không giúp
+
+Chạy: `python -c "from src.measure import retrieval as r; r.so_sanh('dev', bo_rerank=True)"`
+
+Chỉ BM25, tắt xếp hạng lại, tập dev n=81, hit@8 ở mức Technique cha:
+
+| Cấu hình | hit@8 cha | chọn đúng Tactic |
+| --- | --- | --- |
+| B′ phẳng | **54,3%** (43,5–64,7) | — |
+| C′ phân cấp, n_tactics=2 | 35,8% (26,2–46,7) | 42,0% (31,8–52,8) |
+| C0 phân cấp, không rerank | 35,8% | 42,0% |
+
+McNemar chính xác theo cặp: phẳng hơn phân cấp ở 22 cửa sổ, kém ở 7, **p = 0,0081**.
+Bộ lọc Tactic ở mức n_tactics=2 làm giảm chất lượng truy xuất một cách có ý nghĩa
+thống kê.
+
+Nguyên nhân nhìn thấy được: bước chọn Tactic chỉ đúng 42,0% số lần. Hơn một nửa
+số cửa sổ bị loại mất Technique đúng ngay ở bước một, và không có đường quay lại.
+
+### Quét n_tactics
+
+| n_tactics | hit@8 cha | chọn đúng Tactic |
+| ---: | --- | --- |
+| 1 | 18,5% | 19,8% |
+| 2 *(đang cấu hình)* | 35,8% | 42,0% |
+| 3 | 42,0% | 53,1% |
+| 4 | 49,4% | 66,7% |
+| 5 | 53,1% | 76,5% |
+| 6 | 54,3% | 86,4% |
+| 8 | 58,0% | 90,1% |
+| 15 *(bằng không lọc)* | 54,3% | 100% |
+
+n_tactics=8 cho 58,0%, nhỉnh hơn phẳng 54,3%, nhưng McNemar **p = 0,5078** — chênh
+lệch đó là nhiễu. Nói cách khác: lọc chặt thì hại, lọc lỏng thì vô ích.
+
+Một phép kiểm tra tính nhất quán: n_tactics=15 (giữ cả 15 Tactic, tức không lọc
+gì) cho đúng 54,3%, trùng khít cấu hình phẳng. Khung đo hoạt động đúng như mô tả.
+
+### Giới hạn của kết luận này
+
+Toàn bộ số trên dùng **BM25 để chọn Tactic**. Nhúng vector có thể làm bước chọn
+Tactic tốt hơn, và khi đó điểm tối ưu của n_tactics sẽ khác. **Chưa đổi
+`configs/C.yaml`**: phải chạy lại phép quét này sau khi có vector rồi mới chốt.
+Nhưng n_tactics=2 như hiện nay thì đã rõ là không bảo vệ được.

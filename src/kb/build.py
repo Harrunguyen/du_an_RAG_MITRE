@@ -15,6 +15,7 @@ import sys
 from .. import attack, paths
 
 DICH = paths.DATA / "kb" / "attack_passages.jsonl"
+DICH_TACTIC = paths.DATA / "kb" / "attack_tactics.jsonl"
 
 
 def doan_van(muc, mo_ta, phat_hien, nen_tang, nguon_du_lieu, ten_tactic):
@@ -82,7 +83,53 @@ def dung(in_ra=True):
         print("  trong do %d sub-technique" % sum(1 for d in ra if d["la_sub"]))
         print("  do dai doan: trung vi %d, nho nhat %d, lon nhat %d ky tu"
               % (dai[len(dai) // 2], dai[0], dai[-1]))
+    dung_tactic(ra, du_lieu, ten_tactic, in_ra)
     return ra
+
+
+def dung_tactic(ra_technique, du_lieu, ten_tactic, in_ra=True):
+    """Moi Tactic mot doan: ten, mo ta, va ten cac Technique thuoc no.
+
+    Dung cho che do truy xuat phan cap: buoc dau chon n_tactics Tactic, buoc sau
+    chi do trong so Technique thuoc cac Tactic do.
+    """
+    mo_ta = {}
+    for o in du_lieu["objects"]:
+        if o.get("type") == "x-mitre-tactic":
+            for ref in o.get("external_references", []):
+                if ref.get("source_name") == "mitre-attack":
+                    mo_ta[ref["external_id"]] = (o.get("description") or "").strip()
+
+    thuoc = {}
+    for d in ra_technique:
+        for t in d["tactics"]:
+            thuoc.setdefault(t, []).append(d["ten"])
+
+    ra = []
+    for ta in sorted(mo_ta):
+        ten = ten_tactic.get(ta, "")
+        phan = ["%s: %s" % (ta, ten)]
+        if mo_ta[ta]:
+            phan.append("Mo ta: %s" % mo_ta[ta])
+        if thuoc.get(ta):
+            phan.append("Ky thuat thuoc Tactic nay: %s" % ", ".join(sorted(thuoc[ta])))
+        ra.append({"ma": ta, "ten": ten, "van_ban": "\n".join(phan),
+                   "so_technique": len(thuoc.get(ta, []))})
+
+    DICH_TACTIC.parent.mkdir(parents=True, exist_ok=True)
+    with open(DICH_TACTIC, "w", encoding="utf-8") as f:
+        for d in ra:
+            f.write(json.dumps(d, ensure_ascii=False) + "\n")
+    if in_ra:
+        print("Da ghi %d Tactic vao %s" % (len(ra), DICH_TACTIC))
+    return ra
+
+
+def nap_tactic():
+    if not DICH_TACTIC.exists():
+        raise SystemExit("Chua co %s. Chay: python -m src.kb.build" % DICH_TACTIC)
+    with open(DICH_TACTIC, encoding="utf-8") as f:
+        return [json.loads(d) for d in f if d.strip()]
 
 
 def nap():
