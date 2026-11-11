@@ -1,0 +1,14 @@
+# Bo du lieu EVTX da ghim. Manifest labels/manifest_evtx.csv tham chieu vao day.
+ten: EVTX-to-MITRE-Attack
+nguon: https://codeload.github.com/mdecrevoisier/EVTX-to-MITRE-Attack/zip/refs/heads/master
+nhanh: master
+duong_dan_cuc_bo: data/raw/evtx/EVTX-to-MITRE-Attack-master
+zip_sha256: b3f5634b438bcd6c9ee3cc166ed4f1d80837c5ba26c49c72f70a2e3e1f5a8e6a
+zip_byte: 4059040
+so_tep_evtx: 293
+tong_dung_luong_mb: 78.1
+ngay_tai: 2026-11-11
+doi_chieu: 266/266 duong dan trong manifest_evtx.csv deu ton tai; 27 tep con lai nam
+  trong labels/excluded.csv dung nhu da ghi.
+ghi_chu: Kho khong gan tag phien ban nen phai ghim bang sha256 cua zip. Neu tai lai
+  ma sha256 lech thi kho da doi, phai doi chieu lai 266 duong dan truoc khi dung tiep.

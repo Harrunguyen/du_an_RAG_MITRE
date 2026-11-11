@@ -11,7 +11,13 @@ so, trong prompt, hay trong chi muc vector.
 import re
 import unicodedata
 
-MA_HIEM = re.compile(r"\b(ID\d{3,}|TA\d{4}|T\d{4}(?:\.\d{3})?)\b", re.IGNORECASE)
+# CO Y khong chan ID<so>: do la Windows Event ID, la noi dung log hop le va la
+# dac trung cua moc tam thuong B1 (13,1% macro). Chan no la chan nham tin hieu that.
+MA_HIEM = re.compile(r"\b(TA\d{4}|T\d{4}(?:\.\d{3})?)\b", re.IGNORECASE)
+
+# Ten kho chua bo du lieu. Xuat hien trong mot so dong lenh cua chinh mau log,
+# nen phai coi nhu mot manh duong dan.
+TEN_BO_DU_LIEU = ("evtx-to-mitre-attack", "mdecrevoisier")
 
 
 def _chuan(s):
@@ -39,11 +45,13 @@ def chuoi_cam(row):
             cam.add(ten)
             cam.add(re.sub(r"\.(evtx|json|csv|log)$", "", ten, flags=re.IGNORECASE))
 
-    for khoa in ("tactic_folder", "technique_raw", "technique",
-                 "technique_parent", "technique_name"):
-        gt = str(row.get(khoa, "")).strip()
-        if gt:
-            cam.add(gt)
+    # CO Y khong dua technique_name vao day. Nhieu ten Technique la tu tieng Anh
+    # thong thuong xuat hien hop phap trong log: "PowerShell", "Proxy",
+    # "Windows Management Instrumentation". Chan chung se pha chinh tin hieu that.
+    # Ten Technique duoc theo doi rieng bang ten_ky_thuat_xuat_hien(), bao cao chu
+    # khong bao loi. Cac ma dinh danh thi xu ly o ma_hiem(), co ranh tu.
+
+    cam.update(TEN_BO_DU_LIEU)
 
     # Bo nhung chuoi qua ngan hoac qua pho bien de khong bao dong gia.
     ra = set()
@@ -62,13 +70,32 @@ def ma_hiem(row):
     return sorted({m.group(0).lower() for m in MA_HIEM.finditer(nguon)})
 
 
+def ten_ky_thuat_xuat_hien(van_ban, row):
+    """Ten Technique co xuat hien nguyen van trong van ban khong.
+
+    KHONG phai loi. Day la thuoc tinh cua bo du lieu: log cua PowerShell thi co
+    chu PowerShell. Nhung no la mot duong tat ma moc tam thuong khai thac duoc,
+    nen phai dem va bao cao o chuong phan tich.
+    """
+    ten = _chuan(row.get("technique_name", ""))
+    return bool(ten) and len(ten) >= 4 and ten in _chuan(van_ban)
+
+
 def tim_ro_ri(van_ban, row, chi_ma_hiem=False):
     """Tra ve danh sach chuoi cam xuat hien trong van_ban. Rong = sach.
 
-    chi_ma_hiem=True chi kiem cac ma dinh danh (ID/T/TA). Dung khi van ban that su
-    co the chua cum tu trung voi ten tep (vi du 'failed login'), con ma dinh danh
-    thi khong bao gio duoc phep lot.
+    Hai loai duoc kiem:
+      - chuoi lay tu duong dan va ten tep: doi chieu dang chuoi con;
+      - ma dinh danh (ID33205, T1078.001, TA0001): doi chieu CO RANH TU, de
+        't1003' khong khop nham ben trong mot chuoi so hay GUID.
+
+    chi_ma_hiem=True thi chi kiem loai thu hai.
     """
     vb = _chuan(van_ban)
-    nguon = ma_hiem(row) if chi_ma_hiem else chuoi_cam(row)
-    return [c for c in nguon if c and c in vb]
+    ra = []
+    if not chi_ma_hiem:
+        ra += [c for c in chuoi_cam(row) if c and c in vb]
+    for m in ma_hiem(row):
+        if re.search(r"(?<![0-9a-z])%s(?![0-9a-z])" % re.escape(m), vb):
+            ra.append(m)
+    return sorted(set(ra))

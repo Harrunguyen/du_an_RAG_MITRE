@@ -22,3 +22,13 @@ ATTACK_JSON = DATA / "attack" / "enterprise-attack-20.1.json"
 # Cong 2 (muc 7.1 ke hoach): tap test chi duoc mo mot lan. src/run.py tu choi
 # chay voi --split test cho den khi tep nay ton tai.
 CO_MO_TAP_TEST = LABELS / "GATE2_DA_MO.txt"
+
+# Bo du lieu EVTX. Cot 'path' trong manifest_evtx.csv la duong dan tuong doi so
+# voi thu muc nay. Ghim bang labels/evtx_dataset_version.txt.
+GOC_EVTX = DATA / "raw" / "evtx" / "EVTX-to-MITRE-Attack-master"
+EVTX_DATASET_VERSION = LABELS / "evtx_dataset_version.txt"
+
+
+def tep_cua_so(row):
+    """Duong dan tuyet doi toi tep .evtx cua mot dong manifest."""
+    return GOC_EVTX / row["path"]

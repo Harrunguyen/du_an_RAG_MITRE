@@ -68,7 +68,7 @@ def test_dau_ra_chuan_hoa_sach():
     ban = []
     for r in dong:
         try:
-            vb = evtx.chuan_hoa(paths.GOC / r["path"])
+            vb = evtx.chuan_hoa(paths.tep_cua_so(r))
         except NotImplementedError:
             print("        (bo qua: khau chuan hoa chua viet - tuan 1-2)")
             return

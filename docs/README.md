@@ -108,3 +108,54 @@ qua Cổng 1. Lúc tạo, ghi vào đó ngày mở và lý do, rồi ghi thêm v
 1. `git init` và commit nguyên trạng (`.gitignore` đã loại `data/`, `results/`).
 2. Viết `src/normalize/evtx.py`. Xong khâu này thì `test_no_path_leak.py` tự động
    chuyển từ bỏ qua sang kiểm đầu ra thật, không phải sửa test.
+
+## 11/11/2026 (chiều) — khâu chuẩn hoá EVTX, và một kênh rò rỉ nhãn mới
+
+### Bộ dữ liệu EVTX trước đó không có trên máy
+
+Manifest tham chiếu 266 tệp `.evtx` nhưng thư mục dự án không có tệp nào. Đã tải
+kho `mdecrevoisier/EVTX-to-MITRE-Attack` về `data/raw/evtx/`, ghim bằng sha256 của
+zip trong `labels/evtx_dataset_version.txt`. Đối chiếu: **266/266 đường dẫn trong
+manifest đều tồn tại**, 293 tệp `.evtx` tổng 78 MB, khớp đúng con số 266 + 27 loại
+trừ đã ghi trước đây.
+
+### Khâu chuẩn hoá
+
+`src/normalize/evtx.py`, dùng `python-evtx` (thuần Python, không cần trình biên
+dịch). Đọc được cả 266 cửa sổ, không tệp nào lỗi, không tệp nào ra rỗng. Độ dài
+bản tóm tắt: trung vị 2.329 ký tự, nhỏ nhất 341, lớn nhất 12.934.
+
+    pip install python-evtx
+
+### Phát hiện: nhãn nằm ngay trong nội dung log, không liên quan tên tệp
+
+Mục 5.1 trước đây mới chỉ đo được rò rỉ qua **tên tệp** (mốc B5, 35,2% macro).
+Khi quét cả 266 cửa sổ sau khi chuẩn hoá, lộ ra ba kênh nữa nằm trong chính nội
+dung sự kiện, mà mốc B5 không thể bắt được:
+
+| Kênh | Số cửa sổ | Ví dụ |
+| --- | ---: | --- |
+| Trường `RuleName` của Sysmon mang sẵn chú thích | 16 / 266 (6,0%) | `RuleName=technique_id=T1047,technique_name=Windows Management Instrumentation` |
+| Mã ATT&CK nằm trong dòng lệnh | 18 / 266 (6,8%) tổng | `.../atomic-red-team/master/atomics/T1197/T1197.md` |
+| URL trỏ về chính kho chứa bộ dữ liệu | 1 / 266 | `.../mdecrevoisier/evtx-to-mitre-attack/blob/master/...` |
+
+Nếu để nguyên, 6,8% số cửa sổ được đưa sẵn đáp án vào đầu vào. Đã lọc trong
+`src/normalize/evtx.py` (hàm `loc_ro_ri`): xoá mọi mã `T####[.###]`, xoá trọn
+trường chứa `technique_id=`/`technique_name=`, xoá tên kho dữ liệu. Quét lại cả
+266 cửa sổ: **0 rò rỉ**.
+
+### Hai chỗ test của tôi ban đầu chặn nhầm, đã sửa
+
+1. **Tên Technique không còn bị coi là rò rỉ.** Nhiều tên Technique là từ tiếng
+   Anh thông thường xuất hiện hợp pháp trong log: PowerShell, Proxy, Windows
+   Management Instrumentation. Chặn chúng là phá chính tín hiệu thật. Nay chỉ
+   đếm và báo cáo: **3/266 (1,1%)** cửa sổ có tên Technique xuất hiện nguyên văn.
+   Con số này thuộc chương phân tích, không phải lỗi.
+2. **`ID<số>` không còn bị chặn.** Đó là Windows Event ID — nội dung log hợp lệ,
+   và là đặc trưng của mốc tầm thường B1 (13,1% macro). Chặn nó là chặn nhầm.
+   Mã bị chặn nay chỉ còn `T####` và `TA####`, đối chiếu có ranh từ.
+
+### Trạng thái test
+
+`test_label_schema.py` 10/10 xanh, `test_no_path_leak.py` 5/5 xanh, và phép quét
+đầy đủ 266 cửa sổ cho 0 rò rỉ.
