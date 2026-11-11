@@ -192,3 +192,98 @@ Một chi tiết đã sửa khi viết: mốc tầm thường **không** giới 
 cửa sổ. Mức 60 trong khâu chuẩn hoá là để vừa cửa sổ ngữ cảnh của mô hình; mốc
 tầm thường đo thuộc tính của dữ liệu nên phải thấy hết. 18/266 cửa sổ (6,8%) có
 hơn 60 sự kiện, và nếu cắt thì B1 lệch thành 13,5%.
+
+## 11/11/2026 — kho tri thức ATT&CK, BM25, và số truy xuất đầu tiên
+
+### Kho tri thức
+
+`python -m src.kb.build` → `data/kb/attack_passages.jsonl`: **706 Technique còn
+hiệu lực, trong đó 479 sub-technique**, trùng đúng con số ghi ở mục 2.6 kế hoạch.
+Mỗi Technique một đoạn gồm mã, tên, Tactic, nền tảng, nguồn dữ liệu, mô tả và
+phần phát hiện. Trung vị 1.392 ký tự. Thư mục `data/` nằm trong `.gitignore` vì
+đây là dữ liệu dẫn xuất — dựng lại lúc nào cũng được từ bản STIX đã ghim.
+
+### BM25 tự viết, không thêm phụ thuộc
+
+`src/retrieve/bm25.py`, khoảng 60 dòng. Lập chỉ mục 706 đoạn mất 0,1 giây.
+
+### Số truy xuất đầu tiên — chỉ BM25, chỉ tập dev (n=31)
+
+Chưa có vector, chưa lọc Tactic, chưa xếp hạng lại.
+
+| | mã đầy đủ | mức Technique cha |
+| --- | --- | --- |
+| hit@1 | 6,5% (KTC 95%: 1,8–20,7) | 19,4% (KTC 95%: 9,2–36,3) |
+| hit@5 | 16,1% (KTC 95%: 7,1–32,6) | 48,4% (KTC 95%: 32,0–65,2) |
+| hit@8 | 22,6% (KTC 95%: 11,4–39,8) | 51,6% (KTC 95%: 34,8–68,0) |
+| hit@20 | 25,8% (KTC 95%: 13,7–43,2) | 74,2% (KTC 95%: 56,8–86,3) |
+| MRR | 0,111 | 0,309 |
+
+**Hit@8 là trần của khâu sinh.** Có ràng buộc grounding thì mô hình không thể trả
+lời đúng một Technique không nằm trong danh sách ứng viên. Vậy với BM25 đơn thuần,
+trần hiện tại là 51,6% ở mức Technique cha và 22,6% ở mã đầy đủ.
+
+**Khoảng cách cha/con là phát hiện đáng chú ý.** Ở hit@8, mức cha 51,6% còn mã
+đầy đủ chỉ 22,6%. Phân biệt sub-technique mới là phần khó, không phải tìm đúng
+họ Technique.
+
+### Hai vấn đề phương pháp cần quyết định
+
+1. **Tập dev chỉ có 31 cửa sổ, quá nhỏ để chỉnh khâu truy xuất.** Khoảng tin cậy
+   rộng ±17 điểm. Mọi lựa chọn siêu tham số dựa trên tập này đều là bằng chứng yếu.
+2. **Chấm ở mức nào.** 44 nhãn wildcard đã quy về Technique cha, nên tập nhãn vốn
+   đã pha hai mức. Cần chốt: chấm ở mã đầy đủ, ở mức cha, hay báo cáo cả hai.
+
+### `src/measure/stats.py` đã viết thật
+
+Wilson, McNemar chính xác, Fisher chính xác, Cohen's kappa, thang Landis & Koch.
+Đã đối chiếu với giá trị đã biết: McNemar(10,2) p=0,0386; Fisher(8,2,1,9) p=0,0055;
+Wilson(16,31) = 34,8–68,0.
+
+## 11/11/2026 — chia lại tập, chốt mức chấm, đo lại
+
+Hai quyết định đã chốt, thay cho hai câu hỏi ở phần trên.
+
+### Chia lại tập dev/test: 31/235 → 81/185
+
+`python -m src.chia_tap --ghi`. Phân tầng theo Technique, seed `20261111`.
+Cả 62 Technique đều còn ít nhất một cửa sổ trong test nên macro tính được cho
+mọi lớp; 40/62 Technique có mặt trong dev. sha256 mới:
+`187ffbdfe95e181fc47021819122863286c3208e66c502eef750d89f35eefdeb`.
+Lịch sử đầy đủ và lý do ở `labels/lich_su_chia_tap.md`.
+
+Đổi được vì tập test chưa mở lần nào. **Sau Cổng 2 thì không được đổi nữa.**
+
+### Mức chấm: báo cáo cả hai, mức Technique cha là số chính
+
+| Mốc | macro, mã đầy đủ (62 lớp) | macro, Technique cha (51 lớp) |
+| --- | ---: | ---: |
+| B0 hằng số | 1,6% | 2,0% |
+| B1 tập Event ID | 13,1% | 14,5% |
+| B2 Channel | 5,1% | 6,8% |
+| B3 Provider | 5,3% | 7,1% |
+| **B4 EventID + Provider** | **13,2%** | **15,3%** |
+| B5 token tên tệp (không hợp lệ) | 31,2% | 29,5% |
+
+**Ngưỡng đạt: 25,3% macro ở mức Technique cha** (số chính), 23,2% ở mã đầy đủ.
+
+### BM25 trên tập dev mới (n=81) — thay cho bảng n=31 ở trên
+
+`python -m src.measure.retrieval dev`
+
+| | mã đầy đủ | mức Technique cha |
+| --- | --- | --- |
+| hit@1 | 4,9% (KTC 95%: 1,9–12,0) | 16,0% (9,6–25,5) |
+| hit@5 | 14,8% (8,7–24,1) | 40,7% (30,7–51,6) |
+| **hit@8** | 16,0% (9,6–25,5) | **54,3% (43,5–64,7)** |
+| hit@20 | 23,5% (15,6–33,8) | 75,3% (64,9–83,4) |
+| MRR | 0,097 | 0,287 |
+
+Khoảng tin cậy thu từ ±17 điểm xuống ±11 điểm. Hit@8 mức cha 54,3% là **trần
+của khâu sinh**: có grounding thì mô hình không thể trả lời đúng một Technique
+không nằm trong danh sách ứng viên.
+
+### Bộ nhớ đệm đặc trưng
+
+`doc_dac_trung()` đệm vào `data/kb/dac_trung_evtx.json`, tự bỏ đệm khi manifest
+đổi. Rút đặc trưng từ 266 tệp `.evtx` mất 2 phút 28; đọc từ đệm mất 0,2 giây.

@@ -82,8 +82,43 @@ def ma_attck_tho(duong_dan):
     return ra
 
 
-def doc_dac_trung(gioi_han=None):
-    """Doc manifest va rut dac trung cho moi cua so."""
+DEM = paths.DATA / "kb" / "dac_trung_evtx.json"
+
+
+def doc_dac_trung(gioi_han=None, dung_dem=True):
+    """Doc manifest va rut dac trung cho moi cua so.
+
+    Rut dac trung phai doc 266 tep .evtx, mat khoang hai phut, nen ket qua duoc
+    dem vao data/kb/. Dem tu dong bo khi manifest doi (so sanh theo sha256 cua
+    cot window_id + technique + split).
+    """
+    import hashlib
+    import json
+
+    with io.open(paths.MANIFEST_EVTX, encoding="utf-8-sig") as f:
+        _dong = list(csv.DictReader(f))
+    van = "\n".join("%s|%s|%s" % (r["window_id"], r["technique"], r["split"])
+                    for r in _dong)
+    khoa = hashlib.sha256(van.encode()).hexdigest()
+
+    if dung_dem and not gioi_han and DEM.exists():
+        d = json.loads(DEM.read_text(encoding="utf-8"))
+        if d.get("khoa") == khoa:
+            for m in d["muc"]:
+                for k in ("event_id", "channel", "provider", "token_ten_tep", "ma_lo"):
+                    m[k] = frozenset(m[k])
+            return d["muc"]
+
+    ra = _rut_dac_trung(gioi_han)
+    if not gioi_han:
+        DEM.parent.mkdir(parents=True, exist_ok=True)
+        DEM.write_text(json.dumps({"khoa": khoa, "muc": [
+            {k: (sorted(v) if isinstance(v, (set, frozenset)) else v) for k, v in m.items()}
+            for m in ra]}, ensure_ascii=False), encoding="utf-8")
+    return ra
+
+
+def _rut_dac_trung(gioi_han=None):
     with io.open(paths.MANIFEST_EVTX, encoding="utf-8-sig") as f:
         dong = list(csv.DictReader(f))
     if gioi_han:
@@ -98,6 +133,7 @@ def doc_dac_trung(gioi_han=None):
         ra.append({
             "window_id": r["window_id"],
             "nhan": r["technique"],
+            "nhan_cha": r["technique_parent"],
             "event_id": frozenset(s["event_id"] for s in sk if s["event_id"]),
             "channel": frozenset(s["channel"] for s in sk if s["channel"]),
             "provider": frozenset(s["provider"] for s in sk if s["provider"]),
@@ -128,9 +164,14 @@ def moc_doc_ma_lo(dac_trung):
             "dong_gop_micro": dung / n}
 
 
-def chay(gioi_han=None, in_ra=True):
+def chay(gioi_han=None, in_ra=True, muc="ma"):
+    """muc='ma' cham o ma day du, muc='cha' cham o Technique cha.
+
+    Chot ngay 11/11/2026: bao cao ca hai, lay muc cha lam so chinh, vi 44 nhan
+    wildcard von da bi quy ve cha nen tap nhan pha hai muc.
+    """
     dt = doc_dac_trung(gioi_han)
-    nhan = [d["nhan"] for d in dt]
+    nhan = [d["nhan_cha" if muc == "cha" else "nhan"] for d in dt]
     kq = {}
     kq["B0 hang so (hop le)"] = moc_hang_so(nhan)
     kq["B1 tap Event ID (hop le)"] = loo_1nn([d["event_id"] for d in dt], nhan)
@@ -143,7 +184,8 @@ def chay(gioi_han=None, in_ra=True):
     ma = moc_doc_ma_lo(dt)
 
     if in_ra:
-        print("So cua so: %d, so Technique: %d" % (len(dt), len(set(nhan))))
+        print("=== Cham o muc %s ===" % ("Technique cha" if muc == "cha" else "ma day du"))
+        print("So cua so: %d, so lop: %d" % (len(dt), len(set(nhan))))
         print("%-34s %8s %8s" % ("moc", "micro", "macro"))
         for k, (mi, ma_) in kq.items():
             print("%-34s %7.1f%% %7.1f%%" % (k, 100 * mi, 100 * ma_))
@@ -160,4 +202,6 @@ def chay(gioi_han=None, in_ra=True):
 
 
 if __name__ == "__main__":
-    chay()
+    for _muc in ("ma", "cha"):
+        chay(muc=_muc)
+        print()
