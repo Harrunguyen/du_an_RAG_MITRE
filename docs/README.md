@@ -1,0 +1,110 @@
+# docs/
+
+## Kế hoạch đồ án cuối kỳ
+
+Tài liệu kế hoạch đầy đủ là một Claude Doc, cập nhật liên tục:
+https://claude.ai/artifact/XLwm2DRkETdDDFhM91PZgg
+
+Nội dung: phạm vi và bài toán, hợp đồng đo lường, quy trình gán nhãn ba tầng,
+hai nguồn dữ liệu, mốc tầm thường, kiến trúc mã nguồn, lộ trình 12 tuần.
+
+## Những quyết định đã chốt (08/11/2026)
+
+**Bài toán** thu hẹp còn ánh xạ Technique, bỏ phần phát hiện dương/âm.
+Cả bốn lối đi tắt phát hiện ở Mục 4.7 bản giữa kỳ đều sinh ra từ lớp âm.
+
+**Hai nguồn dữ liệu, hai vai trò, không trộn vào nhau:**
+- EVTX-to-MITRE-Attack — bề rộng Technique. 266 cửa sổ, 62 Technique, 64 cặp.
+- APT29 ATT&CK Evaluations — log dày và liên tục. 291 cửa sổ, trung vị 295 sự kiện.
+
+**Phiên bản ATT&CK ghim:** enterprise-attack-20.1.
+TA0005 nay tên Stealth, TA0112 Defense Impairment đã có. 706 Technique còn hiệu lực.
+
+**Mốc tầm thường đã chạy trên bộ EVTX** (leave-one-out, 266 cửa sổ):
+- nhãn hằng số: 11,3% micro / 1,6% macro
+- 1-NN tập Event ID: 25,9% / 13,1%  <- mốc hợp lệ mạnh nhất
+- 1-NN từ trong tên tệp: 57,9% / 35,2%  <- RÒ RỈ, phải chặn
+
+**Hai ngưỡng đã chốt, không sửa sau khi thấy kết quả:**
+- hệ thống phải đạt >= 23,1% macro trên tập test EVTX, p < 0,05
+- bộ dữ liệu bị coi là quá dễ nếu một mốc hợp lệ đạt >= 50% macro
+
+**Ba cổng chặn:** tuần 5 dữ liệu đạt, tuần 6 pipeline chạy đầu-cuối,
+tuần 7 mở tập test (một lần duy nhất).
+
+## Việc tiếp theo
+
+1. git init và commit nguyên trạng (chưa làm - phải làm bằng tay, không làm qua Claude)
+2. Điền hai cột thời gian trong labels/apt29_steps.csv, hai người soát độc lập
+3. Chạy mốc tầm thường trên APT29, kèm mốc chỉ số thứ tự cửa sổ
+
+## Cập nhật 11/11/2026 — đề tài chỉ còn một người thực hiện
+
+Kế hoạch cuối kỳ đã viết lại cho một người. Bốn thay đổi:
+
+1. **Bộ EVTX là bộ dữ liệu chính và bắt buộc.** APT29 chuyển thành tùy chọn,
+   có điểm quyết định ở cuối tuần 8 (Cổng 3). Điều kiện để làm APT29: chương
+   kết quả trên EVTX đã xong và còn ít nhất 3 tuần trước hạn nộp.
+2. **Số cấu hình giảm từ bảy xuống bốn**: A (không RAG), B' (truy xuất phẳng),
+   C' (truy xuất phân cấp), C0 (bỏ xếp hạng lại). 4 x 3 lần = 12 lượt chạy
+   thay vì 42. Bỏ B'' và hai biến thể độ sâu dò vì câu hỏi độ sâu dò đã được
+   trả lời dứt khoát ở giữa kỳ (p = 1,31e-3).
+3. **Kappa chuyển từ inter-rater sang intra-rater.** Một người không tính được
+   Cohen's kappa giữa hai người gán nhãn. Thay bằng test-retest: 50 cửa sổ,
+   gán lượt 1 ở tuần 2 (labels/kappa_luot1.csv), lượt 2 ở tuần 8
+   (labels/kappa_luot2.csv), lượt 2 xáo thứ tự dòng và không mở lại lượt 1.
+   Trong báo cáo phải gọi đúng tên là đồng thuận nội bộ, không được viết thành
+   đồng thuận giữa hai người, và phải ghi hạn chế: nó chứng minh tiêu chí gán
+   nhãn đủ rõ để lặp lại, không chứng minh nhãn đúng.
+4. **Lộ trình 11 tuần, làm tuần tự.** Số tuần là tương đối, cần neo vào hạn nộp
+   thật. Nếu ngắn hơn thì cắt từ dưới lên: bỏ APT29 trước, rồi bớt cấu hình,
+   tuyệt đối không bớt số lần lặp.
+
+Kế hoạch đầy đủ: https://claude.ai/artifact/XLwm2DRkETdDDFhM91PZgg (mục 3.3 và 7)
+
+## 11/11/2026 — đã dựng khung mã nguồn (tuần 1)
+
+Toàn bộ là **file mới**, không sửa và không xoá script cũ nào.
+
+### Chạy thử
+
+```
+pip install pyyaml                       # phụ thuộc duy nhất phát sinh
+python tests/test_label_schema.py        # 10/10 xanh
+python tests/test_no_path_leak.py        #  5/5 xanh
+python -m src.run --kiem-sha             # đối chiếu sha256 tập test
+python -m src.run --config configs/C.yaml --dataset evtx --split dev --seed 1
+```
+
+Lệnh cuối hiện dừng ở `NotImplementedError` vì khâu chuẩn hoá chưa viết — đúng
+như dự kiến. Hai test chạy được ngay hôm nay, và `pytest tests/` cũng chạy được.
+
+### Đã thêm
+
+- `configs/A.yaml B.yaml C.yaml C0.yaml` — bốn cấu hình. Khác biệt giữa chúng
+  nằm trong file, không nằm trong mã nguồn.
+- `src/paths.py` `config.py` `schema.py` `leak.py` `attack.py` — năm module nền,
+  viết đầy đủ.
+- `src/run.py` — một entrypoint duy nhất.
+- `src/kb/fetch_attack.py` — tải lại bản STIX đã ghim và đối chiếu sha256.
+- Các module còn lại theo cây ở mục 6.4 kế hoạch: stub có docstring nói rõ việc
+  gì thuộc tuần nào, và `raise NotImplementedError` chứ không trả về giá trị sai.
+- `tests/test_label_schema.py`, `tests/test_no_path_leak.py`.
+
+### Hai điều đáng ghi lại
+
+**Bản STIX đã ghim trước đó không hề có trên máy.** Phần ánh xạ 57 tên ở mục 4.6
+làm trong phiên làm việc, không để lại tệp nào. Nay đã tải về
+`data/attack/enterprise-attack-20.1.json`, sha256 `539a843a7b53ed97…` trùng đúng
+bản dùng ngày 08/11, ghi vào `labels/attack_version.txt`. File 55 MB nên nằm
+trong `.gitignore`; tải lại bằng `python -m src.kb.fetch_attack`.
+
+**Cổng 2 nay chặn bằng máy.** `python -m src.run --split test` từ chối chạy cho
+đến khi tệp `labels/GATE2_DA_MO.txt` tồn tại. Đừng tạo tệp đó cho đến khi thật sự
+qua Cổng 1. Lúc tạo, ghi vào đó ngày mở và lý do, rồi ghi thêm vào file này.
+
+### Việc tiếp theo
+
+1. `git init` và commit nguyên trạng (`.gitignore` đã loại `data/`, `results/`).
+2. Viết `src/normalize/evtx.py`. Xong khâu này thì `test_no_path_leak.py` tự động
+   chuyển từ bỏ qua sang kiểm đầu ra thật, không phải sửa test.

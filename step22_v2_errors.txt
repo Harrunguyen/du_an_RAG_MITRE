@@ -1,0 +1,99 @@
+[+] LLM=qwen2.5:7b  LLM_NUM_CTX=8192  DESC_SNIPPET_CHARS=400
+[+] Phep do CHAN DOAN - khong co tieu chi nghiem thu
+
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+====================================================================================
+idx 0  mordor_purplesharp_ad_playbook_I   nhan = T1110
+  do dai van ban log: 1219 ky tu
+====================================================================================
+  --- v1 ---
+    prompt: 8092 ky tu  (~2023 token, num_ctx = 8192)
+    LLM tra ve: Uncertain
+  --- v2 ---
+    prompt: 8078 ky tu  (~2019 token, num_ctx = 8192)
+    LLM tra ve: Uncertain
+
+====================================================================================
+idx 1  mordor_log4shell_cve2021_44228   nhan = T1190
+  do dai van ban log: 595 ky tu
+====================================================================================
+  --- v1 ---
+    prompt: 7473 ky tu  (~1868 token, num_ctx = 8192)
+    LLM tra ve: Uncertain
+  --- v2 ---
+    prompt: 7484 ky tu  (~1871 token, num_ctx = 8192)
+    LLM tra ve: Uncertain
+
+====================================================================================
+idx 2  mordor_cmd_sharpview_pcre_net   nhan = T1059
+  do dai van ban log: 519 ky tu
+====================================================================================
+  --- v1 ---
+    prompt: 7404 ky tu  (~1851 token, num_ctx = 8192)
+    LLM tra ve: Uncertain
+  --- v2 ---
+    prompt: 7366 ky tu  (~1841 token, num_ctx = 8192)
+    LOI (toan van): ResponseError: prediction aborted, token repeat limit reached (status code: 500)
+    dong cuoi traceback: ollama._types.ResponseError: prediction aborted, token repeat limit reached (status code: 500)
+    thu lai voi num_ctx=16384: VAN LOI -> ResponseError: prediction aborted, token repeat limit reached (status code: 500)
+
+====================================================================================
+idx 3  mordor_psh_powershell_httplistener   nhan = T1059
+  do dai van ban log: 306 ky tu
+====================================================================================
+  --- v1 ---
+    prompt: 7127 ky tu  (~1781 token, num_ctx = 8192)
+    LLM tra ve: Uncertain
+  --- v2 ---
+    prompt: 7124 ky tu  (~1781 token, num_ctx = 8192)
+    LLM tra ve: Uncertain
+
+====================================================================================
+idx 4  mordor_empire_launcher_vbs   nhan = T1059
+  do dai van ban log: 1351 ky tu
+====================================================================================
+  --- v1 ---
+    prompt: 8239 ky tu  (~2059 token, num_ctx = 8192)
+    LLM tra ve: Uncertain
+  --- v2 ---
+    prompt: 8221 ky tu  (~2055 token, num_ctx = 8192)
+    LOI (toan van): ResponseError: prediction aborted, token repeat limit reached (status code: 500)
+    dong cuoi traceback: ollama._types.ResponseError: prediction aborted, token repeat limit reached (status code: 500)
+    thu lai voi num_ctx=16384: THANH CONG -> Uncertain
+
+====================================================================================
+idx 5  mordor_psh_python_webserver   nhan = T1059
+  do dai van ban log: 929 ky tu
+====================================================================================
+  --- v1 ---
+    prompt: 7788 ky tu  (~1947 token, num_ctx = 8192)
+    LLM tra ve: T1059.006
+  --- v2 ---
+    prompt: 7750 ky tu  (~1937 token, num_ctx = 8192)
+    LOI (toan van): ResponseError: prediction aborted, token repeat limit reached (status code: 500)
+    dong cuoi traceback: ollama._types.ResponseError: prediction aborted, token repeat limit reached (status code: 500)
+    thu lai voi num_ctx=16384: THANH CONG -> T1204.004
+
+====================================================================================
+TONG KET
+====================================================================================
+ idx  len log |  prompt v1  prompt v2   chenh |  loi v1  loi v2
+   0     1219 |       8092       8078     -14 |       -       -
+   1      595 |       7473       7484     +11 |       -       -
+   2      519 |       7404       7366     -38 |       -      CO
+   3      306 |       7127       7124      -3 |       -       -
+   4     1351 |       8239       8221     -18 |       -      CO
+   5      929 |       7788       7750     -38 |       -      CO
+
+  Loi o v2: 3/6   trong do het loi khi tang num_ctx: 2
+
+CACH DOC KET QUA
+  - Neu prompt v2 dai hon han va vuot num_ctx, va tang num_ctx thi het loi
+    -> loi la SU CO KY THUAT cua phep do. Ket luan 'KHONG DAT' o Buoc 21
+       bi nhiem ban, phai do lai voi cung tieu chi (KHONG doi tieu chi).
+  - Neu prompt v2 khong dai hon dang ke, hoac tang num_ctx van loi
+    -> gia thuyet cua toi SAI, nguyen nhan nam o cho khac, va ket luan
+       'KHONG DAT' o Buoc 21 duoc giu nguyen cho den khi tim ra nguyen nhan.
+
+[i] Du ket qua the nao, tieu chi o Buoc 21 KHONG doi: Family Accuracy phai
+    TANG tren Mordor VA KHONG GIAM tren BOTS.

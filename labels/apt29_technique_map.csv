@@ -1,0 +1,58 @@
+﻿ten_trong_emulation_plan,technique_id,ten_hien_hanh,cach_giai,bang_chung
+Automated Collection,T1119,Automated Collection,khop ten truc tiep,
+Bypass User Account Control,T1548.002,Bypass User Account Control,khop ten truc tiep,
+Clipboard Data,T1115,Clipboard Data,khop ten truc tiep,
+Command-Line Interface,T1059,Command and Scripting Interpreter,qua ATT&CK 6.3,ID 6.3 T1059
+Commonly Used Port,,,LOAI: deprecated,ID 6.3 T1043
+Component Object Model Hijacking,T1546.015,Component Object Model Hijacking,khop ten truc tiep,
+Create Account,T1136,Create Account,khop ten truc tiep,
+Credential Dumping,T1003,OS Credential Dumping,qua ATT&CK 6.3,ID 6.3 T1003
+Credentials in Files,T1552.001,Credentials In Files,khop ten truc tiep,
+Data Compressed,T1560,Archive Collected Data,revoked-by,ID cu T1002
+Data Encrypted,T1560,Archive Collected Data,revoked-by,ID cu T1022
+Data Staged,T1074,Data Staged,khop ten truc tiep,
+Data from Local System,T1005,Data from Local System,khop ten truc tiep,
+Deobfuscate/Decode Files or Information,T1140,Deobfuscate/Decode Files or Information,khop ten truc tiep,
+Email Collection,T1114,Email Collection,khop ten truc tiep,
+Execution through API,T1106,Native API,qua ATT&CK 6.3,ID 6.3 T1106
+Exfiltration Over Alternative Protocol,T1048,Exfiltration Over Alternative Protocol,khop ten truc tiep,
+Exfiltration Over Command and Control Channel,T1041,Exfiltration Over C2 Channel,qua ATT&CK 6.3,ID 6.3 T1041
+File Deletion,T1070.004,File Deletion,khop ten truc tiep,
+File and Directory Discovery,T1083,File and Directory Discovery,khop ten truc tiep,
+Input Capture,T1056,Input Capture,khop ten truc tiep,
+Masquerading,T1036,Masquerading,khop ten truc tiep,
+Modify Registry,T1112,Modify Registry,khop ten truc tiep,
+NTFS File Attributes,T1564.004,NTFS File Attributes,khop ten truc tiep,
+New Service,T1543.003,Windows Service,revoked-by,ID cu T1050
+Obfuscated Files or Information,T1027,Obfuscated Files or Information,khop ten truc tiep,
+Pass the Ticket,T1550.003,Pass the Ticket,khop ten truc tiep,
+Peripheral Device Discovery,T1120,Peripheral Device Discovery,khop ten truc tiep,
+Permission Groups Discovery,T1069,Permission Groups Discovery,khop ten truc tiep,
+PowerShell,T1059.001,PowerShell,khop ten truc tiep,
+Private Keys,T1552.004,Private Keys,khop ten truc tiep,
+Process Discovery,T1057,Process Discovery,khop ten truc tiep,
+Process Injection,T1055,Process Injection,khop ten truc tiep,
+Query Registry,T1012,Query Registry,khop ten truc tiep,
+Registry Run Keys / Startup Folder,T1547.001,Registry Run Keys / Startup Folder,khop ten truc tiep,
+Remote File Copy,T1105,Ingress Tool Transfer,qua ATT&CK 6.3,ID 6.3 T1105
+Remote System Discovery,T1018,Remote System Discovery,khop ten truc tiep,
+Rundll32,T1218.011,Rundll32,khop ten truc tiep,
+Screen Capture,T1113,Screen Capture,khop ten truc tiep,
+Security Software Discovery,T1518.001,Security Software Discovery,khop ten truc tiep,
+Service Execution,T1569.002,Service Execution,khop ten truc tiep,
+Software Packing,T1027.002,Software Packing,khop ten truc tiep,
+Standard Application Layer Protocol,T1071,Application Layer Protocol,qua ATT&CK 6.3,ID 6.3 T1071
+Standard Cryptographic Protocol,T1573,Encrypted Channel,revoked-by,ID cu T1032
+System Information Discovery,T1082,System Information Discovery,khop ten truc tiep,
+System Network Configuration Discovery,T1016,System Network Configuration Discovery,khop ten truc tiep,
+System Owner/User Discovery,T1033,System Owner/User Discovery,khop ten truc tiep,
+Timestomp,T1070.006,Timestomp,khop ten truc tiep,
+Uncommonly Used Port,T1571,Non-Standard Port,revoked-by,ID cu T1065
+User Execution,T1204,User Execution,khop ten truc tiep,
+Valid Accounts,T1078,Valid Accounts,khop ten truc tiep,
+Virtualization/Sandbox Evasion,T1497,Virtualization/Sandbox Evasion,khop ten truc tiep,
+Web Service,T1102,Web Service,khop ten truc tiep,
+Windows Admin Shares,T1021.002,SMB/Windows Admin Shares,revoked-by,ID cu T1077
+Windows Management Instrumentation,T1047,Windows Management Instrumentation,khop ten truc tiep,
+Windows Management Instrumentation Event Subscription,T1546.003,Windows Management Instrumentation Event Subscription,khop ten truc tiep,
+Windows Remote Management,T1021.006,Windows Remote Management,khop ten truc tiep,

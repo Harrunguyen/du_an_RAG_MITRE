@@ -1,0 +1,59 @@
+[+] purplesharp_ad_playbook_I      T=T1110   25993 su kien, giu 1126, loai do ro ri 2, van ban 1219 ky tu
+[+] log4shell_cve2021_44228        T=T1190      39 su kien, giu   15, loai do ro ri 0, van ban 595 ky tu
+[+] cmd_sharpview_pcre_net         T=T1059     267 su kien, giu   11, loai do ro ri 0, van ban 519 ky tu
+[+] psh_powershell_httplistener    T=T1059     110 su kien, giu    1, loai do ro ri 0, van ban 306 ky tu
+[+] empire_launcher_vbs            T=T1059    2067 su kien, giu  360, loai do ro ri 0, van ban 1351 ky tu
+[+] psh_python_webserver           T=T1059    2395 su kien, giu  330, loai do ro ri 0, van ban 929 ky tu
+
+[+] Da ghi knowledge_base/ground_truth_mordor.csv (6 phien)
+
+==========================================================================
+VAN BAN CUA TUNG PHIEN (de ban doc va kiem tra truoc khi do)
+==========================================================================
+
+--- mordor_purplesharp_ad_playbook_I  (nhan: T1110) ---
+Windows host log summary: 25993 log events collected from 4 host(s): MORDORDC.theshire.local, WORKSTATION5.theshire.local, WORKSTATION6.theshire.local between 2020-10-22 04:29:46 and 2020-10-22 04:30:40. Event types observed: PowerShell pipeline execution (EventID 800) x285; PowerShell module logging (EventID 4103) x285; object access attempt (EventID 4663) x250; network connection allowed by firewall (EventID 5156) x197; PowerShell script block logging (EventID 4104) x49; process creation (Security) (EventID 4688) x23; process creation (Sysmon) (EventID 1) x23; failed logon (EventID 4625) x7; NTLM credential validation (EventID 4776) x7. Command lines and script content observed: "C:\windows\system32\wbem\wmiprvse.exe -Embedding" (x6) | "C:\windows\system32\DllHost.exe /Processid:{E10F6C3A-F1AE-4ADC-AA9D-2FE65525666E}" (x6) | "C:\windows\system32\wsmprovhost.exe -Embedding" (x6) | ""C:\windows\System32\WindowsPowerShell\v1.0\powershell.exe"" (x6) | "\??\C:\windows\system32\conhost.exe 0xffffffff -ForceV1" (x6) | ""C:\windows\system32\SearchFilterHost.exe" 0 768 772 780 8192 776" (x4). Accounts referenced: MORDORDC$, NT AUTHORITY\NETWORK SERVICE, NT AUTHORITY\SYSTEM, THESHIRE\pgustavo, WORKSTATION5$.
+
+--- mordor_log4shell_cve2021_44228  (nhan: T1190) ---
+Windows host log summary: 39 log events collected from 1 host(s): WORKSTATION5. Event types observed: object access attempt (EventID 4663) x8; network connection allowed by firewall (EventID 5156) x5; process creation (Security) (EventID 4688) x2. Command lines and script content observed: "powershell.exe -NonI -W Hidden -NoP -Exec Bypass -Enc SQBmACgAJABQAFMAVgBlAHIAcwBpAG8AbgBUAGEAYgBsAGUALgBQAFMAVgBlAHIAcwBpAG8AbgAuAE0AYQBqAG8AcgAgAC0AZwBlACAAMwApAHsAJABSAGUAZgA9AF" (x1) | "\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1" (x1). Accounts referenced: LOCAL SERVICE, WORKSTATION5$.
+
+--- mordor_cmd_sharpview_pcre_net  (nhan: T1059) ---
+Windows host log summary: 267 log events collected from 1 host(s): WORKSTATION5.theshire.local between 2020-10-29 08:23:20 and 2020-10-29 08:23:21. Event types observed: object access attempt (EventID 4663) x6; network connection allowed by firewall (EventID 5156) x3; process creation (Security) (EventID 4688) x1; process creation (Sysmon) (EventID 1) x1. Command lines and script content observed: "SharpView.exe  Get-ObjectAcl -SamAccountName "Domain Admins"" (x2). Accounts referenced: THESHIRE\pgustavo, pgustavo.
+
+--- mordor_psh_powershell_httplistener  (nhan: T1059) ---
+Windows host log summary: 110 log events collected from 1 host(s): WORKSTATION5 between 2020-11-02 04:12:59 and 2020-11-02 04:12:59. Event types observed: network connection allowed by firewall (EventID 5156) x1. Command lines and script content observed: none recorded. Accounts referenced: none recorded.
+
+--- mordor_empire_launcher_vbs  (nhan: T1059) ---
+Windows host log summary: 2067 log events collected from 3 host(s): MORDORDC.theshire.local, WORKSTATION5.theshire.local, WORKSTATION6.theshire.local between 2020-09-04 16:09:38 and 2020-09-04 16:10:48. Event types observed: PowerShell pipeline execution (EventID 800) x126; object access attempt (EventID 4663) x96; PowerShell module logging (EventID 4103) x87; network connection allowed by firewall (EventID 5156) x40; process creation (Sysmon) (EventID 1) x5; process creation (Security) (EventID 4688) x5; PowerShell script block logging (EventID 4104) x1. Command lines and script content observed: ""C:\windows\System32\WScript.exe" "C:\Users\pgustavo\Desktop\launcher.vbs"" (x2) | ""C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -noP -sta -w 1 -enc  SQBmACgAJABQAFMAVgBFAFIAUwBpAE8AbgBUAGEAQgBsAEUALgBQAFMAVgBFAHIAUwBJAE8AbgAuAE0AYQBqAE8AUgAgAC0AZwB" (x2) | "\??\C:\windows\system32\conhost.exe 0xffffffff -ForceV1" (x2) | "C:\windows\system32\wbem\wmiprvse.exe -secured -Embedding" (x2) | ""C:\windows\system32\whoami.exe"" (x2) | "If($PSVERSiOnTaBlE.PSVErSIOn.MajOR -gE 3){$6866=[rEF].ASsEMbLY.GetTYPE('System.Management.Automation.Utils')."GEtFie`LD"('cachedGroupPolicySettings','N'+'onPublic,Static');If($6866" (x1). Accounts referenced: LOCAL SERVICE, NT AUTHORITY\NETWORK SERVICE, THESHIRE\pgustavo, WORKSTATION5$, pgustavo.
+
+--- mordor_psh_python_webserver  (nhan: T1059) ---
+Windows host log summary: 2395 log events collected from 1 host(s): WORKSTATION5 between 2020-10-29 12:16:09 and 2020-10-29 12:16:13. Event types observed: object access attempt (EventID 4663) x320; network connection allowed by firewall (EventID 5156) x4; process creation (Security) (EventID 4688) x3; process creation (Sysmon) (EventID 1) x3. Command lines and script content observed: ""C:\windows\system32\netsh.exe" advfirewall firewall add rule name=python.exe dir=in action=allow description=python.exe program=C:\users\wardog\appdata\local\programs\python\pytho" (x2) | ""C:\windows\system32\netsh.exe" advfirewall firewall add rule name=python.exe dir=in action=allow description=python.exe program=C:\users\wardog\appdata\local\programs\python\pytho" (x2) | ""C:\Users\wardog\AppData\Local\Programs\Python\Python39\python.exe" -m http.server 8000" (x2). Accounts referenced: LOCAL SERVICE, WORKSTATION5\wardog, wardog.
+
+==========================================================================
+KIEM TRA LAI BAO VE CHONG RO RI NHAN
+==========================================================================
+Tong so su kien bi loai vi chua ma Technique: 2 {'purplesharp_ad_playbook_I': 2}
+Van ban cuoi cung con chua ma Technique: KHONG - dat
+
+==========================================================================
+GIOI HAN CUA TAP NAY - PHAI GHI VAO BAO CAO
+==========================================================================
+1. Chi 6 phien, tren 3 ky thuat (T1059, T1110, T1190). Day la kiem chung so bo, khong phai bang chung manh.
+2. Nhan T1059 la ky thuat CHA. He thong tra ve T1059.001 hay T1059.003 se bi
+   tinh SAI o do chinh xac tuyet doi nhung DUNG o do chinh xac theo ho.
+   Khi doc ket qua, do chinh xac theo ho moi la con so co y nghia o day.
+3. Bo 'psh_python_webserver' mang nhan T1059 nhung dong lenh dac trung nhat la
+   netsh advfirewall them rule firewall, von gan T1562.004 hon. Nhan duoc giu
+   nguyen theo Mordor, khong tu sua. Nhom tac gia nen xem lai truoc khi cong bo.
+4. CANH BAO - cac phien sau KHONG chua bang chung nao cua ky thuat duoc
+   gan nhan, nen khong he thong nao tra loi dung duoc chung:
+     - mordor_psh_powershell_httplistener (nhan T1059)
+   Chung duoc GIU LAI trong tap vi loai bo nhung phien kho se la chon loc
+   ket qua. Chung lam giam diem cua MOI cau hinh nhu nhau, nen khong lam
+   lech phep SO SANH giua cac cau hinh. Khi bao cao, phai neu ro so phien
+   thuc su tra loi duoc la bao nhieu.
+
+[i] Buoc tiep theo: do khau chon Technique tren tap nay bang
+    python 44_test_selection_variants.py --gt knowledge_base/ground_truth_mordor.csv \
+        --modes current sort --repeats 2 --pools 15 \
+        --out knowledge_base/step15_mordor_selection.json > step15_mordor_selection.txt

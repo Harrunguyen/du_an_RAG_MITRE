@@ -1,0 +1,16 @@
+# C' — truy xuat phan cap: loc 2 Tactic truoc, roi do 30 Technique trong do.
+# Day la cau hinh chinh cua de tai.
+name: Cp
+nhan_bao_cao: "C′"
+mo_ta: Truy xuat phan cap, co loc Tactic va co xep hang lai
+retrieval:
+  mode: hierarchical
+  n_tactics: 2
+  probe_depth: 30
+  rerank: true
+  top_techniques: 8
+triage: false
+model:
+  name: qwen2.5:7b
+  temperature: 0
+  num_ctx: 8192

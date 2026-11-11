@@ -1,0 +1,51 @@
+======================================================================
+CAU HINH THUC TE
+======================================================================
+LLM cua cau hinh C  (gp.LLM_MODEL)       : qwen2.5:7b
+LLM cua A va B      (14.LLM_MODEL)       : llama3.1
+gp.LLM_NUM_CTX=8192  TOP_TECHNIQUES=8  RERANK_POOL_SIZE (file)=30
+Pools se chay: [15, 30]  Lap lai: 3  Cache Triage: True
+
+[+] 72 phien Ground Truth
+
+[*] Lan 1/3  pool=15 ............................................................[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+............ xong 13.1 phut
+[*] Lan 1/3  pool=30 ........................................................................ xong 4.5 phut
+[*] Lan 2/3  pool=15 ........................................................................ xong 2.8 phut
+[*] Lan 2/3  pool=30 ........................................................................ xong 2.7 phut
+[*] Lan 3/3  pool=15 ........................................................................ xong 2.7 phut
+[*] Lan 3/3  pool=30 ........................................................................ xong 2.7 phut
+
+======================================================================
+TONG KET TUNG LAN CHAY (cau hinh C)
+======================================================================
+Lan  Pool  TP  FP  TN  FN     F1  Exact   Ho  GT@top8  LLM chon GT         FN idx         FP idx
+  1    15  12   3  57   0  0.889   0/12  0/12    0/12         0/12             []   [10, 44, 46]
+  1    30  12   1  59   0   0.96   0/12  1/12   10/12         0/12             []           [46]
+  2    15  12   0  60   0    1.0   0/12  0/12    0/12         0/12             []             []
+  2    30  11   0  60   1  0.957   0/12  2/12   10/12         0/12           [69]             []
+  3    15  12   0  60   0    1.0   0/12  0/12    0/12         0/12             []             []
+  3    30  11   0  60   1  0.957   0/12  2/12   10/12         0/12           [69]             []
+
+Phan bo Technique LLM chon tren cac phien tan cong, theo tung lan chay:
+  Lan 1 pool 15: {'T1090.002': 10, 'T1090': 2}
+  Lan 1 pool 30: {'T1090.002': 8, 'T1071': 1, 'T1090': 2, 'T1572': 1}
+  Lan 2 pool 15: {'T1090.002': 10, 'T1090': 2}
+  Lan 2 pool 30: {'T1071': 2, 'T1090.002': 6, 'T1090': 2, 'T1572': 1, 'Uncertain': 1}
+  Lan 3 pool 15: {'T1090.002': 9, 'T1090': 3}
+  Lan 3 pool 30: {'T1071': 2, 'T1090.002': 6, 'T1090': 2, 'T1572': 1, 'Uncertain': 1}
+
+Tinh xac dinh giua cac lan lap (so phien co dap an thay doi giua cac lan, cung pool):
+  pool 15: 4 phien thay doi [10, 44, 46, 61]
+  pool 30: 4 phien thay doi [46, 60, 64, 69]
+
+So phien benign di qua Triage (ton them 1 lan goi LLM), theo lan chay:
+  Lan 1 pool 15: 0
+  Lan 1 pool 30: 0
+  Lan 2 pool 15: 0
+  Lan 2 pool 30: 0
+  Lan 3 pool 15: 0
+  Lan 3 pool 30: 0
+
+[+] Da luu chi tiet: knowledge_base/step3_repeat_results.json
+[i] Hay gui toan bo output (hoac file step3_output.txt) vao chat.

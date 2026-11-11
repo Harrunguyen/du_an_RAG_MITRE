@@ -1,0 +1,82 @@
+[i] Doc lai ket qua da luu tu knowledge_base/step12_triage_results.json, khong goi LLM.
+
+======================================================================
+KET QUA
+======================================================================
+ Bien the |  Phat hien C2  Triage qua |  Bao dong gia   Ty le  Triage qua |     Ket luan
+  (co so) |          0/12           0 |          2/100    2.0%           2 |    KHONG DAT
+        A |          2/12           2 |          3/100    3.0%           3 |    KHONG DAT
+        B |          2/12           2 |         11/100   11.0%          11 |    KHONG DAT
+
+----------------------------------------------------------------------
+BIEN THE A: chi tiet
+----------------------------------------------------------------------
+Cac cua so chua kiem chung bi bao dong (3):
+  [T1071.001] 10.0.1.220_pan:traffic_w2017-08-25 04:50:00+00:00 (8 su kien)
+      ly do Triage: Banyak koneksi ke alamat tujuan yang sama dengan port NTP (123) menunjukkan aktivitas yang mencurigakan. Waktu antar koneksi yang tidak teratur dan volume data yang rendah dan konsisten juga menunjukk
+  [T1071] 10.0.1.220_pan:traffic_w2017-08-26 05:40:00+00:00 (8 su kien)
+      ly do Triage: Doanh nghiệp nhận thấy có nhiều kết nối liên tục đến cùng một địa chỉ IP trong một khoảng thời gian ngắn, đồng thời thời gian giữa các kết nối có độ lệch chuẩn nhỏ so với giá trị trung bình, thể hiện 
+  [T1071.001] 10.0.1.220_pan:traffic_w2017-08-26 06:00:00+00:00 (7 su kien)
+      ly do Triage: Doanh số kết nối đến địa chỉ IP cố định và giao thức UDP thường không phải là hoạt động bình thường. Thời gian giữa các kết nối không đều, với trung bình 104 giây và độ lệch chuẩn 85.8 giây, cũng gợi 
+
+Phien C2 VAN bi bo sot (10/12):
+  [None] 10.0.2.109_pan:traffic_w2017-08-26 05:40:00+00:00  triage_passed=False
+      ly do Triage: Doan log nay chinh xac truy van cac dien giang thong tin ve giao thoa cua cac tien trinh va dia chi dich, nhung khong co dau hieu ve mot hanh vi tan cong. Cac thong ke ve so luong ket noi, dia chi dic
+  [None] 10.0.1.101_pan:traffic_w2017-08-26 07:40:00+00:00  triage_passed=False
+      ly do Triage: Doan log nay chinh xac truy van cac dien giang thong thuong cua mot he thong, khong co dau hieu cua tan cong. Cac thong ke du lieu, dia chi dich, va thoi gian giua cac ket noi khong phat hien loi dung
+  [None] 10.0.1.101_pan:traffic_w2017-08-26 07:30:00+00:00  triage_passed=False
+      ly do Triage: Doan log nay chinh xac truy van cac dien giang thong tin ve giao thoa cua cac tien trinh va dia chi dich, khong chua cac dau hieu cua tan cong. Cac thong ke ve luong du lieu, thoi gian giua cac ket no
+  [None] 10.0.1.101_pan:traffic_w2017-08-26 06:40:00+00:00  triage_passed=False
+      ly do Triage: Doan log nay chinh xac truy van cac dien giang thong tin ve giao thoa cua cac tien trinh va dia chi dich, khong chua dau hieu ve mot hanh vi tan cong. Cac thong ke ve so luong ket noi, dia chi dich, v
+  [None] 10.0.1.100_pan:traffic_w2017-08-26 08:00:00+00:00  triage_passed=False
+      ly do Triage: Doan log nay chinh xac truy van cac dia chi 45.77.65.211, khong co dau hieu cua hanh vi tan cong. Cac thong ke du lieu, bao gom so ket noi, thoi gian giua cac ket noi, va luong du lieu, khong phat hie
+
+Technique chon tren phien C2: {'None': 10, 'T1071.001': 2}
+
+----------------------------------------------------------------------
+BIEN THE B: chi tiet
+----------------------------------------------------------------------
+Cac cua so chua kiem chung bi bao dong (11):
+  [T1071.001] 10.0.1.200_pan:traffic_w2017-08-26 06:50:00+00:00 (319 su kien)
+      ly do Triage: Doan log nhan biết 319 sự kiện kết nối đến địa chỉ IP 52.40.10.231:443, chủ yếu qua giao thức SSL và ứng dụng Splunk. Mặc dù Splunk là một công cụ quản lý log phổ biến, nhưng lưu lượng mạng liên tục đ
+  [T1071.001] 10.0.1.200_pan:traffic_w2017-08-26 07:20:00+00:00 (319 su kien)
+      ly do Triage: Doan log cho thấy có nhiều kết nối đến địa chỉ IP cố định (52.40.10.231) với cổng 443, chủ yếu sử dụng ứng dụng SSL và Splunk. Khoảng thời gian giữa các kết nối ngắn và đều đặn, với lưu lượng dữ liệu 
+  [T1071.001] 10.0.1.220_pan:traffic_w2017-08-25 04:50:00+00:00 (8 su kien)
+      ly do Triage: Doanh nghiệp nhận thấy có nhiều kết nối liên tục đến cùng một địa chỉ IP trong một khoảng thời gian ngắn, điều này không thường xảy ra trong hoạt động hệ thống bình thường. Đồng thời, lưu lượng dữ liệ
+  [T1071] 10.0.1.220_pan:traffic_w2017-08-26 05:40:00+00:00 (8 su kien)
+      ly do Triage: Doanh nghiệp nhận thấy có nhiều kết nối liên tục đến cùng một địa chỉ IP trong một khoảng thời gian ngắn, điều này thường không phổ biến trong hoạt động bình thường. Đồng thời, lưu lượng dữ liệu trong
+  [T1071.001] 10.0.1.220_pan:traffic_w2017-08-26 06:00:00+00:00 (7 su kien)
+      ly do Triage: Doanh nghiệp có lưu lượng mạng liên tục kết nối đến cùng một địa chỉ đích trong một khoảng thời gian ngắn, với khoảng cách thời gian giữa các kết nối không đều, đặc biệt là khi kết nối UDP đến cổng NT
+  [T1071] 10.0.1.220_pan:traffic_w2017-08-26 06:30:00+00:00 (6 su kien)
+      ly do Triage: Doanh nghiệp nhận thấy có nhiều kết nối liên tục đến cùng một địa chỉ IP trong một khoảng thời gian ngắn, điều này thường không phổ biến trong hoạt động bình thường. Đồng thời, lưu lượng dữ liệu trong
+  [T1071] 10.0.1.220_pan:traffic_w2017-08-26 06:50:00+00:00 (8 su kien)
+      ly do Triage: Doanh nghiệp nhận thấy có nhiều kết nối liên tục đến cùng một địa chỉ IP trong một khoảng thời gian ngắn, đồng thời thời gian giữa các kết nối có độ lệch chuẩn nhỏ, chỉ 98.8 giây. Điều này có thể là d
+  [T1205] 10.0.1.220_pan:traffic_w2017-08-26 08:00:00+00:00 (8 su kien)
+      ly do Triage: Doanh nghiệp nhận thấy có nhiều kết nối liên tục đến cùng một địa chỉ IP trong một khoảng thời gian ngắn, điều này thường không phổ biến trong hoạt động bình thường. Đồng thời, lưu lượng dữ liệu trong
+  [T1071] 10.0.1.222_pan:traffic_w2017-08-25 04:40:00+00:00 (6 su kien)
+      ly do Triage: Doanh nghiệp nhận thấy có nhiều kết nối liên tục đến cùng một địa chỉ IP trong một khoảng thời gian ngắn, điều này thường là dấu hiệu của hoạt động không chính thức. Đồng thời, giao thức UDP được sử d
+  [T1071.001] 10.0.1.222_pan:traffic_w2017-08-26 07:00:00+00:00 (6 su kien)
+      ly do Triage: Doanh nghiệp nhận thấy có nhiều kết nối liên tục đến cùng một địa chỉ đích trong một khoảng thời gian ngắn, đồng thời với việc sử dụng giao thức UDP và ứng dụng NTP. Điều này có thể là dấu hiệu của ho
+  ... va 1 cua so nua (xem file JSON)
+
+Phien C2 VAN bi bo sot (10/12):
+  [None] 10.0.2.109_pan:traffic_w2017-08-26 05:40:00+00:00  triage_passed=False
+      ly do Triage: Log bao cao ve giao thoa mang voi 45.77.65.211, port 443, va su dung SSL. Thong tin nay khong phat hien noi dung cua cac tien trinh hoac hanh dong khac. Nhip becon giua cac ket noi la deu, va ung dung
+  [None] 10.0.1.101_pan:traffic_w2017-08-26 07:40:00+00:00  triage_passed=False
+      ly do Triage: Log này chỉ ra rằng có 218 sự kiện ghi log, tất cả đều có cùng địa chỉ đích 45.77.65.211 và cùng cổng đích 443, ứng dụng là ssl, và hành động là cho phép. Bytes giao tiếp trung bình và tổng cũng không
+  [None] 10.0.1.101_pan:traffic_w2017-08-26 07:30:00+00:00  triage_passed=False
+      ly do Triage: Log hiển thị lưu lượng mạng ổn định, với nhiều kết nối đến cùng một địa chỉ đích (443) và các thông tin về ứng dụng (ssl) đều là hoạt động bình thường của hệ thống. Không có dấu hiệu bất thường về lưu
+  [None] 10.0.1.101_pan:traffic_w2017-08-26 06:40:00+00:00  triage_passed=False
+      ly do Triage: Log này chỉ ra rằng có 440 sự kiện giao tiếp mạng đến địa chỉ IP 45.77.65.211 trên cổng 443 (HTTPS) với ứng dụng SSL. Các hành động đều được cho phép và không có dấu hiệu bất thường về lưu lượng dữ li
+  [None] 10.0.1.100_pan:traffic_w2017-08-26 08:00:00+00:00  triage_passed=False
+      ly do Triage: Doan log nay chinh xac truy van cac dien giang thong tin ve giao thoa cua cac tien trinh chuan ben trong he thong va cac ket noi mang. Cac thong ke ve so luong ket noi, dia chi dich, va luong du lieu 
+
+Technique chon tren phien C2: {'None': 10, 'T1071.001': 2}
+
+======================================================================
+KET LUAN THEO TIEU CHI DAT RA TRUOC
+======================================================================
+KHONG bien the nao dat ca hai nguong. Khong ap dung thay doi nao.
+
+[+] Da luu chi tiet: knowledge_base/step12_triage_results.json
+[i] Hay gui toan bo output vao chat.

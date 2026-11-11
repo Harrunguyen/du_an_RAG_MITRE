@@ -1,0 +1,69 @@
+[*] Tim thay 2 file: ['normalized_logs_c2_traffic.parquet', 'normalized_logs_execution_persistence.parquet']
+[+] Tong so dong: 93482
+Cot: ['timestamp', 'src_ip', 'dst_ip', 'session_id', 'source_type', 'scenario', 'raw_text']
+timestamp      datetime64[ns, UTC]
+src_ip                      object
+dst_ip                      object
+session_id                  object
+source_type                 object
+scenario                    object
+raw_text                    object
+
+=== (1) Phan bo (source_type, scenario) ===
+source_type                                          scenario             
+WinEventLog:Security                                 execution_persistence    20400
+XmlWinEventLog:Microsoft-Windows-Sysmon/Operational  execution_persistence    31266
+pan:traffic                                          c2_traffic               41816
+
+=== (2) pan:traffic: 41816 dong ===
+             dong  src_ip                        tu                       den
+scenario                                                                     
+c2_traffic  41816       4 2017-08-25 04:31:08+00:00 2017-08-26 08:26:05+00:00
+
+Theo (scenario, src_ip), 15 nhom lon nhat:
+scenario    src_ip    
+c2_traffic  10.0.2.107    13624
+            10.0.1.100    10133
+            10.0.2.109     9948
+            10.0.1.101     8111
+
+Top 10 IP dich toan pan:traffic:
+dst
+45.77.65.211    41816
+
+=== (3) Dong mau (moi scenario 3 dong), in tung truong ===
+
+--- scenario=c2_traffic ---
+  [46 truong]  3:type=TRAFFIC | 4:subtype=end | 7:src_ip=10.0.1.100 | 8:dst_ip=45.77.65.211 | 14:application=ssl | 20:log_action=Jupiter | 22:session_id=53167 | 23:repeat_count=1 | 24:src_port=55880 | 25:dst_port=443 | 26:nat_src_port=61184 | 27:nat_dst_port=443 | 28:flags=0x40001c | 29:protocol=tcp | 30:action=allow | 31:bytes?=2530 | 32:bytes_sent?=901 | 33:bytes_recv?=1629 | 34:packets?=13 | 36:elapsed?=1
+  [46 truong]  3:type=TRAFFIC | 4:subtype=start | 7:src_ip=10.0.1.100 | 8:dst_ip=45.77.65.211 | 14:application=ssl | 20:log_action=Jupiter | 22:session_id=48130 | 23:repeat_count=1 | 24:src_port=55895 | 25:dst_port=443 | 26:nat_src_port=21557 | 27:nat_dst_port=443 | 28:flags=0x400000 | 29:protocol=tcp | 30:action=allow | 31:bytes?=505 | 32:bytes_sent?=439 | 33:bytes_recv?=66 | 34:packets?=4 | 36:elapsed?=0
+  [46 truong]  3:type=TRAFFIC | 4:subtype=end | 7:src_ip=10.0.1.100 | 8:dst_ip=45.77.65.211 | 14:application=ssl | 20:log_action=Jupiter | 22:session_id=53171 | 23:repeat_count=1 | 24:src_port=55881 | 25:dst_port=443 | 26:nat_src_port=44172 | 27:nat_dst_port=443 | 28:flags=0x40001c | 29:protocol=tcp | 30:action=allow | 31:bytes?=2470 | 32:bytes_sent?=901 | 33:bytes_recv?=1569 | 34:packets?=12 | 36:elapsed?=1
+
+=== (4) Cua so truot 10 phut / buoc 5 phut, chi pan:traffic ===
+Tong so cua so: 196
+            cua_so  n_median  n_max  mot_dich_ge80
+scenario                                          
+c2_traffic     196     430.0    648            196
+
+=== (5) IP dich cua cac phien C2 trong Ground Truth ===
+                                           session_id    scenario      src_ip        dst_ip                 start_time                   end_time  num_events
+60  10.0.2.109_pan:traffic_w2017-08-26 05:40:00+00:00  c2_traffic  10.0.2.109  45.77.65.211  2017-08-26 05:40:00+00:00  2017-08-26 05:49:59+00:00         423
+61  10.0.2.107_pan:traffic_w2017-08-25 05:00:00+00:00  c2_traffic  10.0.2.107  45.77.65.211  2017-08-25 05:00:00+00:00  2017-08-25 05:09:59+00:00         635
+62  10.0.2.107_pan:traffic_w2017-08-26 07:40:00+00:00  c2_traffic  10.0.2.107  45.77.65.211  2017-08-26 07:40:01+00:00  2017-08-26 07:49:59+00:00         637
+63  10.0.1.101_pan:traffic_w2017-08-26 07:40:00+00:00  c2_traffic  10.0.1.101  45.77.65.211  2017-08-26 07:40:01+00:00  2017-08-26 07:49:59+00:00         218
+64  10.0.1.101_pan:traffic_w2017-08-26 07:30:00+00:00  c2_traffic  10.0.1.101  45.77.65.211  2017-08-26 07:30:01+00:00  2017-08-26 07:39:59+00:00         219
+65  10.0.1.101_pan:traffic_w2017-08-26 06:40:00+00:00  c2_traffic  10.0.1.101  45.77.65.211  2017-08-26 06:40:00+00:00  2017-08-26 06:49:58+00:00         440
+66  10.0.1.100_pan:traffic_w2017-08-26 08:00:00+00:00  c2_traffic  10.0.1.100  45.77.65.211  2017-08-26 08:00:00+00:00  2017-08-26 08:09:58+00:00         434
+67  10.0.2.109_pan:traffic_w2017-08-25 05:20:00+00:00  c2_traffic  10.0.2.109  45.77.65.211  2017-08-25 05:20:02+00:00  2017-08-25 05:22:51+00:00         121
+68  10.0.1.100_pan:traffic_w2017-08-26 06:00:00+00:00  c2_traffic  10.0.1.100  45.77.65.211  2017-08-26 06:00:02+00:00  2017-08-26 06:09:58+00:00         432
+69  10.0.1.100_pan:traffic_w2017-08-25 04:30:00+00:00  c2_traffic  10.0.1.100  45.77.65.211  2017-08-25 04:31:08+00:00  2017-08-25 04:39:58+00:00         384
+70  10.0.1.100_pan:traffic_w2017-08-26 07:20:00+00:00  c2_traffic  10.0.1.100  45.77.65.211  2017-08-26 07:20:00+00:00  2017-08-26 07:29:59+00:00         435
+71  10.0.1.101_pan:traffic_w2017-08-25 05:20:00+00:00  c2_traffic  10.0.1.101  45.77.65.211  2017-08-25 05:20:00+00:00  2017-08-25 05:22:51+00:00         126
+
+IP dich 45.77.65.211: 41816 dong pan:traffic
+scenario    src_ip    
+c2_traffic  10.0.1.100    10133
+            10.0.1.101     8111
+            10.0.2.107    13624
+            10.0.2.109     9948
+
+[+] Xong (chi doc). Gui toan bo output vao chat.

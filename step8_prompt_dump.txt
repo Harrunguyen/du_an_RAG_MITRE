@@ -1,0 +1,241 @@
+[+] Ground Truth: knowledge_base/ground_truth_v2_nohint.csv  (12 phien tan cong)
+[+] TOP_TECHNIQUES=8  DESC_SNIPPET_CHARS=400
+
+======================================================================
+(1) PROMPT TRIAGE DAY DU - phien dong 60
+======================================================================
+Ban la chuyen gia phan tich an ninh mang giau kinh nghiem. Doc doan log
+sau va danh gia: day co phai la hanh vi TAN CONG/DANG NGO hay chi la HOAT DONG
+HANH CHINH/HE THONG BINH THUONG.
+
+DOAN LOG:
+Network traffic summary: 223 connections (423 log events: 212 end, 211 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (423). Destination ports (log events): 443 (423). Applications (log events): ssl (423). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 3462, min 373, max 3598; total sent 296957, total received 530770. Time between consecutive connections: median 3.0 s, mean 2.7 s, standard deviation 0.8 s, min 0.0 s, max 4.0 s.
+
+LUU Y QUAN TRONG: nhieu log he thong mo ta cac hanh dong nhu "tao tien trinh",
+"thao tac token", "truy cap dich vu" - day la NGON NGU KY THUAT BINH THUONG cua
+he dieu hanh, KHONG tu dong dong nghia voi tan cong. Hay xem xet: tien trinh co
+phai phan mem/dich vu da biet la hop phap khong (vd Splunk, Office, phan mem
+diet virus, cong cu he thong Windows chuan)? Tai khoan thuc hien co phai tai
+khoan may/dich vu (ket thuc bang $) hay SYSTEM/LOCAL SERVICE thuc hien hanh
+dong thuong quy khong?
+
+LUU Y THEM (quan trong): TEN tien trinh hop phap KHONG dong nghia voi HANH DONG
+hop phap. Cac cong cu he thong Windows chuan (vd netsh, powershell, certutil,
+rundll32, mshta, wmic...) van thuong xuyen bi LOI DUNG (LOLBins) de thuc hien
+hanh dong doc hai. Vi vay, DU TEN TIEN TRINH QUEN THUOC, van phai xem xet KY
+HANH DONG CU THE dang dien ra, vi du: mo/them rule firewall INBOUND cho 1
+chuong trinh nam trong thu muc nguoi dung (vd AppData) voi pham vi remoteip=any;
+hoac 1 tien trinh (ke ca powershell.exe) ket noi toi dia chi 169.254.169.254
+(dia chi metadata cua may ao tren cloud, thuong bi lam dung trong tan cong
+SSRF/khai thac ung dung web). Nhung hanh dong nhu vay la BAT THUONG va can duoc
+coi la dang ngo, BAT KE tien trinh thuc hien co phai cong cu he thong chuan
+hay khong.
+
+Chi duoc dung tieng Viet trong truong "reasoning" cua JSON tra ve, tuyet doi
+khong duoc dung tieng Trung hoac bat ky ngon ngu nao khac.
+
+Chi tra ve JSON: {"is_suspicious": true/false, "reasoning": "giai thich ngan gon"}
+
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+
+======================================================================
+(2) PROMPT CHINH DAY DU - phien dong 60, pool=15
+======================================================================
+Ban la tro ly phan tich an ninh mang. Nhiem vu: doc doan log duoi day va XAC DINH ky thuat tan
+cong MITRE ATT&CK phu hop nhat, CHI duoc chon trong so cac UNG VIEN da duoc truy xuat ben duoi.
+KHONG duoc tu bia ra Technique ID nao khac ngoai danh sach ung vien.
+
+DOAN LOG CAN PHAN TICH:
+Network traffic summary: 223 connections (423 log events: 212 end, 211 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (423). Destination ports (log events): 443 (423). Applications (log events): ssl (423). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 3462, min 373, max 3598; total sent 296957, total received 530770. Time between consecutive connections: median 3.0 s, mean 2.7 s, standard deviation 0.8 s, min 0.0 s, max 4.0 s.
+
+CAC TACTIC UNG VIEN (da truy xuat tu co so tri thuc MITRE ATT&CK):
+- TA0011 (Command and Control), do tin cay retrieval=2.00
+- TA0007 (Discovery), do tin cay retrieval=1.75
+
+CAC TECHNIQUE UNG VIEN (da loc theo pham vi Tactic o tren):
+- T1090 (Proxy), do tin cay retrieval=1.92
+  Mo ta: Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap. (Cit
+- T1090.002 (External Proxy), do tin cay retrieval=1.74
+  Mo ta: Adversaries may use an external proxy to act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap. (Citation: Trend Micro APT Attack Tools) Advers
+- T1071.003 (Mail Protocols), do tin cay retrieval=1.89
+  Mo ta: Adversaries may communicate using application layer protocols associated with electronic mail delivery to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Protocols such as SMTP/S, POP3/S, and IMAP that carry electronic ma
+- T1205.001 (Port Knocking), do tin cay retrieval=1.79
+  Mo ta: Adversaries may use port knocking to hide open ports used for persistence or command and control. To enable a port, an adversary sends a series of attempted connections to a predefined sequence of closed ports. After the sequence is completed, opening a port is often accomplished by the host based firewall, but could also be implemented by custom software. This technique has been observed b
+- T1071.001 (Web Protocols), do tin cay retrieval=2.00
+  Mo ta: Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Protocols such as HTTP/S(Citation: CrowdStrike Putter Panda) and WebSocket(Citat
+- T1572 (Protocol Tunneling), do tin cay retrieval=1.81
+  Mo ta: Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems. Tunneling involves explicitly encapsulating a protocol within another. This behavior may conceal malicious traffic by blending in with existing traffic and/or provide an outer layer of encryption (sim
+- T1071 (Application Layer Protocol), do tin cay retrieval=1.79
+  Mo ta: Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Adversaries may utilize many different protocols, including those used for web browsing, transferring fi
+- T1040 (Network Sniffing), do tin cay retrieval=1.69
+  Mo ta: Adversaries may passively sniff network traffic to capture information about an environment, including authentication material passed over the network. Network sniffing refers to using the network interface on a system to monitor or capture information sent over a wired or wireless connection. An adversary may place a network interface into promiscuous mode to passively access data in trans
+
+CAC IoC LIEN QUAN PHAT HIEN TRONG LOG:
+- IP 45.77.65.211: KHONG co trong CSDL IoC (chi la ket qua tim gan dung)
+- IP 45.77.65.211: KHONG co trong CSDL IoC (chi la ket qua tim gan dung)
+- IP 45.77.65.211: KHONG co trong CSDL IoC (chi la ket qua tim gan dung)
+
+HUONG DAN UNG PHO SU CO LIEN QUAN (NIST SP 800-61):
+- easier, the best remedy is to build a team of highly experienced and proficient staff members who can
+analyze the precursors and indicators effectively and efficiently and take appropriate actions. Wi
+- Source Description
+Alerts
+IDPSs IDPS products identify suspicious events and record pertinent data regarding them, including the
+date and time the attack was detected, the type of attack, the source a
+
+QUY TAC BAT BUOC:
+1. CHI duoc chon technique_id nam trong danh sach "CAC TECHNIQUE UNG VIEN" o tren.
+2. Neu KHONG co ung vien nao thuc su phu hop/du tin cay, tra ve technique_id = "Uncertain"
+   va giai thich ly do trong "rationale". KHONG duoc doan mo.
+3. "evidence" phai la 1 doan trich NGUYEN VAN (duoi 200 ky tu) TU CHINH "DOAN LOG CAN PHAN TICH" o tren.
+4. QUAN TRONG - PHAN BIET RO 2 LOAI MA:
+   - "tactic" la ten Tactic (vi du: "Command and Control"), KHONG PHAI ma dang TAxxxx.
+   - "technique_id" BAT BUOC phai la 1 trong CHINH XAC cac gia tri sau: T1090, T1090.002, T1071.003, T1205.001, T1071.001, T1572, T1071, T1040,
+     hoac chuoi "Uncertain". TUYET DOI KHONG duoc dien ma dang TAxxxx vao truong "technique_id".
+5. QUAN TRONG NHAT - TRANH THIEN VI VI TRI: danh sach Technique ung vien o tren
+   KHONG duoc xep theo do chinh xac - Technique DUNG NHAT co the nam BAT KY vi
+   tri nao trong danh sach, ke ca cuoi danh sach. TUYET DOI KHONG duoc chi chon
+   Technique dau tien vi no de thay nhat. Truoc khi chon, hay so sanh it nhat
+   3-5 Technique co ve lien quan nhat, tim dac diem RIENG BIET cua tung cai
+   (vd: co nhac toi "non-standard port" khong? co "dynamic DNS/domain generation"
+   khong? co "proxy relay" khong? co "standard web protocol/HTTPS port 443"
+   khong?) roi doi chieu voi bang chung CU THE trong log truoc khi quyet dinh.
+6. Dien truong "comparison_analysis" TRUOC KHI dien "technique_id" - trinh bay
+   ngan gon qua trinh so sanh 3-5 ung vien va ly do loai tru cac ung vien khac.
+7. Chi tra ve DUY NHAT 1 doi tuong JSON hop le, khong them van ban nao khac,
+   dung DUNG THU TU cac truong sau (comparison_analysis phai dung TRUOC
+   technique_id):
+{"tactic": "...", "comparison_analysis": "...", "technique_id": "...", "confidence": "High/Medium/Low", "evidence": "...", "mitigation": "...", "rationale": "..."}
+8. TRA LOI: Tat ca cac truong van ban (comparison_analysis, rationale, mitigation)
+   BAT BUOC chi duoc viet bang tieng Viet. TUYET DOI KHONG duoc dung tieng Trung
+   hoac bat ky ngon ngu nao khac, du mot phan.
+
+
+--- ket qua lookup_iocs_in_text (pool 15) ---
+[{'id': 'ioc_chunk_80', 'document': 'Indicator: 45.3.62.99 (loai: IPv4)\nMo ta: General activity. healthcare-sector honeypot. confidence 61/100. source: TSEC T-Pot honeypot network\nNguon Pulse: TSEC Honeypot: General Activity - Week of 2026-08-24\nTags: honeypot;threat-intelligence;tpot', 'metadata': {'indicator_type': 'IPv4', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: General Activity - Week of 2026-08-24', 'tags': 'honeypot;threat-intelligence;tpot'}, 'score': 1.0, 'vector_score': 1.0, 'bm25_score': 0.0, 'match_type': 'hybrid_fallback', 'queried_ip': '45.77.65.211'}, {'id': 'ioc_chunk_23', 'document': 'Indicator: 45.130.203.245 (loai: IPv4)\nMo ta: Brute force. education-sector honeypot. http:recon-crawler. confidence 71/100. source: TSEC T-Pot honeypot network\nNguon Pulse: TSEC Honeypot: Brute Force - Week of 2026-08-24\nTags: brute-force;honeypot;credential-attack;tpot', 'metadata': {'indicator_type': 'IPv4', 'tags': 'brute-force;honeypot;credential-attack;tpot', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 2026-08-24'}, 'score': 0.9967165645101109, 'vector_score': 0.9967165645101109, 'bm25_score': 0.0, 'match_type': 'hybrid_fallback', 'queried_ip': '45.77.65.211'}, {'id': 'ioc_chunk_29', 'document': 'Indicator: 45.191.64.143 (loai: IPv4)\nMo ta: Brute force. government-sector honeypot. confidence 65/100. source: TSEC T-Pot honeypot network\nNguon Pulse: TSEC Honeypot: Brute Force - Week of 2026-08-24\nTags: brute-force;honeypot;credential-attack;tpot', 'metadata': {'tags': 'brute-force;honeypot;credential-attack;tpot', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 2026-08-24', 'indicator_type': 'IPv4', 'doc_type': 'ioc'}, 'score': 0.9953709677931305, 'vector_score': 0.9953709677931305, 'bm25_score': 0.0, 'match_type': 'hybrid_fallback', 'queried_ip': '45.77.65.211'}]
+
+======================================================================
+(2) PROMPT CHINH DAY DU - phien dong 60, pool=30
+======================================================================
+Ban la tro ly phan tich an ninh mang. Nhiem vu: doc doan log duoi day va XAC DINH ky thuat tan
+cong MITRE ATT&CK phu hop nhat, CHI duoc chon trong so cac UNG VIEN da duoc truy xuat ben duoi.
+KHONG duoc tu bia ra Technique ID nao khac ngoai danh sach ung vien.
+
+DOAN LOG CAN PHAN TICH:
+Network traffic summary: 223 connections (423 log events: 212 end, 211 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (423). Destination ports (log events): 443 (423). Applications (log events): ssl (423). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 3462, min 373, max 3598; total sent 296957, total received 530770. Time between consecutive connections: median 3.0 s, mean 2.7 s, standard deviation 0.8 s, min 0.0 s, max 4.0 s.
+
+CAC TACTIC UNG VIEN (da truy xuat tu co so tri thuc MITRE ATT&CK):
+- TA0011 (Command and Control), do tin cay retrieval=2.00
+- TA0007 (Discovery), do tin cay retrieval=1.75
+
+CAC TECHNIQUE UNG VIEN (da loc theo pham vi Tactic o tren):
+- T1090 (Proxy), do tin cay retrieval=1.92
+  Mo ta: Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap. (Cit
+- T1090.001 (Internal Proxy), do tin cay retrieval=1.55
+  Mo ta: Adversaries may use an internal proxy to direct command and control traffic between two or more systems in a compromised environment. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap. (Citation: Trend Micro APT Attack Tools) Adversaries use internal proxies to manage comma
+- T1090.002 (External Proxy), do tin cay retrieval=1.74
+  Mo ta: Adversaries may use an external proxy to act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap. (Citation: Trend Micro APT Attack Tools) Advers
+- T1071.003 (Mail Protocols), do tin cay retrieval=1.89
+  Mo ta: Adversaries may communicate using application layer protocols associated with electronic mail delivery to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Protocols such as SMTP/S, POP3/S, and IMAP that carry electronic ma
+- T1205.001 (Port Knocking), do tin cay retrieval=1.79
+  Mo ta: Adversaries may use port knocking to hide open ports used for persistence or command and control. To enable a port, an adversary sends a series of attempted connections to a predefined sequence of closed ports. After the sequence is completed, opening a port is often accomplished by the host based firewall, but could also be implemented by custom software. This technique has been observed b
+- T1071.001 (Web Protocols), do tin cay retrieval=2.00
+  Mo ta: Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Protocols such as HTTP/S(Citation: CrowdStrike Putter Panda) and WebSocket(Citat
+- T1572 (Protocol Tunneling), do tin cay retrieval=1.81
+  Mo ta: Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems. Tunneling involves explicitly encapsulating a protocol within another. This behavior may conceal malicious traffic by blending in with existing traffic and/or provide an outer layer of encryption (sim
+- T1071 (Application Layer Protocol), do tin cay retrieval=1.79
+  Mo ta: Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Adversaries may utilize many different protocols, including those used for web browsing, transferring fi
+
+CAC IoC LIEN QUAN PHAT HIEN TRONG LOG:
+- IP 45.77.65.211: KHONG co trong CSDL IoC (chi la ket qua tim gan dung)
+- IP 45.77.65.211: KHONG co trong CSDL IoC (chi la ket qua tim gan dung)
+- IP 45.77.65.211: KHONG co trong CSDL IoC (chi la ket qua tim gan dung)
+
+HUONG DAN UNG PHO SU CO LIEN QUAN (NIST SP 800-61):
+- easier, the best remedy is to build a team of highly experienced and proficient staff members who can
+analyze the precursors and indicators effectively and efficiently and take appropriate actions. Wi
+- Source Description
+Alerts
+IDPSs IDPS products identify suspicious events and record pertinent data regarding them, including the
+date and time the attack was detected, the type of attack, the source a
+
+QUY TAC BAT BUOC:
+1. CHI duoc chon technique_id nam trong danh sach "CAC TECHNIQUE UNG VIEN" o tren.
+2. Neu KHONG co ung vien nao thuc su phu hop/du tin cay, tra ve technique_id = "Uncertain"
+   va giai thich ly do trong "rationale". KHONG duoc doan mo.
+3. "evidence" phai la 1 doan trich NGUYEN VAN (duoi 200 ky tu) TU CHINH "DOAN LOG CAN PHAN TICH" o tren.
+4. QUAN TRONG - PHAN BIET RO 2 LOAI MA:
+   - "tactic" la ten Tactic (vi du: "Command and Control"), KHONG PHAI ma dang TAxxxx.
+   - "technique_id" BAT BUOC phai la 1 trong CHINH XAC cac gia tri sau: T1090, T1090.001, T1090.002, T1071.003, T1205.001, T1071.001, T1572, T1071,
+     hoac chuoi "Uncertain". TUYET DOI KHONG duoc dien ma dang TAxxxx vao truong "technique_id".
+5. QUAN TRONG NHAT - TRANH THIEN VI VI TRI: danh sach Technique ung vien o tren
+   KHONG duoc xep theo do chinh xac - Technique DUNG NHAT co the nam BAT KY vi
+   tri nao trong danh sach, ke ca cuoi danh sach. TUYET DOI KHONG duoc chi chon
+   Technique dau tien vi no de thay nhat. Truoc khi chon, hay so sanh it nhat
+   3-5 Technique co ve lien quan nhat, tim dac diem RIENG BIET cua tung cai
+   (vd: co nhac toi "non-standard port" khong? co "dynamic DNS/domain generation"
+   khong? co "proxy relay" khong? co "standard web protocol/HTTPS port 443"
+   khong?) roi doi chieu voi bang chung CU THE trong log truoc khi quyet dinh.
+6. Dien truong "comparison_analysis" TRUOC KHI dien "technique_id" - trinh bay
+   ngan gon qua trinh so sanh 3-5 ung vien va ly do loai tru cac ung vien khac.
+7. Chi tra ve DUY NHAT 1 doi tuong JSON hop le, khong them van ban nao khac,
+   dung DUNG THU TU cac truong sau (comparison_analysis phai dung TRUOC
+   technique_id):
+{"tactic": "...", "comparison_analysis": "...", "technique_id": "...", "confidence": "High/Medium/Low", "evidence": "...", "mitigation": "...", "rationale": "..."}
+8. TRA LOI: Tat ca cac truong van ban (comparison_analysis, rationale, mitigation)
+   BAT BUOC chi duoc viet bang tieng Viet. TUYET DOI KHONG duoc dung tieng Trung
+   hoac bat ky ngon ngu nao khac, du mot phan.
+
+
+--- ket qua lookup_iocs_in_text (pool 30) ---
+[{'id': 'ioc_chunk_80', 'document': 'Indicator: 45.3.62.99 (loai: IPv4)\nMo ta: General activity. healthcare-sector honeypot. confidence 61/100. source: TSEC T-Pot honeypot network\nNguon Pulse: TSEC Honeypot: General Activity - Week of 2026-08-24\nTags: honeypot;threat-intelligence;tpot', 'metadata': {'indicator_type': 'IPv4', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: General Activity - Week of 2026-08-24', 'tags': 'honeypot;threat-intelligence;tpot'}, 'score': 1.0, 'vector_score': 1.0, 'bm25_score': 0.0, 'match_type': 'hybrid_fallback', 'queried_ip': '45.77.65.211'}, {'id': 'ioc_chunk_23', 'document': 'Indicator: 45.130.203.245 (loai: IPv4)\nMo ta: Brute force. education-sector honeypot. http:recon-crawler. confidence 71/100. source: TSEC T-Pot honeypot network\nNguon Pulse: TSEC Honeypot: Brute Force - Week of 2026-08-24\nTags: brute-force;honeypot;credential-attack;tpot', 'metadata': {'indicator_type': 'IPv4', 'tags': 'brute-force;honeypot;credential-attack;tpot', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 2026-08-24'}, 'score': 0.9967165645101109, 'vector_score': 0.9967165645101109, 'bm25_score': 0.0, 'match_type': 'hybrid_fallback', 'queried_ip': '45.77.65.211'}, {'id': 'ioc_chunk_29', 'document': 'Indicator: 45.191.64.143 (loai: IPv4)\nMo ta: Brute force. government-sector honeypot. confidence 65/100. source: TSEC T-Pot honeypot network\nNguon Pulse: TSEC Honeypot: Brute Force - Week of 2026-08-24\nTags: brute-force;honeypot;credential-attack;tpot', 'metadata': {'tags': 'brute-force;honeypot;credential-attack;tpot', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 2026-08-24', 'indicator_type': 'IPv4', 'doc_type': 'ioc'}, 'score': 0.9953709677931305, 'vector_score': 0.9953709677931305, 'bm25_score': 0.0, 'match_type': 'hybrid_fallback', 'queried_ip': '45.77.65.211'}]
+
+======================================================================
+(3) VI TRI VA DIEM SO CUA T1071.001 SO VOI T1090.002 TREN 12 PHIEN
+======================================================================
+
+--- pool 15 (danh sach dua cho LLM: 8 ung vien) ---
+ dong |   hang T1071.001    diem |   hang T1090.002    diem | ung vien hang 1
+   60 |              5/8    2.00 |              2/8    1.74 | T1090 (1.92)
+   61 |              6/8    1.99 |              2/8    1.73 | T1090 (1.91)
+   62 |              5/8    1.99 |              2/8    1.73 | T1090 (1.91)
+   63 |              7/8    2.00 |              1/8    1.72 | T1090.002 (1.72)
+   64 |              7/8    2.00 |              1/8    1.73 | T1090.002 (1.73)
+   65 |              8/8    2.00 |              1/8    1.73 | T1090.002 (1.73)
+   66 |              7/8    2.00 |              1/8    1.73 | T1090.002 (1.73)
+   67 |              4/8    2.00 |              2/8    1.73 | T1090 (1.91)
+   68 |              5/8    2.00 |              1/8    1.73 | T1090.002 (1.73)
+   69 |              3/8    2.00 |              1/8    1.73 | T1090.002 (1.73)
+   70 |              7/8    2.00 |              1/8    1.72 | T1090.002 (1.72)
+   71 |              7/8    2.00 |              1/8    1.73 | T1090.002 (1.73)
+
+--- pool 30 (danh sach dua cho LLM: 8 ung vien) ---
+ dong |   hang T1071.001    diem |   hang T1090.002    diem | ung vien hang 1
+   60 |              6/8    2.00 |              3/8    1.74 | T1090 (1.92)
+   61 |         KHONG CO       - |              3/8    1.73 | T1090 (1.91)
+   62 |              5/8    1.99 |              4/8    1.73 | T1090 (1.91)
+   63 |              8/8    2.00 |              1/8    1.72 | T1090.002 (1.72)
+   64 |         KHONG CO       - |              1/8    1.73 | T1090.002 (1.73)
+   65 |         KHONG CO       - |              1/8    1.73 | T1090.002 (1.73)
+   66 |         KHONG CO       - |              1/8    1.73 | T1090.002 (1.73)
+   67 |              7/8    2.00 |              2/8    1.73 | T1090 (1.91)
+   68 |              5/8    2.00 |              2/8    1.73 | T1090 (1.91)
+   69 |              8/8    2.00 |              2/8    1.73 | T1090 (1.92)
+   70 |         KHONG CO       - |              1/8    1.72 | T1090.002 (1.72)
+   71 |         KHONG CO       - |              1/8    1.73 | T1090.002 (1.73)
+
+======================================================================
+(4) DOAN MO TA 400 KY TU MA LLM THUC SU DOC DUOC
+======================================================================
+
+--- T1090.002 (External Proxy) ---
+  Mo ta day du dai 874 ky tu; LLM chi doc 400 ky tu dau:
+  [LLM DOC] Mo ta: Adversaries may use an external proxy to act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap. (Citation: Trend Micro APT Attack Tools) Advers
+  [BI CAT ] aries use these types of proxies to manage command and control communications, to provide resiliency in the face of connection loss, or to ride over existing trusted communications paths to avoid suspicion. External connection proxies are used to mask the destination of C2 traffic and are typically implemented with port redirectors. Cac nen tang anh huong: ESXi, Linux, macOS, Network Devices, Wind
+
+--- T1071.001 (Web Protocols) ---
+  Mo ta day du dai 889 ky tu; LLM chi doc 400 ky tu dau:
+  [LLM DOC] Mo ta: Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Protocols such as HTTP/S(Citation: CrowdStrike Putter Panda) and WebSocket(Citat
+  [BI CAT ] ion: Brazking-Websockets) that carry web traffic may be very common in environments. HTTP/S packets have many fields and headers in which data can be concealed. An adversary may abuse these protocols to communicate with systems under their control within a victim network while also mimicking normal, expected traffic. Cac nen tang anh huong: ESXi, Linux, macOS, Network Devices, Windows Bien phap gi
+
+[+] Xong (chi doc, khong goi LLM). Gui toan bo output vao chat.

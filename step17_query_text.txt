@@ -1,0 +1,59 @@
+[+] Co so tri thuc: 697 Technique
+
+==========================================================================================
+TAP: knowledge_base/ground_truth_mordor.csv   (6 phien)
+==========================================================================================
+                             phien       nhan |        toan bo  chi dong lenh   chi su kien  DOI CHUNG
+                                              | (ho/chinh xac) (ho/chinh xac) (ho/chinh xac) ten ky thuat
+  mordor_purplesharp_ad_playbook_I      T1110 |        191/225        396/474       107/271          1
+    mordor_log4shell_cve2021_44228      T1190 |        212/212        395/395         17/17          1
+     mordor_cmd_sharpview_pcre_net      T1059 |         68/151            4/4       156/515          1
+mordor_psh_powershell_httplistener      T1059 |          45/69            1/1        52/292          1
+        mordor_empire_launcher_vbs      T1059 |          11/58          14/14          1/38          1
+       mordor_psh_python_webserver      T1059 |         28/209           1/17       156/515          1
+
+==========================================================================================
+TAP: knowledge_base/ground_truth_v2_nohint.csv   (12 phien)
+==========================================================================================
+                             phien       nhan |        toan bo  chi dong lenh   chi su kien  DOI CHUNG
+                                              | (ho/chinh xac) (ho/chinh xac) (ho/chinh xac) ten ky thuat
+10.0.2.109_pan:traffic_w2017-08-26  T1071.001 |            5/5           27/-         42/42          1
+10.0.2.107_pan:traffic_w2017-08-25  T1071.001 |            4/4           23/-         43/43          1
+10.0.2.107_pan:traffic_w2017-08-26  T1071.001 |            4/4           23/-         43/43          1
+10.0.1.101_pan:traffic_w2017-08-26  T1071.001 |            3/3           24/-         42/42          1
+10.0.1.101_pan:traffic_w2017-08-26  T1071.001 |            3/3           24/-         42/42          1
+10.0.1.101_pan:traffic_w2017-08-26  T1071.001 |            3/3           28/-         42/42          1
+10.0.1.100_pan:traffic_w2017-08-26  T1071.001 |            5/5           25/-         45/45          1
+10.0.2.109_pan:traffic_w2017-08-25  T1071.001 |            3/3           22/-         41/41          1
+10.0.1.100_pan:traffic_w2017-08-26  T1071.001 |            4/4           28/-         43/43          1
+10.0.1.100_pan:traffic_w2017-08-25  T1071.001 |            4/4           24/-         43/43          1
+10.0.1.100_pan:traffic_w2017-08-26  T1071.001 |            2/2           23/-         43/43          1
+10.0.1.101_pan:traffic_w2017-08-25  T1071.001 |            5/5           23/-         48/48          1
+
+==========================================================================================
+TONG KET
+==========================================================================================
+
+knowledge_base/ground_truth_mordor.csv  (6 phien)
+          toan_bo: cung ho trong top-8 0/6, hang trung vi 68
+    chi_dong_lenh: cung ho trong top-8 3/6, hang trung vi 14
+      chi_su_kien: cung ho trong top-8 1/6, hang trung vi 107
+        DOI CHUNG: cung ho trong top-8 6/6 (truy van bang chinh ten ky thuat)
+
+knowledge_base/ground_truth_v2_nohint.csv  (12 phien)
+          toan_bo: cung ho trong top-8 12/12, hang trung vi 4
+    chi_dong_lenh: cung ho trong top-8 0/12, hang trung vi 24
+      chi_su_kien: cung ho trong top-8 0/12, hang trung vi 43
+        DOI CHUNG: cung ho trong top-8 12/12 (truy van bang chinh ten ky thuat)
+
+CACH DOC KET QUA
+  - DOI CHUNG gan 100% trong top-8  -> chi muc va embedding hoat dong binh thuong.
+  - 'chi dong lenh' tot hon han 'toan bo' -> van ban truy van la nguyen nhan,
+    sua cach sinh van ban se cai thien duoc.
+  - Moi bien the deu te trong khi DOI CHUNG tot -> khoang cach ngu nghia giua
+    tu vung log va van phong mo ta MITRE moi la nguyen nhan; phai sua co so tri
+    thuc (vd them truong 'data sources' / 'detection' cua MITRE vao van ban duoc
+    nhung), chu khong phai sua van ban truy van.
+
+[i] Day van la phep do chan doan. Moi thay doi sau do phai co tieu chi nghiem
+    thu dat ra truoc va do lai tren CA HAI tap (BOTS va Mordor).

@@ -1,0 +1,75 @@
+[+] Co so tri thuc: 697 Technique, 15 Tactic
+[+] 6 phien trong knowledge_base/ground_truth_mordor.csv
+
+==========================================================================
+mordor_purplesharp_ad_playbook_I   nhan = T1110 (Brute Force)
+==========================================================================
+  Tactic dung cua nhan      : ['credential-access']
+  Top-2 Tactic duoc truy xuat: execution (Execution) diem=2.0, privilege-escalation (Privilege Escalation) diem=1.28
+  => Tactic dung nam trong top-2: KHONG  <-- day la cho dap an bi loai
+  Khi KHONG loc Tactic (696 ung vien):
+     hang cua chinh T1110: 225
+     hang dau tien cung ho T1110: 191 (T1110.004)
+
+==========================================================================
+mordor_log4shell_cve2021_44228   nhan = T1190 (Exploit Public-Facing Application)
+==========================================================================
+  Tactic dung cua nhan      : ['initial-access']
+  Top-2 Tactic duoc truy xuat: execution (Execution) diem=2.0, privilege-escalation (Privilege Escalation) diem=1.43
+  => Tactic dung nam trong top-2: KHONG  <-- day la cho dap an bi loai
+  Khi KHONG loc Tactic (696 ung vien):
+     hang cua chinh T1190: 212
+     hang dau tien cung ho T1190: 212 (T1190)
+
+==========================================================================
+mordor_cmd_sharpview_pcre_net   nhan = T1059 (Command and Scripting Interpreter)
+==========================================================================
+  Tactic dung cua nhan      : ['execution']
+  Top-2 Tactic duoc truy xuat: execution (Execution) diem=2.0, privilege-escalation (Privilege Escalation) diem=1.91
+  => Tactic dung nam trong top-2: CO
+  Khi KHONG loc Tactic (695 ung vien):
+     hang cua chinh T1059: 151
+     hang dau tien cung ho T1059: 68 (T1059.005)
+
+==========================================================================
+mordor_psh_powershell_httplistener   nhan = T1059 (Command and Scripting Interpreter)
+==========================================================================
+  Tactic dung cua nhan      : ['execution']
+  Top-2 Tactic duoc truy xuat: execution (Execution) diem=1.99, collection (Collection) diem=1.84
+  => Tactic dung nam trong top-2: CO
+  Khi KHONG loc Tactic (694 ung vien):
+     hang cua chinh T1059: 69
+     hang dau tien cung ho T1059: 45 (T1059.002)
+
+==========================================================================
+mordor_empire_launcher_vbs   nhan = T1059 (Command and Scripting Interpreter)
+==========================================================================
+  Tactic dung cua nhan      : ['execution']
+  Top-2 Tactic duoc truy xuat: execution (Execution) diem=2.0, privilege-escalation (Privilege Escalation) diem=1.19
+  => Tactic dung nam trong top-2: CO
+  Khi KHONG loc Tactic (697 ung vien):
+     hang cua chinh T1059: 58
+     hang dau tien cung ho T1059: 11 (T1059.001)
+
+==========================================================================
+mordor_psh_python_webserver   nhan = T1059 (Command and Scripting Interpreter)
+==========================================================================
+  Tactic dung cua nhan      : ['execution']
+  Top-2 Tactic duoc truy xuat: execution (Execution) diem=2.0, collection (Collection) diem=1.51
+  => Tactic dung nam trong top-2: CO
+  Khi KHONG loc Tactic (697 ung vien):
+     hang cua chinh T1059: 209
+     hang dau tien cung ho T1059: 28 (T1059.003)
+
+==========================================================================
+TONG KET
+==========================================================================
+Tactic dung nam trong top-2          : 4/6
+Ky thuat cung ho nam trong top-8 khi KHONG loc Tactic: 0/6
+
+CACH DOC: moi phien co 'Tactic dung nam trong top-2 = KHONG' la mot phien ma
+dap an bi loai NGAY TRUOC khi tim Technique. Voi nhung phien do, moi cai tien
+o khau xep hang Technique (ke ca sua doi Buoc 10) deu vo nghia.
+
+[i] Day la phep do chan doan, chua phai de xuat thay doi. Moi thay doi phai
+    co tieu chi nghiem thu dat ra truoc va do lai tren ca hai tap.

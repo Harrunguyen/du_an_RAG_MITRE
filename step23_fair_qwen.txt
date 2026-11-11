@@ -1,0 +1,76 @@
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+[+] Ground Truth : knowledge_base/ground_truth_final.csv  |  72 phien (12 tan cong)
+[+] Dung chung   : model=qwen2.5:7b  temperature=0  num_ctx=8192  timeout=180s  ung vien=8 (pool 15)
+[+] Cong Triage  : goi 1 lan moi phien, dung chung cho B va C; A khong co Triage
+[+] Lan lap      : 3
+[!] B da duoc DINH NGHIA LAI de chi khac C o bo loc Tactic - so cua B
+    KHONG so sanh truc tiep duoc voi bang cu o Muc 4.2.
+[!] Loi LLM dem rieng, KHONG tinh la phat hien duong.
+
+[*] Lan 1/3 .............. xong 21.4 phut  (Triage cho qua 20/72 phien)
+[*] Lan 2/3 .............. xong 19.9 phut  (Triage cho qua 14/72 phien)
+[*] Lan 3/3 .............. xong 18.4 phut  (Triage cho qua 14/72 phien)
+
+====================================================================================================
+KET QUA TUNG LAN  (model=qwen2.5:7b, temperature=0, num_ctx=8192)
+====================================================================================================
+ lan  cfg  Precision   Recall      F1     Exact    Family  loi    TP/FP/TN/FN  tre TB (s)
+   1    A      0.185    1.000   0.312     0.0%    100.0%    7      12/53/0/0         4.8
+   1    B      0.917    0.917   0.917     0.0%      0.0%    6      11/1/53/1         3.0
+   1    C      0.857    1.000   0.923     0.0%      0.0%    5      12/2/53/0         3.2
+   2    A      0.167    1.000   0.286     0.0%    100.0%    0      12/60/0/0         5.1
+   2    B      0.917    0.917   0.917     0.0%      0.0%    0      11/1/59/1         2.5
+   2    C      0.857    1.000   0.923     0.0%      0.0%    0      12/2/58/0         2.2
+   3    A      0.167    1.000   0.286     0.0%    100.0%    0      12/60/0/0         4.2
+   3    B      0.917    0.917   0.917     0.0%      0.0%    0      11/1/59/1         2.5
+   3    C      0.857    1.000   0.923     0.0%      0.0%    0      12/2/58/0         2.2
+
+====================================================================================================
+TRUNG BINH VA KHOANG BIEN DONG QUA CAC LAN LAP
+====================================================================================================
+
+--- A. Khong RAG, khong Triage ---
+  Precision : 0.173  (tu 0.167 den 0.185)
+  Recall    : 1.000  (tu 1.000 den 1.000)
+  F1        : 0.294  (tu 0.286 den 0.312)
+  Exact     : 0.0%  (tu 0.0% den 0.0%)
+  Family    : 100.0%  (tu 100.0% den 100.0%)
+  Loi LLM   : trung binh 2.3/72 phien
+  Do tre    : 4.7 s/phien (cao nhat 18.8 s)
+
+--- B. Triage + RAG phang (khong loc Tactic) ---
+  Precision : 0.917  (tu 0.917 den 0.917)
+  Recall    : 0.917  (tu 0.917 den 0.917)
+  F1        : 0.917  (tu 0.917 den 0.917)
+  Exact     : 0.0%  (tu 0.0% den 0.0%)
+  Family    : 0.0%  (tu 0.0% den 0.0%)
+  Loi LLM   : trung binh 2.0/72 phien
+  Do tre    : 2.7 s/phien (cao nhat 26.8 s)
+
+--- C. Triage + RAG phan cap (loc Tactic) ---
+  Precision : 0.857  (tu 0.857 den 0.857)
+  Recall    : 1.000  (tu 1.000 den 1.000)
+  F1        : 0.923  (tu 0.923 den 0.923)
+  Exact     : 0.0%  (tu 0.0% den 0.0%)
+  Family    : 0.0%  (tu 0.0% den 0.0%)
+  Loi LLM   : trung binh 1.7/72 phien
+  Do tre    : 2.6 s/phien (cao nhat 35.6 s)
+
+Technique duoc chon, theo cau hinh (gop moi lan lap):
+  A: {'T1059': 116, 'T1055': 45, 'T1071': 36, 'T1003': 12, 'error: ConnectionError': 6, 'error: ResponseError': 1}
+  B: {'None': 168, 'T1090.002': 27, 'error: ConnectionError': 6, 'Uncertain': 6, 'T1090': 6, 'T1548.002': 3}
+  C: {'None': 168, 'T1090.002': 36, 'error: ConnectionError': 5, 'T1037.003': 3, 'T1134.002': 3, 'Uncertain': 1}
+
+====================================================================================================
+CACH DOC KET QUA
+====================================================================================================
+  - B so C tra loi RQ2: hai cau hinh nay gio chi khac nhau o bo loc Tactic.
+  - A so (B, C) tra loi RQ1: co RAG hon khong RAG bao nhieu.
+  - Khoang bien dong qua cac lan lap KHONG phai khoang tin cay. Chenh lech
+    nho hon khoang nay thi khong ket luan duoc gi, du trung binh co khac.
+  - Neu C khong con hon B, phai ghi dung nhu vay: nghia la loi ich da bao
+    cao o Muc 4.2 den tu mo hinh va tham so, khong tu phan cap.
+
+[i] Con phai chay them --model llama3.1 de tach anh huong cua mo hinh,
+    va chay tren ground_truth_v2_nohint.csv de tranh cau ket luan ro ri nhan.
+[+] Da luu: knowledge_base/step23_fair_baseline.json

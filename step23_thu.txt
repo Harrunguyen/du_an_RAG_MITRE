@@ -1,0 +1,10 @@
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+[+] Ground Truth : knowledge_base/ground_truth_final.csv  |  24 phien (0 tan cong)
+[+] Dung chung   : model=qwen2.5:7b  temperature=0  num_ctx=8192  timeout=180s  ung vien=8 (pool 15)
+[+] Cong Triage  : goi 1 lan moi phien, dung chung cho B va C; A khong co Triage
+[+] Lan lap      : 1
+[!] B da duoc DINH NGHIA LAI de chi khac C o bo loc Tactic - so cua B
+    KHONG so sanh truc tiep duoc voi bang cu o Muc 4.2.
+[!] Loi LLM dem rieng, KHONG tinh la phat hien duong.
+
+[*] Lan 1/1 

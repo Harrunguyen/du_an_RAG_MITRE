@@ -1,0 +1,16 @@
+# B' — truy xuat phang tren toan bo khong gian Technique, bo qua cong Triage.
+# Dau phay (prime) nghia la cong Triage bi vo hieu hoa, giong quy uoc bao cao giua ky.
+name: Bp
+nhan_bao_cao: "B′"
+mo_ta: Truy xuat phang, khong loc Tactic truoc
+retrieval:
+  mode: flat
+  n_tactics: 0
+  probe_depth: 697      # toan bo Technique con hieu luc cua ban 20.1
+  rerank: true
+  top_techniques: 8
+triage: false
+model:
+  name: qwen2.5:7b
+  temperature: 0
+  num_ctx: 8192

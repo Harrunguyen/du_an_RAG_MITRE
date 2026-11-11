@@ -1,0 +1,16 @@
+# C0 — giong C' nhung bo xep hang lai bang Cross-encoder.
+# Chi khac C' dung mot truong, nen hieu so C' - C0 do duoc dong gop cua Cross-encoder.
+name: C0
+nhan_bao_cao: "C0"
+mo_ta: Phan cap nhung khong xep hang lai
+retrieval:
+  mode: hierarchical
+  n_tactics: 2
+  probe_depth: 30
+  rerank: false
+  top_techniques: 8
+triage: false
+model:
+  name: qwen2.5:7b
+  temperature: 0
+  num_ctx: 8192

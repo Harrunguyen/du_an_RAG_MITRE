@@ -1,0 +1,66 @@
+======================================================================
+CAU HINH
+======================================================================
+LLM=qwen2.5:7b  num_ctx=8192  TOP_TECHNIQUES=8  RERANK_POOL_SIZE=15
+Patch sap xep ung vien (Buoc 10): DA ap dung
+
+[+] 104038 dong pan:traffic khong chua IP C2
+[+] 336 cua so 10 phut
+    Phan bo so su kien moi cua so:
+count     336.000000
+mean      309.636905
+std      1130.972443
+min         1.000000
+25%        11.500000
+50%        56.500000
+75%       164.250000
+max      9819.000000
+    Theo nhom kich thuoc:
+50-119     89
+1-9        79
+120-399    76
+10-49      73
+400+       19
+
+[+] Lay mau ngau nhien 100 cua so (seed=42)
+[+] Da luu danh sach cua so da lay mau: knowledge_base/unverified_traffic_windows.csv
+[+] Them 12 phien tan cong da biet (van ban cung dinh dang)
+
+Vi du van ban cua so chua kiem chung:
+  Network traffic summary: 83 connections (165 log events: 83 start, 82 end) observed in this time window. Destination addresses (log events): 8.8.8.8 (149), 10.0.2.250 (4), 104.131.53.252 (2). Destination ports (log events): 53 (151), 123 (8), 67 (4). Applications (log events): dns (151), ntp (8), dh
+
+[*] Dang chay cau hinh C tren 112 cua so ..................[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+.............................................................................................. xong 11.1 phut
+
+======================================================================
+KET QUA
+======================================================================
+              Nhom  So cua so  Bao tan cong    Ty le  Triage cho qua   Loi
+   chua_kiem_chung        100             2     2.0%               2     0
+  tan_cong_da_biet         12             0     0.0%               0     0
+
+Ty le bao tan cong o nhom chua kiem chung, theo kich thuoc cua so:
+       1-9: 0/26 (0%)
+     10-49: 0/29 (0%)
+    50-119: 0/18 (0%)
+   120-399: 2/20 (10%)
+      400+: 0/7 (0%)
+
+Technique duoc chon o nhom chua kiem chung:
+  {'T1071.001': 2}
+Technique duoc chon o nhom tan cong da biet:
+  {'None': 12}
+
+Nam cua so chua kiem chung BI BAO tan cong (de ban tu doc va danh gia):
+
+  [T1071.001] 10.0.1.200_pan:traffic_w2017-08-26 06:50:00+00:00  (319 su kien)
+  Network traffic summary: 112 connections (319 log events: 212 start, 107 end) observed in this time window. Destination addresses (log events): 52.40.10.231 (319). Destination ports (log events): 443 (319). Applications (log events): splunk (213), ssl (106). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 1966, min 587, max 6886; total sent 330426, total received 548003. Time betwe
+
+  [T1071.001] 10.0.1.200_pan:traffic_w2017-08-26 07:20:00+00:00  (319 su kien)
+  Network traffic summary: 112 connections (319 log events: 212 start, 107 end) observed in this time window. Destination addresses (log events): 52.40.10.231 (319). Destination ports (log events): 443 (319). Applications (log events): splunk (213), ssl (106). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 1966, min 587, max 6886; total sent 323634, total received 520190. Time betwe
+
+[+] Da luu chi tiet: knowledge_base/step11_false_alarm.json
+[!] LUU Y: cac cua so o nhom 'chua_kiem_chung' KHONG duoc gan nhan. Chung chi
+    la luu luong khong di den IP C2 da biet; BOTS v2 con cac kich ban tan cong
+    khac, nen mot so cua so o day co the thuc su chua hanh vi doc hai.
+[i] Hay gui toan bo output vao chat.

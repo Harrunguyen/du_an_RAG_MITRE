@@ -1,0 +1,48 @@
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+[+] Lay mau phan tang: 150 phien (50 tan cong), hat giong 0
+[+] Ground Truth : knowledge_base/ground_truth_v3_homogeneous.csv  |  150 phien (50 tan cong)
+[+] Dung chung   : model=qwen2.5:7b  temperature=0  num_ctx=8192  timeout=180s  ung vien=8 (pool 15)
+[+] Cong Triage  : che do --triage on; goi 1 lan moi phien, dung chung; A khong bao gio co Triage
+[+] Cau hinh     : B'
+[+] Lan lap      : 1
+[!] B da duoc DINH NGHIA LAI de chi khac C o bo loc Tactic - so cua B
+    KHONG so sanh truc tiep duoc voi bang cu o Muc 4.2.
+[!] Loi LLM dem rieng, KHONG tinh la phat hien duong.
+
+[*] Lan 1/1 ........................... xong 40.9 phut  (Triage cho qua 150/150 phien)
+
+====================================================================================================
+KET QUA TUNG LAN  (model=qwen2.5:7b, temperature=0, num_ctx=8192)
+====================================================================================================
+ lan  cfg  Precision   Recall      F1     Exact    Family  loi    TP/FP/TN/FN  tre TB (s)
+   1   B'      0.222    0.400   0.286    14.0%     28.0%    0    20/70/30/30        16.4
+
+====================================================================================================
+TRUNG BINH VA KHOANG BIEN DONG QUA CAC LAN LAP
+====================================================================================================
+
+--- B'. RAG phang, BO QUA Triage (tach thanh phan) ---
+  Precision : 0.222
+  Recall    : 0.400
+  F1        : 0.286
+  Exact     : 14.0%
+  Family    : 28.0%
+  Loi LLM   : trung binh 0.0/150 phien
+  Do tre    : 16.4 s/phien (cao nhat 568.9 s)
+
+Technique duoc chon, theo cau hinh (gop moi lan lap):
+  B': {'Uncertain': 60, 'T1071.001': 35, 'T1571': 19, 'T1071.004': 15, 'T1071': 13, 'T1071.003': 2, 'T1599': 1, 'T1205': 1}
+
+====================================================================================================
+CACH DOC KET QUA
+====================================================================================================
+  - B so C tra loi RQ2: hai cau hinh nay gio chi khac nhau o bo loc Tactic.
+  - A so (B, C) tra loi RQ1: co RAG hon khong RAG bao nhieu.
+  - Khoang bien dong qua cac lan lap KHONG phai khoang tin cay. Chenh lech
+    nho hon khoang nay thi khong ket luan duoc gi, du trung binh co khac.
+  - Neu C khong con hon B, phai ghi dung nhu vay: nghia la loi ich da bao
+    cao o Muc 4.2 den tu mo hinh va tham so, khong tu phan cap.
+
+[i] Con phai chay them --model llama3.1 de tach anh huong cua mo hinh,
+    va chay tren ground_truth_v2_nohint.csv de tranh cau ket luan ro ri nhan.
+[+] Da luu: knowledge_base/step27_bphay.json

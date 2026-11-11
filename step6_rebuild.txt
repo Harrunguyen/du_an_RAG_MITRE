@@ -1,0 +1,80 @@
+[+] 93482 dong log, trong do 41816 dong pan:traffic
+[+] 72 phien Ground Truth, 12 phien tan cong
+
+[ 1/12] dong 60  src=10.0.2.109  2017-08-26 05:40:00+00:00 -> 2017-08-26 05:49:59+00:00  num_events=423 lay duoc=423  [OK]
+      subtype={'end': 212, 'start': 211}  session rieng biet=223
+      cong dich (cot 25)={'443': 423}  ung dung (cot 14)={'ssl': 423}
+      dong co bytes != sent+recv: 0/423
+[ 2/12] dong 61  src=10.0.2.107  2017-08-25 05:00:00+00:00 -> 2017-08-25 05:09:59+00:00  num_events=635 lay duoc=635  [OK]
+[ 3/12] dong 62  src=10.0.2.107  2017-08-26 07:40:01+00:00 -> 2017-08-26 07:49:59+00:00  num_events=637 lay duoc=637  [OK]
+[ 4/12] dong 63  src=10.0.1.101  2017-08-26 07:40:01+00:00 -> 2017-08-26 07:49:59+00:00  num_events=218 lay duoc=218  [OK]
+[ 5/12] dong 64  src=10.0.1.101  2017-08-26 07:30:01+00:00 -> 2017-08-26 07:39:59+00:00  num_events=219 lay duoc=219  [OK]
+[ 6/12] dong 65  src=10.0.1.101  2017-08-26 06:40:00+00:00 -> 2017-08-26 06:49:58+00:00  num_events=440 lay duoc=440  [OK]
+[ 7/12] dong 66  src=10.0.1.100  2017-08-26 08:00:00+00:00 -> 2017-08-26 08:09:58+00:00  num_events=434 lay duoc=434  [OK]
+[ 8/12] dong 67  src=10.0.2.109  2017-08-25 05:20:02+00:00 -> 2017-08-25 05:22:51+00:00  num_events=121 lay duoc=121  [OK]
+[ 9/12] dong 68  src=10.0.1.100  2017-08-26 06:00:02+00:00 -> 2017-08-26 06:09:58+00:00  num_events=432 lay duoc=432  [OK]
+[10/12] dong 69  src=10.0.1.100  2017-08-25 04:31:08+00:00 -> 2017-08-25 04:39:58+00:00  num_events=384 lay duoc=384  [OK]
+[11/12] dong 70  src=10.0.1.100  2017-08-26 07:20:00+00:00 -> 2017-08-26 07:29:59+00:00  num_events=435 lay duoc=435  [OK]
+[12/12] dong 71  src=10.0.1.101  2017-08-25 05:20:00+00:00 -> 2017-08-25 05:22:51+00:00  num_events=126 lay duoc=126  [OK]
+
+[+] Da ghi knowledge_base/ground_truth_v2_nohint.csv
+
+[+] Da ghi knowledge_base/ground_truth_v2_hint.csv
+
+======================================================================
+VAN BAN MOI CUA TUNG PHIEN TAN CONG (ban KHONG co cau ket luan)
+======================================================================
+
+--- dong 60 (487 ky tu) ---
+Network traffic summary: 223 connections (423 log events: 212 end, 211 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (423). Destination ports (log events): 443 (423). Applications (log events): ssl (423). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 3462, min 373, max 3598; total sent 296957, total received 530770. Time between consecutive connections: median 3.0 s, mean 2.7 s, standard deviation 0.8 s, min 0.0 s, max 4.0 s.
+
+--- dong 61 (487 ky tu) ---
+Network traffic summary: 334 connections (635 log events: 318 end, 317 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (635). Destination ports (log events): 443 (635). Applications (log events): ssl (635). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 3522, min 373, max 3598; total sent 445727, total received 796398. Time between consecutive connections: median 1.0 s, mean 1.8 s, standard deviation 1.1 s, min 0.0 s, max 4.0 s.
+
+--- dong 62 (487 ky tu) ---
+Network traffic summary: 335 connections (637 log events: 319 end, 318 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (637). Destination ports (log events): 443 (637). Applications (log events): ssl (637). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 3522, min 373, max 5758; total sent 447292, total received 801398. Time between consecutive connections: median 2.0 s, mean 1.8 s, standard deviation 1.5 s, min 0.0 s, max 5.0 s.
+
+--- dong 63 (487 ky tu) ---
+Network traffic summary: 115 connections (218 log events: 109 end, 109 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (218). Destination ports (log events): 443 (218). Applications (log events): ssl (218). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 1487, min 505, max 4013; total sent 147052, total received 182950. Time between consecutive connections: median 5.0 s, mean 5.2 s, standard deviation 1.0 s, min 2.0 s, max 7.0 s.
+
+--- dong 64 (486 ky tu) ---
+Network traffic summary: 115 connections (219 log events: 110 start, 109 end) observed in this time window. Destination addresses (log events): 45.77.65.211 (219). Destination ports (log events): 443 (219). Applications (log events): ssl (219). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 505, min 505, max 4013; total sent 147425, total received 182009. Time between consecutive connections: median 5.0 s, mean 5.2 s, standard deviation 1.0 s, min 2.0 s, max 7.0 s.
+
+--- dong 65 (486 ky tu) ---
+Network traffic summary: 231 connections (440 log events: 221 start, 219 end) observed in this time window. Destination addresses (log events): 45.77.65.211 (440). Destination ports (log events): 443 (440). Applications (log events): ssl (440). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 505, min 505, max 4013; total sent 296505, total received 367089. Time between consecutive connections: median 1.0 s, mean 2.6 s, standard deviation 2.5 s, min 0.0 s, max 6.0 s.
+
+--- dong 66 (487 ky tu) ---
+Network traffic summary: 228 connections (434 log events: 217 start, 217 end) observed in this time window. Destination addresses (log events): 45.77.65.211 (434). Destination ports (log events): 443 (434). Applications (log events): ssl (434). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 1487, min 505, max 4013; total sent 292670, total received 364223. Time between consecutive connections: median 3.0 s, mean 2.6 s, standard deviation 1.2 s, min 0.0 s, max 6.0 s.
+
+--- dong 67 (483 ky tu) ---
+Network traffic summary: 71 connections (121 log events: 61 end, 60 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (121). Destination ports (log events): 443 (121). Applications (log events): ssl (121). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 3522, min 373, max 3598; total sent 85166, total received 152852. Time between consecutive connections: median 2.0 s, mean 2.4 s, standard deviation 1.4 s, min 0.0 s, max 5.0 s.
+
+--- dong 68 (487 ky tu) ---
+Network traffic summary: 228 connections (432 log events: 216 end, 216 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (432). Destination ports (log events): 443 (432). Applications (log events): ssl (432). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 1487, min 505, max 3969; total sent 291007, total received 361842. Time between consecutive connections: median 2.0 s, mean 2.6 s, standard deviation 1.8 s, min 0.0 s, max 6.0 s.
+
+--- dong 69 (487 ky tu) ---
+Network traffic summary: 203 connections (384 log events: 192 end, 192 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (384). Destination ports (log events): 443 (384). Applications (log events): ssl (384). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 1487, min 505, max 4029; total sent 259547, total received 322156. Time between consecutive connections: median 2.0 s, mean 2.6 s, standard deviation 1.8 s, min 0.0 s, max 5.0 s.
+
+--- dong 70 (487 ky tu) ---
+Network traffic summary: 228 connections (435 log events: 218 end, 217 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (435). Destination ports (log events): 443 (435). Applications (log events): ssl (435). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 2470, min 505, max 3969; total sent 293029, total received 364600. Time between consecutive connections: median 2.0 s, mean 2.6 s, standard deviation 1.8 s, min 0.0 s, max 6.0 s.
+
+--- dong 71 (483 ky tu) ---
+Network traffic summary: 74 connections (126 log events: 64 end, 62 start) observed in this time window. Destination addresses (log events): 45.77.65.211 (126). Destination ports (log events): 443 (126). Applications (log events): ssl (126). Protocol(s): tcp. Action(s): allow. Bytes per log event: median 2470, min 505, max 4013; total sent 85520, total received 107936. Time between consecutive connections: median 2.0 s, mean 2.3 s, standard deviation 1.2 s, min 0.0 s, max 4.0 s.
+
+======================================================================
+DO DAI VAN BAN (ky tu)
+======================================================================
+  tan cong cu : 393-394
+  tan cong moi: 483-487
+  benign      : 3043-3043  (giu nguyen, la nhat ky Windows)
+
+======================================================================
+DIEU VAN CHUA DUOC SUA (phai ghi vao bao cao)
+======================================================================
+1. 60 phien benign van la nhat ky Windows, 12 phien tan cong la luu luong mang.
+   Trong toan bo du lieu da chuan hoa KHONG co mot dong pan:traffic benign nao
+   (tat ca 41816 dong deu di den 45.77.65.211). Vi vay chua the tao phien benign
+   CUNG LOAI tu du lieu nay; chi so phat hien van bi nhieu boi loai log.
+2. Do dai van ban hai lop van khac nhau ro ret (xem bang tren).
+
+[+] Xong. Gui toan bo output nay vao chat truoc khi chay lai cau hinh C.

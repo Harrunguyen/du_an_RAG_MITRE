@@ -1,0 +1,72 @@
+[+] v1 697 Technique  |  v2 697 Technique
+[+] Da sua loi do: probe toan bo bang thay vi 30 tai lieu
+[+] Phep do CHAN DOAN - khong co tieu chi nghiem thu
+
+========================================================================================================
+TAP: knowledge_base/ground_truth_mordor.csv   (6 phien)
+========================================================================================================
+                         phien       nhan | hybrid v1 hybrid v2 |  bm25 v1  bm25 v2 | vector v1 vector v2 | cu(30) v1
+mordor_purplesharp_ad_playbook      T1110 |       174       183 |      189      146 |       154       142 |       191
+mordor_log4shell_cve2021_44228      T1190 |       139        72 |      210       93 |        79        84 |       212
+ mordor_cmd_sharpview_pcre_net      T1059 |        66        15 |       52        6 |        41        41 |        68
+mordor_psh_powershell_httplist      T1059 |        23        26 |       21       12 |        33        29 |        45
+    mordor_empire_launcher_vbs      T1059 |        18        15 |       22       12 |        10         7 |        11
+   mordor_psh_python_webserver      T1059 |         1         3 |        1        4 |         9        10 |        28
+
+  Top-8 cung ho:
+     hybrid (probe day du) : v1 1/6  ->  v2 1/6
+     chi BM25              : v1 1/6  ->  v2 2/6
+     chi vector            : v1 0/6  ->  v2 1/6
+     cach goi CU (probe 30): v1 0/6  (de doi chieu loi do)
+  Hang trung vi:
+     hybrid : v1 44.5  ->  v2 20.5
+     bm25   : v1 37.0  ->  v2 12.0
+     vector : v1 37.0  ->  v2 35.0
+     cu(30) : v1 56.5
+
+========================================================================================================
+TAP: knowledge_base/ground_truth_v2_nohint.csv   (12 phien)
+========================================================================================================
+                         phien       nhan | hybrid v1 hybrid v2 |  bm25 v1  bm25 v2 | vector v1 vector v2 | cu(30) v1
+10.0.2.109_pan:traffic_w2017-0  T1071.001 |        13         1 |       27        3 |         2         4 |         5
+10.0.2.107_pan:traffic_w2017-0  T1071.001 |         9         1 |       30        1 |         2         7 |         4
+10.0.2.107_pan:traffic_w2017-0  T1071.001 |         9         1 |       28        1 |         2         6 |         4
+10.0.1.101_pan:traffic_w2017-0  T1071.001 |         9         1 |       28        2 |         1         2 |         3
+10.0.1.101_pan:traffic_w2017-0  T1071.001 |         9         1 |       28        2 |         1         2 |         3
+10.0.1.101_pan:traffic_w2017-0  T1071.001 |         9         1 |       28        2 |         1         3 |         3
+10.0.1.100_pan:traffic_w2017-0  T1071.001 |        12         1 |       28        1 |         1         3 |         5
+10.0.2.109_pan:traffic_w2017-0  T1071.001 |         9         2 |       28        3 |         2         4 |         3
+10.0.1.100_pan:traffic_w2017-0  T1071.001 |        10         1 |       28        2 |         1         2 |         4
+10.0.1.100_pan:traffic_w2017-0  T1071.001 |        10         1 |       27        2 |         2         4 |         4
+10.0.1.100_pan:traffic_w2017-0  T1071.001 |         8         1 |       28        2 |         1         2 |         2
+10.0.1.101_pan:traffic_w2017-0  T1071.001 |        13         1 |       31        2 |         2         4 |         5
+
+  Top-8 cung ho:
+     hybrid (probe day du) : v1 1/12  ->  v2 12/12
+     chi BM25              : v1 0/12  ->  v2 12/12
+     chi vector            : v1 12/12  ->  v2 12/12
+     cach goi CU (probe 30): v1 12/12  (de doi chieu loi do)
+  Hang trung vi:
+     hybrid : v1 9.0  ->  v2 1.0
+     bm25   : v1 28.0  ->  v2 2.0
+     vector : v1 1.5  ->  v2 3.5
+     cu(30) : v1 4.0
+
+========================================================================================================
+CACH DOC KET QUA
+========================================================================================================
+  1. So sanh cot 'hybrid v1' voi cot 'cu(30) v1': chenh lech la do loi do
+     cua toi o Buoc 16-19. Neu chenh lech lon thi moi hang sau toi da bao
+     cao o cac buoc do deu phai doc lai la 'hang BM25', khong phai hybrid.
+
+  2. So sanh muc cai thien v1->v2 giua 'chi BM25' va 'chi vector':
+     - Neu BM25 cai thien nhieu hon -> co che la khop tu khoa (ma su kien,
+       ten nguon log). Huong cai tien tiep theo: them tu vung, dong nghia.
+     - Neu vector cai thien nhieu hon -> co che la ngu nghia van hanh.
+       Huong cai tien tiep theo: viet lai mo ta theo ngon ngu van hanh,
+       hoac doi model embedding.
+     - Neu ca hai deu cai thien -> noi dung ca hai, khong chon mot.
+
+  Du ket qua the nao, quyet dinh nhan v2 o Buoc 19 KHONG doi: tieu chi do
+  dua tren top-8, va top-8 khong bi loi probe-30 lam sai lech nhu cac hang
+  sau. Nhung CACH GIAI THICH trong bao cao thi phai sua theo so o day.

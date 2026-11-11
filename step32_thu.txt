@@ -1,0 +1,56 @@
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+[+] Tap con: 9 cua so (3 duong / 6 am), la TAP CON cua 150 cua so o Buoc 26
+[+] Phia chunking lay tu knowledge_base/step26_thu.json (cau hinh C'), da kiem tra du 9/9 chi so phien
+[+] Da cat lai 300 cua so tu du lieu hop nhat
+[+] Da kiem tra: 9/9 session_id dung lai dung
+
+[+] model=qwen2.5:7b  temperature=0  num_ctx=8192
+[+] Per-event: 10 su kien moi cua so, chon ngau nhien hat giong 0, CUNG pipeline phan cap nhu C'
+[+] Tong luot goi LLM du kien: 90
+[+] TIEU CHI: chunking cai thien neu Family cap CUA SO cao hon per-event
+
+[  1/9] 10.0.1.100_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1090        chunking=T1071.001    (18.2 s/luot, con ~24 phut)
+[  2/9] 10.0.1.100_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1205.001    chunking=T1071.004    (17.0 s/luot, con ~20 phut)
+[  3/9] 10.0.1.200_pan:traffic_w2017-08-25 nhan=None       per-event=T1205.002    chunking=T1071.001    (17.1 s/luot, con ~17 phut)
+[  4/9] 10.0.2.101_pan:traffic_w2017-08-26 nhan=None       per-event=T1498.001    chunking=T1071.001    (17.0 s/luot, con ~14 phut)
+[  5/9] 10.0.2.105_pan:traffic_w2017-08-26 nhan=None       per-event=T1205.002    chunking=T1071.004    (17.4 s/luot, con ~12 phut)
+[  6/9] 10.0.2.107_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1505.003    chunking=T1571        (17.2 s/luot, con ~9 phut)
+[  7/9] 10.0.2.108_pan:traffic_w2017-08-26 nhan=None       per-event=T1569.002    chunking=T1071.001    (16.7 s/luot, con ~6 phut)
+[  8/9] 10.0.4.4_pan:traffic_w2017-08-25 0 nhan=None       per-event=T1205        chunking=T1071.001    (16.6 s/luot, con ~3 phut)
+[  9/9] 10.0.4.5_pan:traffic_w2017-08-25 0 nhan=None       per-event=T1205.002    chunking=T1071.001    (18.6 s/luot, con ~0 phut)
+
+============================================================================================
+RQ1 - NUA DO CHINH XAC  (9 cua so, 10 su kien/cua so)
+============================================================================================
+    don vi dau vao        Exact       Family  Precision   Recall      F1    TP/FP/TN/FN
+      tung su kien    0/3    0.0%    0/3    0.0%      0.333    1.000   0.500        3/6/0/0
+ cua so (chunking)    1/3   33.3%    2/3   66.7%      0.333    1.000   0.500        3/6/0/0
+
+============================================================================================
+TY LE 'NO' TREN TUNG SU KIEN - de ngoai suy khi khong cat bot
+============================================================================================
+    cua so duong: 10/30 su kien cho nhan khong-Uncertain = 33.3%
+      neu lay  10 su kien: xac suat cua so no it nhat 1 lan = 98.3%
+      neu lay 100 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+      neu lay 676 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+       cua so am: 38/58 su kien cho nhan khong-Uncertain = 65.5%
+      neu lay  10 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+      neu lay 100 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+      neu lay 676 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+
+============================================================================================
+DOI CHIEU TIEU CHI
+============================================================================================
+  Family cap cua so: per-event 0/3 so voi chunking 2/3
+  => Chunking cai thien do chinh xac: CO
+
+  GIOI HAN BAT BUOC GHI KEM:
+  (a) Chi lay 10 tren trung vi 676 su kien moi cua so duong, nen
+      RECALL cua per-event la CHAN DUOI. Bang ty le no o tren cho thay neu
+      lay du su kien thi ca cua so duong VA cua so am deu gan nhu chac chan
+      se no, nen Recall tien ve 1 va Precision tien ve ty le lop duong.
+  (b) Luat tong hop da chon theo huong UU AI per-event o phia Recall.
+  (c) Chi phi: per-event ton gap 10 lan so luot goi cho cung so cua so, va gap ~486 lan neu
+      xu ly du moi su kien (Buoc 28).
+
+[+] Da luu: knowledge_base/step32_thu.json

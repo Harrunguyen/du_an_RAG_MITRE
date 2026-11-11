@@ -1,0 +1,70 @@
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+[+] Lay mau phan tang: 150 phien (50 tan cong), hat giong 0
+[+] Ground Truth : knowledge_base/ground_truth_v3_homogeneous.csv  |  150 phien (50 tan cong)
+[+] Dung chung   : model=qwen2.5:7b  temperature=0  num_ctx=8192  timeout=180s  ung vien=8 (pool 15)
+[+] Cong Triage  : che do --triage on; goi 1 lan moi phien, dung chung; A khong bao gio co Triage
+[+] Cau hinh     : A, C, C'
+[+] Lan lap      : 1
+[!] B da duoc DINH NGHIA LAI de chi khac C o bo loc Tactic - so cua B
+    KHONG so sanh truc tiep duoc voi bang cu o Muc 4.2.
+[!] Loi LLM dem rieng, KHONG tinh la phat hien duong.
+
+[*] Lan 1/1 ........................... xong 72.4 phut  (Triage cho qua 0/150 phien)
+
+====================================================================================================
+KET QUA TUNG LAN  (model=qwen2.5:7b, temperature=0, num_ctx=8192)
+====================================================================================================
+ lan  cfg  Precision   Recall      F1     Exact    Family  loi    TP/FP/TN/FN  tre TB (s)
+   1    A      0.333    1.000   0.500     0.0%      0.0%    0     50/100/0/0         6.1
+   1    C      0.000    0.000   0.000     0.0%      0.0%    0     0/0/100/50         0.0
+   1   C'      0.351    0.920   0.508    50.0%     76.0%    0     46/85/15/4        16.4
+
+====================================================================================================
+TRUNG BINH VA KHOANG BIEN DONG QUA CAC LAN LAP
+====================================================================================================
+
+--- A. Khong RAG, khong Triage ---
+  Precision : 0.333
+  Recall    : 1.000
+  F1        : 0.500
+  Exact     : 0.0%
+  Family    : 0.0%
+  Loi LLM   : trung binh 0.0/150 phien
+  Do tre    : 6.1 s/phien (cao nhat 11.6 s)
+
+--- C. Triage + RAG phan cap (loc Tactic) ---
+  Precision : 0.000
+  Recall    : 0.000
+  F1        : 0.000
+  Exact     : 0.0%
+  Family    : 0.0%
+  Loi LLM   : trung binh 0.0/150 phien
+  Do tre    : 0.0 s/phien (cao nhat 0.0 s)
+
+--- C'. RAG phan cap, BO QUA Triage (tach thanh phan) ---
+  Precision : 0.351
+  Recall    : 0.920
+  F1        : 0.508
+  Exact     : 50.0%
+  Family    : 76.0%
+  Loi LLM   : trung binh 0.0/150 phien
+  Do tre    : 16.4 s/phien (cao nhat 24.2 s)
+
+Technique duoc chon, theo cau hinh (gop moi lan lap):
+  A: {'T1566.001': 62, 'T1041': 29, 'T1573.003': 14, 'T1016': 13, 'T1136': 9, 'T1018': 6, 'T1133': 5, 'T1010': 4}
+  C: {'None': 150}
+  C': {'T1071.001': 69, 'T1571': 23, 'Uncertain': 19, 'T1071': 18, 'T1071.004': 16, 'T1090': 2, 'T1205.001': 1, 'T1205': 1}
+
+====================================================================================================
+CACH DOC KET QUA
+====================================================================================================
+  - B so C tra loi RQ2: hai cau hinh nay gio chi khac nhau o bo loc Tactic.
+  - A so (B, C) tra loi RQ1: co RAG hon khong RAG bao nhieu.
+  - Khoang bien dong qua cac lan lap KHONG phai khoang tin cay. Chenh lech
+    nho hon khoang nay thi khong ket luan duoc gi, du trung binh co khac.
+  - Neu C khong con hon B, phai ghi dung nhu vay: nghia la loi ich da bao
+    cao o Muc 4.2 den tu mo hinh va tham so, khong tu phan cap.
+
+[i] Con phai chay them --model llama3.1 de tach anh huong cua mo hinh,
+    va chay tren ground_truth_v2_nohint.csv de tranh cau ket luan ro ri nhan.
+[+] Da luu: knowledge_base/step26_thu.json

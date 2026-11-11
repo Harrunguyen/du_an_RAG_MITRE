@@ -1,0 +1,110 @@
+==============================================================================
+VIEC 1 - RQ2: thay Fisher bang McNemar chinh xac (thiet ke ghep cap)
+==============================================================================
+  Nguon  phang   : step27_bphay.json  cau hinh B'  (script 58)
+  Nguon  phan cap: step26_thu.json    cau hinh C'  (script 58)
+  Ground truth   : knowledge_base/ground_truth_v3_homogeneous.csv | knowledge_base/ground_truth_v3_homogeneous.csv
+  Tap cua so     : 150 vs 150  |  TRUNG KHOP: CO
+
+  --- Muc Family, tren 50 cua so duong hop le o CA HAI cau hinh ---
+   phang B'                     14/50  =  28.0%   Wilson 95% [17.5%; 41.7%]
+   phan cap C'                  38/50  =  76.0%   Wilson 95% [62.6%; 85.7%]
+    Chenh lech          : +48.0 diem
+    Bang ghep cap       : ca hai dung=12 | chi phang=2 | chi phan cap=26 | ca hai sai=10
+    McNemar chinh xac   : p = 3.03239e-06   (cap lech: 2 vs 26)   <-- DUNG
+    Fisher chinh xac    : p = 2.75637e-06   (chi doi chieu, KHONG dung)
+
+  --- Muc Exact, tren 50 cua so duong hop le o CA HAI cau hinh ---
+   phang B'                      7/50  =  14.0%   Wilson 95% [7.0%; 26.2%]
+   phan cap C'                  25/50  =  50.0%   Wilson 95% [36.6%; 63.4%]
+    Chenh lech          : +36.0 diem
+    Bang ghep cap       : ca hai dung=5 | chi phang=2 | chi phan cap=20 | ca hai sai=23
+    McNemar chinh xac   : p = 0.000121117   (cap lech: 2 vs 20)   <-- DUNG
+    Fisher chinh xac    : p = 0.000207096   (chi doi chieu, KHONG dung)
+
+==============================================================================
+VIEC 1b - RQ2 do trong CUNG MOT lan chay (step35: B' va C' cung phien)
+==============================================================================
+
+  --- Muc Family, tren 50 cua so duong, cung mot lan chay ---
+   phang B'                     19/50  =  38.0%   Wilson 95% [25.9%; 51.8%]
+   phan cap C'                  37/50  =  74.0%   Wilson 95% [60.4%; 84.1%]
+    Chenh lech          : +36.0 diem
+    Bang ghep cap       : ca hai dung=16 | chi phang=3 | chi phan cap=21 | ca hai sai=10
+    McNemar chinh xac   : p = 0.000277162   (cap lech: 3 vs 21)
+
+  --- Muc Exact, tren 50 cua so duong, cung mot lan chay ---
+   phang B'                      9/50  =  18.0%   Wilson 95% [9.8%; 30.8%]
+   phan cap C'                  24/50  =  48.0%   Wilson 95% [34.8%; 61.5%]
+    Chenh lech          : +30.0 diem
+    Bang ghep cap       : ca hai dung=4 | chi phang=5 | chi phan cap=20 | ca hai sai=21
+    McNemar chinh xac   : p = 0.00407732   (cap lech: 5 vs 20)
+
+==============================================================================
+VIEC 2 - tinh lai chenh lech B'' vs C' tren CUNG mot tap cua so
+==============================================================================
+  Nguon          : step35_three.json, nhanh_b  (script 67)
+  So cu: C' 37/50 = 74.0%  tru  B'' 3/44 = 6.8%  = 67.2 diem
+         -> hai mau so khac nhau (50 va 44), khong tru duoc.
+  So cua so loi  : B'' = 6  |  C' = 0
+
+  --- Muc Family, tren 44 cua so CA HAI deu co ket qua hop le ---
+   B'' (phang, thu 697)          3/44  =   6.8%   Wilson 95% [2.3%; 18.2%]
+   C'  (phan cap)               33/44  =  75.0%   Wilson 95% [60.6%; 85.4%]
+    Chenh lech          : +68.2 diem  (cung mau so n=44)
+    Bang ghep cap       : ca hai dung=3 | chi B''=0 | chi C'=30 | ca hai sai=11
+    McNemar chinh xac   : p = 1.86265e-09
+
+  --- Muc Exact, tren 44 cua so CA HAI deu co ket qua hop le ---
+   B'' (phang, thu 697)          3/44  =   6.8%   Wilson 95% [2.3%; 18.2%]
+   C'  (phan cap)               21/44  =  47.7%   Wilson 95% [33.8%; 62.1%]
+    Chenh lech          : +40.9 diem  (cung mau so n=44)
+    Bang ghep cap       : ca hai dung=3 | chi B''=0 | chi C'=18 | ca hai sai=23
+    McNemar chinh xac   : p = 7.62939e-06
+
+==============================================================================
+VIEC 3 - doi chieu B': 28,0% (step27) voi 38,0% (step35)
+==============================================================================
+  step27_bphay.json : script 58, knowledge_base/ground_truth_v3_homogeneous.csv
+  step35_three.json : script 67, knowledge_base/ground_truth_v3_homogeneous.csv, sample=150
+
+  Cua so duong      : step27 = 50  |  step35 = 50
+  Trung khop idx    : 50 / 50  -> CUNG MOT TAP CUA SO
+  So loi tren tap chung: step27 = 0  |  step35 = 0
+
+  --- Muc Family, tren 50 cua so hop le o ca hai lan chay ---
+   step27 (19/10)               14/50  =  28.0%   Wilson 95% [17.5%; 41.7%]
+   step35 (21/10)               19/50  =  38.0%   Wilson 95% [25.9%; 51.8%]
+    Bang ghep cap     : ca hai dung=6 | chi step27=8 | chi step35=13 | ca hai sai=23
+    McNemar chinh xac : p = 0.38331
+
+  So cua so co DU DOAN khac nhau (khong chi dung/sai): 26 / 50 = 52.0%
+  Mau 12 cua so dau tien lech nhau:
+    idx    gt             step27             step35            
+    2      T1071.001      T1071              Uncertain         
+    4      T1071.001      Uncertain          T1071             
+    5      T1071.001      Uncertain          T1498.001         
+    6      T1071.001      T1071              Uncertain         
+    8      T1071.001      T1071.001          T1071.004         
+    13     T1071.001      Uncertain          T1071             
+    15     T1071.001      T1071.004          Uncertain         
+    30     T1071.001      Uncertain          T1498.001         
+    33     T1071.001      T1071.001          Uncertain         
+    40     T1071.001      Uncertain          T1071             
+    43     T1071.001      Uncertain          T1071.004         
+    45     T1071.001      T1071              T1071.001         
+
+  Ket luan: KHAC LAN CHAY (cung tap cua so, cung ma truy xuat)
+
+==============================================================================
+PHU - phan bo du doan cua cau hinh phang o hai lan chay
+==============================================================================
+  du doan                step27   step35
+  Uncertain                  30       24
+  T1071.001                   7        9
+  T1071                       6        7
+  T1571                       5        4
+  T1498.001                   1        3
+  T1071.004                   1        3
+
+[+] Da ghi knowledge_base/step36_tinh_lai.json

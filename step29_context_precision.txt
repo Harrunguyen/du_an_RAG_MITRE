@@ -1,0 +1,87 @@
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+[+] Ground Truth : knowledge_base/ground_truth_v3_homogeneous.csv
+[+] Mau          : 150 cua so, trong do 50 duong (hat giong 0, giong Buoc 26 va 27)
+[+] Ung vien     : 8 cuoi cung, pool 15, co rerank
+[+] Hai cau hinh chi khac nhau o BO LOC TACTIC
+
+[i] Context Precision duoc van hanh hoa thanh hit@8, hit@1 va MRR, vi moi
+    cua so chi co MOT Technique dung - precision@8 cao nhat chi la 0,125.
+
+                               phien |  phang: hang  (cung ho) | phan cap: hang  (cung ho)
+10.0.1.100_pan:traffic_w2017-08-25 0 |            -          3 |              -          2
+10.0.1.100_pan:traffic_w2017-08-25 0 |            5          2 |              5          2
+10.0.1.100_pan:traffic_w2017-08-25 0 |            -          3 |              -          2
+10.0.1.100_pan:traffic_w2017-08-25 0 |            -          2 |              8          2
+10.0.1.100_pan:traffic_w2017-08-25 0 |            6          4 |              6          4
+10.0.1.100_pan:traffic_w2017-08-26 0 |            7          2 |              6          1
+10.0.1.100_pan:traffic_w2017-08-26 0 |            -          2 |              -          2
+10.0.1.100_pan:traffic_w2017-08-26 0 |            5          1 |              4          2
+10.0.1.100_pan:traffic_w2017-08-26 0 |            -          3 |              7          3
+10.0.1.100_pan:traffic_w2017-08-26 0 |            -          2 |              -          2
+10.0.1.100_pan:traffic_w2017-08-26 0 |            -          1 |              8          1
+10.0.1.100_pan:traffic_w2017-08-26 0 |            -          5 |              -          5
+10.0.1.100_pan:traffic_w2017-08-26 0 |            -          3 |              -          2
+10.0.1.100_pan:traffic_w2017-08-26 0 |            -          1 |              -          1
+10.0.1.100_pan:traffic_w2017-08-26 0 |            -          2 |              7          2
+10.0.1.101_pan:traffic_w2017-08-25 0 |            8          3 |              7          3
+10.0.1.101_pan:traffic_w2017-08-25 0 |            4          3 |              4          3
+10.0.1.101_pan:traffic_w2017-08-25 0 |            4          2 |              5          2
+10.0.1.101_pan:traffic_w2017-08-26 0 |            3          2 |              4          3
+10.0.1.101_pan:traffic_w2017-08-26 0 |            7          3 |              7          3
+10.0.1.101_pan:traffic_w2017-08-26 0 |            -          1 |              8          1
+10.0.1.101_pan:traffic_w2017-08-26 0 |            -          1 |              -          1
+10.0.1.101_pan:traffic_w2017-08-26 0 |            -          5 |              8          6
+10.0.1.101_pan:traffic_w2017-08-26 0 |            7          5 |              6          5
+10.0.1.101_pan:traffic_w2017-08-26 0 |            6          4 |              7          5
+10.0.1.101_pan:traffic_w2017-08-26 0 |            7          1 |              6          1
+10.0.2.107_pan:traffic_w2017-08-25 0 |            8          4 |              -          3
+10.0.2.107_pan:traffic_w2017-08-25 0 |            -          1 |              7          1
+10.0.2.107_pan:traffic_w2017-08-25 0 |            8          3 |              -          5
+10.0.2.107_pan:traffic_w2017-08-25 0 |            7          3 |              4          2
+10.0.2.107_pan:traffic_w2017-08-26 0 |            -          3 |              -          3
+10.0.2.107_pan:traffic_w2017-08-26 0 |            8          1 |              8          1
+10.0.2.107_pan:traffic_w2017-08-26 0 |            6          2 |              6          1
+10.0.2.107_pan:traffic_w2017-08-26 0 |            8          1 |              7          1
+10.0.2.107_pan:traffic_w2017-08-26 0 |            7          1 |              7          1
+10.0.2.107_pan:traffic_w2017-08-26 0 |            -          2 |              8          3
+10.0.2.107_pan:traffic_w2017-08-26 0 |            -          1 |              -          1
+10.0.2.107_pan:traffic_w2017-08-26 0 |            5          2 |              4          2
+10.0.2.107_pan:traffic_w2017-08-26 0 |            8          1 |              -          1
+10.0.2.109_pan:traffic_w2017-08-25 0 |            8          3 |              6          1
+10.0.2.109_pan:traffic_w2017-08-25 0 |            7          2 |              5          1
+10.0.2.109_pan:traffic_w2017-08-25 0 |            -          1 |              -          1
+10.0.2.109_pan:traffic_w2017-08-25 0 |            7          3 |              7          4
+10.0.2.109_pan:traffic_w2017-08-26 0 |            4          1 |              6          2
+10.0.2.109_pan:traffic_w2017-08-26 0 |            -          1 |              7          1
+10.0.2.109_pan:traffic_w2017-08-26 0 |            4          2 |              4          3
+10.0.2.109_pan:traffic_w2017-08-26 0 |            -          1 |              -          1
+10.0.2.109_pan:traffic_w2017-08-26 0 |            3          1 |              5          1
+10.0.2.109_pan:traffic_w2017-08-26 0 |            8          2 |              8          2
+10.0.2.109_pan:traffic_w2017-08-26 0 |            2          2 |              5          3
+
+====================================================================================
+CONTEXT PRECISION - RQ2
+====================================================================================
+    cau hinh   muc khop |        hit@8        hit@1     MRR  hang trung vi
+       phang  chinh xac |   29/50  58.0%    0/50   0.0%   0.108              7
+       phang    cung ho |   50/50  100.0%   17/50  34.0%   0.597            2.0
+    phan cap  chinh xac |   35/50  70.0%    0/50   0.0%   0.119              6
+    phan cap    cung ho |   50/50  100.0%   19/50  38.0%   0.616            2.0
+
+====================================================================================
+CACH DOC KET QUA
+====================================================================================
+  hit@8 chinh xac: phang 29/50 -> phan cap 35/50
+  MRR chinh xac  : phang 0.108 -> phan cap 0.119
+
+  - Neu hit@8 cua hai cau hinh GAN NHAU nhung do chinh xac dau-cuoi lech xa
+    (Buoc 27: 25/50 so voi 7/50), thi loi ich cua phan cap KHONG nam o cho
+    'tim ra dap an' ma o cho 'dua cho LLM mot tap ung vien mach lac de chon'.
+    Khop voi quan sat o Buoc 27: phang tra Uncertain o 30/50 cua so duong,
+    phan cap chi 4/50.
+  - Neu hit@8 cua phan cap CAO HON han, thi loi ich den tu chinh khau truy
+    xuat, va ket luan RQ2 duoc chung minh o ca hai muc: truy xuat va dau-cuoi.
+  - Hai cach doc nay dan den hai cach viet Mucs 4 va 7 khac nhau, nen phai do
+    chu khong doan.
+
+[+] Da luu chi tiet (ke ca danh sach ung vien tung phien): knowledge_base/step29_context_precision.json

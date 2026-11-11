@@ -1,0 +1,51 @@
+[+] v1: 697 Technique  |  v2: 697 Technique (697 co tu vung phat hien)
+[+] Chi so quyet dinh: ky thuat cung ho trong top-8, KHONG loc Tactic
+[+] Tieu chi dat ra TRUOC: TANG tren Mordor VA KHONG GIAM tren BOTS
+
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+============================================================================================
+TAP: knowledge_base/ground_truth_mordor.csv   (6 phien)
+============================================================================================
+                           phien       nhan |  v1 hang  v2 hang    doi | v1 pipeline v2 pipeline
+mordor_purplesharp_ad_playbook_I      T1110 |      191      153    +38 |           -           -
+  mordor_log4shell_cve2021_44228      T1190 |      212      108   +104 |           -           -
+   mordor_cmd_sharpview_pcre_net      T1059 |       68       35    +33 |           -           2
+mordor_psh_powershell_httplisten      T1059 |       45       25    +20 |           3           4
+      mordor_empire_launcher_vbs      T1059 |       11       11     +0 |           1           3
+     mordor_psh_python_webserver      T1059 |       28        2    +26 |           2           2
+
+  Top-8 cung ho (khong loc Tactic): v1 0/6  ->  v2 1/6
+  Hang trung vi                   : v1 56.5  ->  v2 30.0
+  Top-8 pipeline thuc (co loc+rerank): v1 3/6  ->  v2 4/6
+
+============================================================================================
+TAP: knowledge_base/ground_truth_v2_nohint.csv   (12 phien)
+============================================================================================
+                           phien       nhan |  v1 hang  v2 hang    doi | v1 pipeline v2 pipeline
+10.0.2.109_pan:traffic_w2017-08-  T1071.001 |        5        1     +4 |           3           1
+10.0.2.107_pan:traffic_w2017-08-  T1071.001 |        4        1     +3 |           4           2
+10.0.2.107_pan:traffic_w2017-08-  T1071.001 |        4        1     +3 |           3           1
+10.0.1.101_pan:traffic_w2017-08-  T1071.001 |        3        1     +2 |           2           2
+10.0.1.101_pan:traffic_w2017-08-  T1071.001 |        3        1     +2 |           5           2
+10.0.1.101_pan:traffic_w2017-08-  T1071.001 |        3        1     +2 |           6           3
+10.0.1.100_pan:traffic_w2017-08-  T1071.001 |        5        1     +4 |           4           3
+10.0.2.109_pan:traffic_w2017-08-  T1071.001 |        3        2     +1 |           4           3
+10.0.1.100_pan:traffic_w2017-08-  T1071.001 |        4        1     +3 |           3           2
+10.0.1.100_pan:traffic_w2017-08-  T1071.001 |        4        1     +3 |           3           3
+10.0.1.100_pan:traffic_w2017-08-  T1071.001 |        2        1     +1 |           4           3
+10.0.1.101_pan:traffic_w2017-08-  T1071.001 |        5        1     +4 |           4           3
+
+  Top-8 cung ho (khong loc Tactic): v1 12/12  ->  v2 12/12
+  Hang trung vi                   : v1 4.0  ->  v2 1.0
+  Top-8 pipeline thuc (co loc+rerank): v1 12/12  ->  v2 12/12
+
+============================================================================================
+DOI CHIEU VOI TIEU CHI DAT RA TRUOC KHI DO
+============================================================================================
+  (1) Tang tren Mordor     : DAT (0/6 -> 1/6)
+  (2) Khong giam tren BOTS : DAT (12/12 -> 12/12)
+
+  KET LUAN: DAT
+  Buoc sau: doi 09_chunk_and_index_mitre.py sinh van ban v2 va cho
+  pipeline dung collection v2, roi do lai DAU-CUOI (co LLM) tren ca hai
+  tap. Con so truy xuat o day CHUA phai ket qua dau-cuoi.

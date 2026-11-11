@@ -1,0 +1,60 @@
+[+] Co so tri thuc: 697 Technique
+[+] Lat cat: toan bo van ban + tung cau >= 40 ky tu
+[+] Hop nhat: RRF voi K=60, do sau 150 moi lat cat
+[+] Tieu chi dat ra TRUOC: top-8 cung ho phai TANG tren Mordor VA KHONG GIAM tren BOTS
+
+======================================================================================
+TAP: knowledge_base/ground_truth_mordor.csv   (6 phien)
+======================================================================================
+                             phien       nhan  lat |  hien tai    RRF  hang tot nhat |  giu lai top-8
+  mordor_purplesharp_ad_playbook_I      T1110    5 |         -    167            149 |           3/8
+    mordor_log4shell_cve2021_44228      T1190    5 |         -    115             63 |           4/8
+     mordor_cmd_sharpview_pcre_net      T1059    5 |        68     51             15 |           5/8
+mordor_psh_powershell_httplistener      T1059    4 |        45     22              3 |           3/8
+        mordor_empire_launcher_vbs      T1059    5 |        11     16              3 |           3/8
+       mordor_psh_python_webserver      T1059    5 |        28     20              3 |           3/8
+
+  Top-8 cung ho:  hien tai 0/6  |  RRF 0/6  |  hang tot nhat 3/6
+
+======================================================================================
+TAP: knowledge_base/ground_truth_v2_nohint.csv   (12 phien)
+======================================================================================
+                             phien       nhan  lat |  hien tai    RRF  hang tot nhat |  giu lai top-8
+10.0.2.109_pan:traffic_w2017-08-26  T1071.001    6 |         5     41             20 |           5/8
+10.0.2.107_pan:traffic_w2017-08-25  T1071.001    6 |         4     41             16 |           4/8
+10.0.2.107_pan:traffic_w2017-08-26  T1071.001    6 |         4     42             17 |           4/8
+10.0.1.101_pan:traffic_w2017-08-26  T1071.001    6 |         3     43             11 |           4/8
+10.0.1.101_pan:traffic_w2017-08-26  T1071.001    6 |         3     39             12 |           4/8
+10.0.1.101_pan:traffic_w2017-08-26  T1071.001    6 |         3     41             12 |           4/8
+10.0.1.100_pan:traffic_w2017-08-26  T1071.001    6 |         5     43             18 |           5/8
+10.0.2.109_pan:traffic_w2017-08-25  T1071.001    6 |         3     42             11 |           4/8
+10.0.1.100_pan:traffic_w2017-08-26  T1071.001    6 |         4     42             17 |           4/8
+10.0.1.100_pan:traffic_w2017-08-25  T1071.001    6 |         4     39             17 |           4/8
+10.0.1.100_pan:traffic_w2017-08-26  T1071.001    6 |         2     40              8 |           5/8
+10.0.1.101_pan:traffic_w2017-08-25  T1071.001    6 |         5     41             21 |           5/8
+
+  Top-8 cung ho:  hien tai 12/12  |  RRF 0/12  |  hang tot nhat 1/12
+
+======================================================================================
+DOI CHIEU VOI TIEU CHI DAT RA TRUOC KHI DO
+======================================================================================
+  knowledge_base/ground_truth_mordor.csv:  hien tai 0/6  |  RRF 0/6  |  hang tot nhat 3/6
+  knowledge_base/ground_truth_v2_nohint.csv:  hien tai 12/12  |  RRF 0/12  |  hang tot nhat 1/12
+
+  --- Phuong phap: RRF ---
+  (1) Tang tren Mordor      : KHONG DAT (0 -> 0)
+  (2) Khong giam tren BOTS  : KHONG DAT (12 -> 0)
+  KET LUAN: KHONG DAT - KHONG ap dung
+
+  --- Phuong phap: hang tot nhat ---
+  (1) Tang tren Mordor      : DAT (0 -> 3)
+  (2) Khong giam tren BOTS  : KHONG DAT (12 -> 1)
+  KET LUAN: KHONG DAT - KHONG ap dung
+
+  Da thu DUNG HAI phuong phap hop nhat. Neu ca hai deu khong dat thi
+  ket luan la truy van da khia canh khong giai quyet duoc van de nay,
+  va KHONG thu them phuong phap nao nua - thu den khi nao co cai vuot
+  nguong chinh la hieu chinh theo tap kiem thu.
+
+[i] Day moi la phep do o khau TRUY XUAT. Neu dat, buoc sau la sua
+    hierarchical_retrieve trong 12_hybrid_retrieval.py va do lai dau-cuoi.

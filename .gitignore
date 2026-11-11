@@ -1,0 +1,31 @@
+# Du lieu va ket qua sinh ra - khong vao git
+data/
+results/
+chroma_db/
+knowledge_base/
+__pycache__/
+*.pyc
+
+# File du lieu lon
+*.parquet
+*.zip
+*.pcap
+*.pcapng
+*.cap
+*.evtx
+*.pkl
+mordor_cache.json
+mordor_full_dump.txt
+mordor_interesting.txt
+*_2020-*.json
+*_2022-*.json
+
+# Ban sao thu cong - git thay the
+*.bak
+*.bak2
+*.bak3
+*.bak_*
+
+# khung moi
+results/
+data/attack/

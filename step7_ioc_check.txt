@@ -1,0 +1,79 @@
+======================================================================
+(1) TIM IP TRUC TIEP TRONG FILE IOC
+======================================================================
+[+] 312 dong IOC, cot: ['indicator_type', 'indicator', 'description', 'pulse_name', 'tags', 'created']
+indicator_type
+domain      161
+IPv4        148
+hostname      3
+
+  45.77.65.211: 0 dong khop
+
+  10.0.1.100: 0 dong khop
+
+  10.0.1.101: 0 dong khop
+
+  10.0.2.107: 0 dong khop
+
+  10.0.2.109: 0 dong khop
+
+[KET LUAN (1)] IP C2 45.77.65.211 KHONG nam trong danh sach indicator.
+
+======================================================================
+(2) TRUY VAN COLLECTION 'iocs' - CO IN KHOANG CACH
+======================================================================
+Cac collection hien co: ['mitre_techniques', 'logs_chunks', 'iocs', 'nist_guidance', 'mitre_tactics']
+
+'iocs': 312 document
+
+  Truy van bang chinh IP C2 ('45.77.65.211'):
+    [kc=0.4554] Indicator: 45.3.62.99 (loai: IPv4) | Mo ta: General activity. healthcare-sector honeypot. confidence 61/100. source: TSEC T-Pot honeypot network | Nguon P
+              meta={'pulse_name': 'TSEC Honeypot: General Activity - Week o', 'indicator_type': 'IPv4', 'tags': 'honeypot;threat-intelligence;tpot', 'doc_type': 'ioc'}
+    [kc=0.4572] Indicator: 45.130.203.245 (loai: IPv4) | Mo ta: Brute force. education-sector honeypot. http:recon-crawler. confidence 71/100. source: TSEC T-Pot honeyp
+              meta={'indicator_type': 'IPv4', 'tags': 'brute-force;honeypot;credential-attack;t', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 202'}
+    [kc=0.4579] Indicator: 45.191.64.143 (loai: IPv4) | Mo ta: Brute force. government-sector honeypot. confidence 65/100. source: TSEC T-Pot honeypot network | Nguon Pul
+              meta={'tags': 'brute-force;honeypot;credential-attack;t', 'indicator_type': 'IPv4', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 202'}
+    [kc=0.4585] Indicator: 203.175.125.114 (loai: IPv4) | Mo ta: Brute force. education-sector honeypot. confidence 50/100. source: TSEC T-Pot honeypot network | Nguon Pu
+              meta={'tags': 'brute-force;honeypot;credential-attack;t', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 202', 'indicator_type': 'IPv4', 'doc_type': 'ioc'}
+    [kc=0.4591] Indicator: 65.111.22.227 (loai: IPv4) | Mo ta: Brute force. healthcare-sector honeypot. confidence 65/100. source: TSEC T-Pot honeypot network | Nguon Pul
+              meta={'tags': 'brute-force;honeypot;credential-attack;t', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 202', 'indicator_type': 'IPv4'}
+
+  Truy van bang mot IP KHONG LIEN QUAN ('203.0.113.77' - dia chi tai lieu, chac chan khong co that):
+    [kc=0.4432] Indicator: 203.175.125.114 (loai: IPv4) | Mo ta: Brute force. education-sector honeypot. confidence 50/100. source: TSEC T-Pot honeypot network | Nguon Pu
+              meta={'indicator_type': 'IPv4', 'tags': 'brute-force;honeypot;credential-attack;t', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 202'}
+    [kc=0.4579] Indicator: 211.245.203.177 (loai: IPv4) | Mo ta: Brute force. government-sector honeypot. confidence 85/100. source: TSEC T-Pot honeypot network | Nguon P
+              meta={'indicator_type': 'IPv4', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 202', 'tags': 'brute-force;honeypot;credential-attack;t'}
+    [kc=0.4629] Indicator: 213.230.78.222 (loai: IPv4) | Mo ta: Brute force. government-sector honeypot. confidence 67/100. source: TSEC T-Pot honeypot network | Nguon Pu
+              meta={'pulse_name': 'TSEC Honeypot: Brute Force - Week of 202', 'indicator_type': 'IPv4', 'tags': 'brute-force;honeypot;credential-attack;t', 'doc_type': 'ioc'}
+    [kc=0.4636] Indicator: 31.202.172.198 (loai: IPv4) | Mo ta: Brute force. government-sector honeypot. confidence 55/100. source: TSEC T-Pot honeypot network | Nguon Pu
+              meta={'doc_type': 'ioc', 'indicator_type': 'IPv4', 'tags': 'brute-force;honeypot;credential-attack;t', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 202'}
+    [kc=0.4639] Indicator: 34.77.217.196 (loai: IPv4) | Mo ta: Brute force. education-sector honeypot. confidence 64/100. source: TSEC T-Pot honeypot network | Nguon Puls
+              meta={'indicator_type': 'IPv4', 'doc_type': 'ioc', 'tags': 'brute-force;honeypot;credential-attack;t', 'pulse_name': 'TSEC Honeypot: Brute Force - Week of 202'}
+
+  [Cach doc] Neu khoang cach cua 2 truy van tren XAP XI NHAU thi ket qua
+  cua truy van IP C2 chi la lang gieng gan nhat, KHONG phai khop that.
+
+  Truy van bang van ban phien tan cong dau tien (v2, khong co cau ket luan):
+    [kc=0.3701] Indicator: 103.175.54.130 (loai: IPv4) | Mo ta: General activity. healthcare-sector honeypot. attacker:command-executed. observed 2026-08-22 to 2026-08-
+              meta={'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: General Activity - Week o', 'indicator_type': 'IPv4', 'tags': 'honeypot;threat-intelligence;tpot'}
+    [kc=0.3720] Indicator: 123.160.172.119 (loai: IPv4) | Mo ta: General activity. healthcare-sector honeypot. observed 2026-08-22 to 2026-08-24. targeted HTTP. host: L
+              meta={'doc_type': 'ioc', 'tags': 'honeypot;threat-intelligence;tpot', 'indicator_type': 'IPv4', 'pulse_name': 'TSEC Honeypot: General Activity - Week o'}
+    [kc=0.3725] Indicator: 200.194.189.161 (loai: IPv4) | Mo ta: General activity. government-sector honeypot. observed 2026-08-23 to 2026-08-24. targeted SSH/Telnet. c
+              meta={'tags': 'honeypot;threat-intelligence;tpot', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: General Activity - Week o', 'indicator_type': 'IPv4'}
+    [kc=0.3748] Indicator: 31.215.141.67 (loai: IPv4) | Mo ta: General activity. energy, technology-sector honeypot. attacker:command-executed. observed 2026-08-22 to 2
+              meta={'indicator_type': 'IPv4', 'tags': 'honeypot;threat-intelligence;tpot', 'doc_type': 'ioc', 'pulse_name': 'TSEC Honeypot: General Activity - Week o'}
+    [kc=0.3757] Indicator: 151.240.57.54 (loai: IPv4) | Mo ta: General activity. healthcare-sector honeypot. http:exploit; http:recon-crawler; http:scanner; target:fort
+              meta={'pulse_name': 'TSEC Honeypot: General Activity - Week o', 'tags': 'honeypot;threat-intelligence;tpot', 'indicator_type': 'IPv4', 'doc_type': 'ioc'}
+
+======================================================================
+(3) COLLECTION 'logs_chunks': BAO NHIEU CHUNK CHUA CAU KET LUAN C2
+======================================================================
+'logs_chunks': 3747 document
+  chunk la ban tom tat luu luong mang : 126
+  chunk chua cau ket luan C2          : 126
+  theo source_type (tong / co cau ket luan):
+                                       WinEventLog:Security:  1880 / 0
+        XmlWinEventLog:Microsoft-Windows-Sysmon/Operational:  1671 / 0
+                                                pan:traffic:   196 / 126
+
+[+] Xong (chi doc). Gui toan bo output vao chat.

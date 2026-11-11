@@ -1,0 +1,110 @@
+[i] Doc file: knowledge_base\baseline_comparison_results_pool30.json
+
+======================================================================
+CAU TRUC FILE
+======================================================================
+- baseline_per_event: list (len=72)
+- baseline_flat_rag: list (len=72)
+- full_pipeline: list (len=72)
+
+[list] $.baseline_per_event  n=72  keys=['ground_truth', 'predicted']
+
+[list] $.baseline_flat_rag  n=72  keys=['ground_truth', 'predicted']
+
+[list] $.full_pipeline  n=72  keys=['ground_truth', 'predicted']
+
+[i] Ung vien danh sach ban ghi C: [('$.full_pipeline', 72)]
+
+======================================================================
+BAN GHI CHI TIET: $.full_pipeline
+======================================================================
+Ban ghi dau tien (day du):
+{"ground_truth": "None", "predicted": "None"}
+#60 GT=T1071.001                     
+     predicted: T1090.002
+#61 GT=T1071.001                     
+     predicted: Uncertain
+#62 GT=T1071.001                     
+     predicted: T1071.001
+#63 GT=T1071.001                     
+     predicted: T1090.002
+#64 GT=T1071.001                     
+     predicted: T1071
+#65 GT=T1071.001                     
+     predicted: T1090
+#66 GT=T1071.001                     
+     predicted: T1090.002
+#67 GT=T1071.001                     
+     predicted: T1090
+#68 GT=T1071.001                     
+     predicted: T1090.002
+#69 GT=T1071.001                     
+     predicted: T1071
+#70 GT=T1071.001                     
+     predicted: T1090.002
+#71 GT=T1071.001                     
+     predicted: T1090.002
+
+======================================================================
+14_run_baseline_comparison.py - cac ham va doan tinh TP/FP/FN
+======================================================================
+Ham: ['_load_module', 'run_baseline_per_event', 'run_baseline_flat_rag', 'run_full_pipeline', 'normalize_prediction', 'technique_family', 'evaluate_predictions', 'main']
+
+--- evaluate_predictions ---
+def evaluate_predictions(rows: list[dict]) -> dict:
+    """
+    Tinh 3 muc do danh gia:
+    1) Binary detection: co phai tan cong hay khong (bat ke dung Technique cu the)
+    2) Technique-level EXACT accuracy: dung tuyet doi ca Sub-technique
+    3) Technique FAMILY accuracy: chi can dung Technique CHA (khoan dung hon,
+       vi da xac nhan qua thuc nghiem: du doan "T1071" khi Ground Truth la
+       "T1071.001" ve ban chat gan dung, khong nen tinh la sai hoan toan)
+    """
+    tp = fp = tn = fn = 0
+    technique_correct = 0
+    family_correct = 0
+    technique_total = 0
+
+    for row in rows:
+        gt = normalize_prediction(row["ground_truth"])
+        pred = normalize_prediction(row["predicted"])
+
+        gt_is_attack = gt != "None"
+        pred_is_attack = pred != "None"
+
+        if gt_is_attack and pred_is_attack:
+            tp += 1
+        elif not gt_is_attack and pred_is_attack:
+            fp += 1
+        elif not gt_is_attack and not pred_is_attack:
+            tn += 1
+        elif gt_is_attack and not pred_is_attack:
+            fn += 1
+
+        if gt_is_attack:
+            technique_total += 1
+            if gt == pred:
+                technique_correct += 1
+            if pred_is_attack and technique_family(gt) == technique_family(pred):
+                family_correct += 1
+
+    precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+    recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
+    technique_accuracy = technique_correct / technique_total if technique_total > 0 else 0.0
+    family_accuracy = family_correct / technique_total if technique_total > 0 else 0.0
+
+    return {
+        "tp": tp, "fp": fp, "tn": tn, "fn": fn,
+        "detection_precision": round(precision, 3),
+        "detection_recall": round(recall, 3),
+        "detection_f1": round(f1, 3),
+        "technique_accuracy_exact": round(technique_accuracy, 3),
+        "technique_accuracy_family": round(family_accuracy, 3),
+        "technique_correct": technique_correct,
+        "family_correct": family_correct,
+        "technique_total": technique_total,
+    }
+
+
+

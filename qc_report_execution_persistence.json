@@ -1,0 +1,36 @@
+{
+  "total_rows": 51666,
+  "date_range": {
+    "min": "2017-08-18 21:00:32+00:00",
+    "max": "2017-08-19 14:25:10+00:00"
+  },
+  "unique_sessions": 1785,
+  "unique_source_types": 2,
+  "missing_values": {
+    "timestamp": 0,
+    "src_ip": 0,
+    "dst_ip": 51666,
+    "session_id": 0,
+    "source_type": 0,
+    "scenario": 0,
+    "raw_text": 0
+  },
+  "sessions_per_source_ip": {
+    "count": 9.0,
+    "mean": 198.33333333333334,
+    "std": 35.0,
+    "min": 105.0,
+    "25%": 210.0,
+    "50%": 210.0,
+    "75%": 210.0,
+    "max": 210.0
+  },
+  "dedup_and_noise_filter": {
+    "rows_before": 51666,
+    "rows_after_dedup": 51666,
+    "rows_after_noise_filter": 51666,
+    "removed_duplicates": 0,
+    "removed_noisy_repeats": 0
+  },
+  "warnings": []
+}

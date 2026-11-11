@@ -1,0 +1,9 @@
+# Ban ATT&CK da ghim cho toan bo de tai. Moi nhan va moi phep do deu doi chieu ban nay.
+tag: enterprise-attack-20.1
+nguon: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.1.json
+duong_dan_cuc_bo: data/attack/enterprise-attack-20.1.json
+sha256: 539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5
+kich_thuoc_byte: 55277605
+ngay_ghim: 2026-11-08
+ngay_kiem_lai: 2026-11-11
+ghi_chu: File JSON 55 MB nam trong data/ nen khong vao git. Tai lai bang src/kb/fetch_attack.py roi doi chieu sha256 o tren.

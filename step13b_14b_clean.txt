@@ -1,0 +1,46 @@
+[i] Doi mo hinh: qwen2.5:7b -> qwen2.5:14b
+[i] Tang gioi han thoi gian moi lan goi LLM: 90 -> 300 giay
+======================================================================
+CAU HINH
+======================================================================
+LLM=qwen2.5:14b  num_ctx=8192  RERANK_POOL_SIZE=15
+Dung lai 0 cua so chua kiem chung + 12 phien tan cong tu knowledge_base/step11_false_alarm.json (seed=42)
+Bien the se chay: ['A']
+Tieu chi dat ra TRUOC khi do: phat hien >= 9/12 VA ty le bao dong <= 10%
+Uoc tinh: moi bien the khoang 10-35 phut.
+
+[*] Bien the A tren 12 cua so ............ xong 7.2 phut
+
+======================================================================
+KET QUA
+======================================================================
+ Bien the |  Phat hien C2  Triage qua |  Bao dong gia   Ty le  Triage qua |     Ket luan
+  (co so) |          0/12           0 |          2/100    2.0%           2 |    KHONG DAT
+A [qwen2.5:14b] |          0/12           0 |          0/0      0.0%           0 |    KHONG DAT
+
+----------------------------------------------------------------------
+BIEN THE A: chi tiet
+----------------------------------------------------------------------
+Cac cua so chua kiem chung bi bao dong (0):
+
+Phien C2 VAN bi bo sot (12/12):
+  [None] 10.0.2.109_pan:traffic_w2017-08-26 05:40:00+00:00  triage_passed=False
+      ly do Triage: Log nay chi hien thi nhieu ket noi toi dia chi 45.77.65.211 qua port 443 su dung giao thuc ssl, nhung khong co dau hieu bat thuong nhu nhip ket noi deu, luong du lieu moi ket noi nho va dong deu, hoac
+  [None] 10.0.2.107_pan:traffic_w2017-08-25 05:00:00+00:00  triage_passed=False
+      ly do Triage: Log nay chi hien thi nhieu ket noi toi dia chi 45.77.65.211 qua port 443 su dung giao thuc ssl, nhung khong co dau hieu bat thuong nhu nhip ket noi deu dan den mot dia chi dich duy nhat, luong du lieu
+  [None] 10.0.2.107_pan:traffic_w2017-08-26 07:40:00+00:00  triage_passed=False
+      ly do Triage: Log nay chi hien thi nhieu ket noi toi dia chi 45.77.65.211 qua port 443 su dung giao thuc ssl, nhung khong co dau hieu bat thuong nhu nhip ket noi deu, luong du lieu moi ket noi nho va dong deu, hoac
+  [None] 10.0.1.101_pan:traffic_w2017-08-26 07:40:00+00:00  triage_passed=False
+      ly do Triage: Log nay chi hien thi nhieu ket noi toi dia chi 45.77.65.211 qua port 443 su dung giao thuc ssl, nhung khong co dau hieu bat thuong nhu nhip ket noi deu dan den mot dia chi dich duy nhat, luong du lieu
+  [None] 10.0.1.101_pan:traffic_w2017-08-26 07:30:00+00:00  triage_passed=False
+      ly do Triage: Log nay chi hien thi nhieu ket noi den port 443 (thuong duoc su dung cho HTTPS), va cac ket noi nay duoc cho phep (allow). Khong co dau hieu bat thuong nhu nhieu ket noi den mot dia chi dich duy nhat,
+
+Technique chon tren phien C2: {'None': 12}
+
+======================================================================
+KET LUAN THEO TIEU CHI DAT RA TRUOC
+======================================================================
+KHONG bien the nao dat ca hai nguong. Khong ap dung thay doi nao.
+
+[+] Da luu chi tiet: knowledge_base/step13b_14b_clean.json
+[i] Hay gui toan bo output vao chat.

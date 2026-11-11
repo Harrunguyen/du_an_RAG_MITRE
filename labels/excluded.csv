@@ -1,0 +1,28 @@
+﻿path,ly_do
+Antivirus/ID1116-1117-Defender threat detected.evtx,khong doc duoc bang python-evtx: AttributeError
+Antivirus/ID1151-Defender health status.evtx,khong doc duoc bang python-evtx: AttributeError
+"EVTX_full_APT_attack_steps/ID11,13,17,18-PSexec as system execution.evtx",khong nam trong cay TA/T nen khong co nhan tu thu muc
+"EVTX_full_APT_attack_steps/ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx",khong nam trong cay TA/T nen khong co nhan tu thu muc
+"EVTX_full_APT_attack_steps/ID4674,5142-Mimikatz print spool privileges requested.evtx",khong nam trong cay TA/T nen khong co nhan tu thu muc
+"EVTX_full_APT_attack_steps/ID4674,6416 New external device connected (PrintNightmare).evtx",khong nam trong cay TA/T nen khong co nhan tu thu muc
+"EVTX_full_APT_attack_steps/ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx",khong nam trong cay TA/T nen khong co nhan tu thu muc
+"EVTX_full_APT_attack_steps/ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx",khong nam trong cay TA/T nen khong co nhan tu thu muc
+"EVTX_full_APT_attack_steps/ID4720,4698-Fortinet APT group abuse on Windows.evtx",khong nam trong cay TA/T nen khong co nhan tu thu muc
+"EVTX_full_APT_attack_steps/ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx",khong nam trong cay TA/T nen khong co nhan tu thu muc
+"EVTX_full_APT_attack_steps/ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx",khong nam trong cay TA/T nen khong co nhan tu thu muc
+"EVTX_full_APT_attack_steps/ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx",khong nam trong cay TA/T nen khong co nhan tu thu muc
+EVTX_full_APT_attack_steps/ID5145-4624-DonPAPI full extraction.evtx,khong nam trong cay TA/T nen khong co nhan tu thu muc
+TA0001-Initial access/T1078-Valid accounts/ID1149-RDP success logins to multiple hosts.evtx,khong doc duoc bang python-evtx: AttributeError
+TA0002-Execution/T1059.001-PowerShell/ID800-4103-Interactive PipeShell over named pipe (server and client).evtx,khong doc duoc bang python-evtx: AttributeError
+TA0003-Persistence/T1546-Event Triggered Execution/ID800-4103-4104-WMI registration via PowerLurk.evtx,khong doc duoc bang python-evtx: AttributeError
+TA0003-Persistence/T1547-Boot or Logon Autostart Execution/ID4622-New SSP loaded in LSA (only legitim).evtx,khong doc duoc bang python-evtx: AttributeError
+TA0003-Persistence/T1574-Hijack Execution Flow/ID800-4103-4104-Print spooler privilege escalation (CVE-2020-1048).evtx,khong doc duoc bang python-evtx: AttributeError
+TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID2003-4950-Firewall disabled.evtx,khong doc duoc bang python-evtx: AttributeError
+TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID4103-4104-2004-OpenSSH firewall rule activation.evtx,khong doc duoc bang python-evtx: AttributeError
+TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID800-4103-Firewall disabled.evtx,khong doc duoc bang python-evtx: AttributeError
+TA0006-Credential Access/T1552.004-Unsecured Credentials-Private Keys/ID70-CAPI-Private key accessed Mimikatz.evtx,khong doc duoc bang python-evtx: OverrunBufferException
+TA0007-Discovery/T1046-Network Service Scanning/ID131-RDP brutforce (no user info).evtx,khong doc duoc bang python-evtx: AttributeError
+TA0007-Discovery/T1069-Permission Groups Discovery/ID4799-4624-Local admin group enumerated by SharpHound.evtx,khong doc duoc bang python-evtx: AttributeError
+TA0007-Discovery/T1135.xxx-Network Share Discovery/ID5140-5145-Bloodhound-SharpHound enumeration via SMB.evtx,khong doc duoc bang python-evtx: AttributeError
+TA0008-Lateral Movement/T1021.006-Windows Remote Management/ID4656-WS Management listener enumeration.evtx,khong doc duoc bang python-evtx: AttributeError
+TA0008-Lateral Movement/WSUS Remote Code Execution (CVE-2025-59287 filtered.evtx,khong nam trong cay TA/T nen khong co nhan tu thu muc

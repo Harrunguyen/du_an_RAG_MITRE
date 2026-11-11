@@ -1,0 +1,51 @@
+======================================================================
+CAU HINH THUC TE
+======================================================================
+LLM cua cau hinh C  (gp.LLM_MODEL)       : qwen2.5:7b
+gp.LLM_NUM_CTX=8192  TOP_TECHNIQUES=8  RERANK_POOL_SIZE (file)=15
+Ground Truth: knowledge_base/ground_truth_portfix.csv
+Pools: [15, 30]  Lap lai: 3  Cache Triage: True  Ket qua: knowledge_base/step5_portfix_results.json
+
+[+] 72 phien Ground Truth
+
+[*] Lan 1/3  pool=15 ............................................................[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+............ xong 24.3 phut, loi=3
+[*] Lan 1/3  pool=30 ........................................................................ xong 12.9 phut, loi=2
+[*] Lan 2/3  pool=15 ........................................................................ xong 13.2 phut, loi=2
+[*] Lan 2/3  pool=30 ........................................................................ xong 13.1 phut, loi=2
+[*] Lan 3/3  pool=15 ........................................................................ xong 12.7 phut, loi=2
+[*] Lan 3/3  pool=30 ........................................................................ xong 12.2 phut, loi=2
+
+======================================================================
+TONG KET TUNG LAN CHAY (cau hinh C)  -  'tho' = tinh nhu file 14; 'sach' = da loai ban ghi loi
+======================================================================
+Lan  Pool  loi |  TP/FP/TN/FN tho  F1 tho |  TP/FP/TN/FN sach  F1 sach |  Exact    Ho  GT@top8  chon GT
+  1    15    3 |  12/3/57/0           0.889 |  12/0/57/0               1.0 |   0/12   0/12     0/12     0/12
+  1    30    2 |  12/2/58/0           0.923 |  12/0/58/0               1.0 |   0/12   0/12    12/12     0/12
+  2    15    2 |  12/2/58/0           0.923 |  12/0/58/0               1.0 |   0/12   0/12     0/12     0/12
+  2    30    2 |  12/2/58/0           0.923 |  12/0/58/0               1.0 |   0/12   0/12    12/12     0/12
+  3    15    2 |  12/2/58/0           0.923 |  12/0/58/0               1.0 |   0/12   0/12     0/12     0/12
+  3    30    2 |  12/2/58/0           0.923 |  12/0/58/0               1.0 |   0/12   0/12    12/12     0/12
+
+Phan bo Technique LLM chon tren cac phien tan cong (loai loi), theo tung lan chay:
+  Lan 1 pool 15: {'T1090.002': 7, 'T1090': 1, 'T1205.001': 4}
+  Lan 1 pool 30: {'T1090.002': 12}
+  Lan 2 pool 15: {'T1090.002': 7, 'T1205.001': 5}
+  Lan 2 pool 30: {'T1090.002': 12}
+  Lan 3 pool 15: {'T1090.002': 7, 'T1205.001': 5}
+  Lan 3 pool 30: {'T1090.002': 12}
+
+Tinh xac dinh giua cac lan lap (so phien doi dap an giua cac lan, cung pool):
+  pool 15: 2 phien thay doi [10, 62]
+  pool 30: 0 phien thay doi []
+
+Phien benign (GT None) co du doan KHAC None/Uncertain va khong phai loi, theo lan chay:
+  Lan 1 pool 15: []
+  Lan 1 pool 30: []
+  Lan 2 pool 15: []
+  Lan 2 pool 30: []
+  Lan 3 pool 15: []
+  Lan 3 pool 30: []
+
+[+] Da luu chi tiet: knowledge_base/step5_portfix_results.json
+[i] Hay gui toan bo output vao chat.

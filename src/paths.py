@@ -1,0 +1,24 @@
+"""Duong dan goc cua du an.
+
+Moi module khac lay duong dan tu day chu khong hard-code, de khi doi cho dat
+du lieu chi phai sua mot noi.
+"""
+from pathlib import Path
+
+GOC = Path(__file__).resolve().parent.parent
+
+LABELS = GOC / "labels"
+CONFIGS = GOC / "configs"
+DATA = GOC / "data"
+RESULTS = GOC / "results"
+TESTS = GOC / "tests"
+
+MANIFEST_EVTX = LABELS / "manifest_evtx.csv"
+MANIFEST_APT29 = LABELS / "manifest_apt29.csv"
+TEST_SET_SHA256 = LABELS / "test_set_sha256.txt"
+ATTACK_VERSION = LABELS / "attack_version.txt"
+ATTACK_JSON = DATA / "attack" / "enterprise-attack-20.1.json"
+
+# Cong 2 (muc 7.1 ke hoach): tap test chi duoc mo mot lan. src/run.py tu choi
+# chay voi --split test cho den khi tep nay ton tai.
+CO_MO_TAP_TEST = LABELS / "GATE2_DA_MO.txt"

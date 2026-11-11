@@ -1,0 +1,27 @@
+[+] Ground Truth: knowledge_base/ground_truth_mordor.csv  |  6 phien tan cong
+[+] LLM=qwen2.5:7b  TOP_TECHNIQUES=8
+[!] LUU Y: thi nghiem nay BO QUA cong Triage - khong phai ket qua dau-cuoi.
+
+[*] Lan 1  pool=15  che do=      current [*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+ BO QUA (ConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download in query.)
+[*] Lan 1  pool=15  che do=         sort  BO QUA (ConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download in query.)
+[*] Lan 2  pool=15  che do=      current ...... xong 1.6 phut | dung chinh xac 0/6 | cung ho 1/6 | GT trong danh sach 0/6
+[*] Lan 2  pool=15  che do=         sort ...... xong 1.2 phut | dung chinh xac 0/6 | cung ho 1/6 | GT trong danh sach 0/6
+
+======================================================================
+TONG KET (chi do khau CHON Technique, da bo qua Triage)
+======================================================================
+Lan  Pool        Che do  Dung chinh xac   Cung ho  GT trong ds  Loi | hang trung binh cua GT
+  2    15       current           0/6        1/6          0/6     0 | -
+  2    15          sort           0/6        1/6          0/6     0 | -
+
+Technique LLM chon, theo tung che do:
+  Lan 2 pool 15       current: {'Uncertain': 5, 'T1059.006': 1}
+  Lan 2 pool 15          sort: {'Uncertain': 4, 'T1059.001': 1, 'T1059.006': 1}
+
+So sanh voi tieu chi dat ra truoc: che do tot hon 'current' phai co
+Exact cao hon o DA SO cac lan lap VA khong lam giam Family.
+           sort: Exact cao hon 0/1 lan, Family thap hon 0/1 lan -> KHONG DAT
+
+[+] Da luu chi tiet: knowledge_base/step15_mordor_selection.json
+[i] Hay gui toan bo output vao chat.

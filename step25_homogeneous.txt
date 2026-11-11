@@ -1,0 +1,81 @@
+[+] normalized_logs_benign_traffic.parquet: 104038 dong, 17 src_ip, 282 dst_ip
+[+] normalized_logs_c2_traffic.parquet: 41816 dong, 4 src_ip, 1 dst_ip
+[+] So dong trong file benign co dich = 45.77.65.211: 0 (sach)
+[!] File C2 chi co MOT dia chi dich. Moi cua so dung RIENG file do se co muc tap trung = 1,00 boi cach loc file. Day la ly do phai hop nhat truoc khi cat cua so.
+[+] Hop nhat: 145854 dong. src_ip co o CA HAI file: 10.0.1.100, 10.0.1.101, 10.0.2.107, 10.0.2.109
+[+] Cua so 10 phut, buoc 10 phut (KHONG chong lap), >= 5 su kien, >= 3 session
+
+==============================================================================
+BO DANH GIA: 100 cua so DUONG (co C2), 200 cua so AM
+==============================================================================
+      co C2   n_conn 48.00-5317.00 (tv 367.00)   concentration 0.59-1.00 (tv 0.82)   cv 0.37-99.00 (tv 1.43)
+   khong C2   n_conn 3.00-241.00 (tv 24.00)   concentration 0.11-1.00 (tv 0.48)   cv 0.00-99.00 (tv 3.38)
+
+  Ty le su kien C2 trong cua so duong: 0.043 - 1.000 (trung vi 0.720)
+  -> Muc tap trung khong con bang 1,00 nhu khi dung rieng file C2.
+
+==============================================================================
+CAU HOI CUA BUOC 14, DO LAI TREN DU LIEU HOP NHAT
+==============================================================================
+Tieu chi: phat hien >= 80% VA bao dong sai <= 10%
+
+    n>=  conc>=   cv<= |    phat hien   bao dong sai |  ket luan
+     10    0.50    0.4 |     1/100  1.0%      24/200 12.0% |          
+     10    0.50    1.0 |    27/100 27.0%      25/200 12.5% |          
+     10    0.50    1.5 |    57/100 57.0%      29/200 14.5% |          
+     10    0.70    0.4 |     1/100  1.0%      24/200 12.0% |          
+     10    0.70    1.0 |    23/100 23.0%      25/200 12.5% |          
+     10    0.70    1.5 |    39/100 39.0%      28/200 14.0% |          
+     10    0.90    0.4 |     1/100  1.0%      24/200 12.0% |          
+     10    0.90    1.0 |    11/100 11.0%      25/200 12.5% |          
+     10    0.90    1.5 |    15/100 15.0%      27/200 13.5% |          
+     30    0.50    0.4 |     1/100  1.0%      24/200 12.0% |          
+     30    0.50    1.0 |    27/100 27.0%      24/200 12.0% |          
+     30    0.50    1.5 |    57/100 57.0%      26/200 13.0% |          
+     30    0.70    0.4 |     1/100  1.0%      24/200 12.0% |          
+     30    0.70    1.0 |    23/100 23.0%      24/200 12.0% |          
+     30    0.70    1.5 |    39/100 39.0%      26/200 13.0% |          
+     30    0.90    0.4 |     1/100  1.0%      24/200 12.0% |          
+     30    0.90    1.0 |    11/100 11.0%      24/200 12.0% |          
+     30    0.90    1.5 |    15/100 15.0%      26/200 13.0% |          
+     50    0.50    0.4 |     1/100  1.0%      24/200 12.0% |          
+     50    0.50    1.0 |    26/100 26.0%      24/200 12.0% |          
+     50    0.50    1.5 |    56/100 56.0%      26/200 13.0% |          
+     50    0.70    0.4 |     1/100  1.0%      24/200 12.0% |          
+     50    0.70    1.0 |    22/100 22.0%      24/200 12.0% |          
+     50    0.70    1.5 |    38/100 38.0%      26/200 13.0% |          
+     50    0.90    0.4 |     1/100  1.0%      24/200 12.0% |          
+     50    0.90    1.0 |    10/100 10.0%      24/200 12.0% |          
+     50    0.90    1.5 |    14/100 14.0%      26/200 13.0% |          
+    100    0.50    0.4 |     1/100  1.0%      22/200 11.0% |          
+    100    0.50    1.0 |    24/100 24.0%      22/200 11.0% |          
+    100    0.50    1.5 |    54/100 54.0%      24/200 12.0% |          
+    100    0.70    0.4 |     1/100  1.0%      22/200 11.0% |          
+    100    0.70    1.0 |    21/100 21.0%      22/200 11.0% |          
+    100    0.70    1.5 |    37/100 37.0%      24/200 12.0% |          
+    100    0.90    0.4 |     1/100  1.0%      22/200 11.0% |          
+    100    0.90    1.0 |    10/100 10.0%      22/200 11.0% |          
+    100    0.90    1.5 |    14/100 14.0%      24/200 12.0% |          
+
+==============================================================================
+KET LUAN
+==============================================================================
+Diem tot nhat tren luoi: 57/100 (57.0%) phat hien voi 26/200 (13.0%) bao dong sai
+  tai n >= 30, tap trung >= 0.50, cv <= 1.5
+
+KHONG DAT tieu chi. Nghia la ba con so trong ban tom tat KHONG du de
+tach hai lop khi C2 va luu luong thuong nam trong CUNG mot cua so.
+Nut that nam o CACH BIEU DIEN DU LIEU, khong o mo hinh hay prompt:
+ban tom tat thong ke 10 phut lam mat chinh thong tin can de phat hien.
+Day la ket qua AM nhung vung chac, vi no khong phu thuoc mo hinh nao.
+
+Doi chieu voi Buoc 14 (do rieng tren file C2 da bi loc):
+  tren file da tach  : 11/12 phat hien,  7,0% bao dong sai
+  tren du lieu hop nhat: 57/100 (57.0%),  13.0%
+  Chenh lech la do muc tap trung = 1,00 boi cach loc file.
+
+[+] Da ghi bo danh gia dong nhat: knowledge_base/ground_truth_v3_homogeneous.csv
+    300 dong, 100 duong / 200 am, van ban cung dinh dang cho CA HAI lop
+[i] Buoc tiep: do lai pipeline tren bo nay -
+    python 58_fair_baseline_comparison.py --gt knowledge_base/ground_truth_v3_homogeneous.csv --triage both --repeats 2 --out knowledge_base/step26_v3.json > step26_v3.txt
+    Lan nay Precision va Recall moi co nghia, vi hai lop cung nguon log.

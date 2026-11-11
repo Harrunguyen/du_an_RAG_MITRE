@@ -1,0 +1,241 @@
+[i] Cot cua knowledge_base/ground_truth_final.csv: ['session_id', 'scenario', 'double_label_check', 'annotator', 'start_time', 'end_time', 'num_events', 'src_ip', 'dst_ip', 'tactic', 'technique_id', 'severity', 'confidence', 'notes', 'log_excerpt']
+
+======================================================================
+(A) NGUYEN VAN log_excerpt CUA 12 PHIEN TAN CONG
+======================================================================
+
+--- dong 60 {'session_id': '10.0.2.109_pan:traffic_w2017-08-26 05:40:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'True', 'annotator': '', 'start_time': '2017-08-26 05:40:00+00:00', 'end_time': '2017-08-26 05:49:59+00:00', 'num_events': '423', 'src_ip': '10.0.2.109', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 35114 (1 times), 52901 (1 times), 2836 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 61 {'session_id': '10.0.2.107_pan:traffic_w2017-08-25 05:00:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'False', 'annotator': '', 'start_time': '2017-08-25 05:00:00+00:00', 'end_time': '2017-08-25 05:09:59+00:00', 'num_events': '635', 'src_ip': '10.0.2.107', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 58346 (1 times), 55512 (1 times), 51380 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 62 {'session_id': '10.0.2.107_pan:traffic_w2017-08-26 07:40:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'False', 'annotator': '', 'start_time': '2017-08-26 07:40:01+00:00', 'end_time': '2017-08-26 07:49:59+00:00', 'num_events': '637', 'src_ip': '10.0.2.107', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 45739 (1 times), 23791 (1 times), 58161 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 63 {'session_id': '10.0.1.101_pan:traffic_w2017-08-26 07:40:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'False', 'annotator': '', 'start_time': '2017-08-26 07:40:01+00:00', 'end_time': '2017-08-26 07:49:59+00:00', 'num_events': '218', 'src_ip': '10.0.1.101', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 26689 (1 times), 52275 (1 times), 20777 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 64 {'session_id': '10.0.1.101_pan:traffic_w2017-08-26 07:30:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'False', 'annotator': '', 'start_time': '2017-08-26 07:30:01+00:00', 'end_time': '2017-08-26 07:39:59+00:00', 'num_events': '219', 'src_ip': '10.0.1.101', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 10294 (1 times), 25514 (1 times), 43343 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 65 {'session_id': '10.0.1.101_pan:traffic_w2017-08-26 06:40:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'True', 'annotator': '', 'start_time': '2017-08-26 06:40:00+00:00', 'end_time': '2017-08-26 06:49:58+00:00', 'num_events': '440', 'src_ip': '10.0.1.101', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 61991 (1 times), 64838 (1 times), 63181 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 66 {'session_id': '10.0.1.100_pan:traffic_w2017-08-26 08:00:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'False', 'annotator': '', 'start_time': '2017-08-26 08:00:00+00:00', 'end_time': '2017-08-26 08:09:58+00:00', 'num_events': '434', 'src_ip': '10.0.1.100', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 44616 (1 times), 37366 (1 times), 9248 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 67 {'session_id': '10.0.2.109_pan:traffic_w2017-08-25 05:20:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'False', 'annotator': '', 'start_time': '2017-08-25 05:20:02+00:00', 'end_time': '2017-08-25 05:22:51+00:00', 'num_events': '121', 'src_ip': '10.0.2.109', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 34613 (1 times), 40036 (1 times), 54789 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 68 {'session_id': '10.0.1.100_pan:traffic_w2017-08-26 06:00:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'True', 'annotator': '', 'start_time': '2017-08-26 06:00:02+00:00', 'end_time': '2017-08-26 06:09:58+00:00', 'num_events': '432', 'src_ip': '10.0.1.100', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 34785 (1 times), 7873 (1 times), 51705 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 69 {'session_id': '10.0.1.100_pan:traffic_w2017-08-25 04:30:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'True', 'annotator': '', 'start_time': '2017-08-25 04:31:08+00:00', 'end_time': '2017-08-25 04:39:58+00:00', 'num_events': '384', 'src_ip': '10.0.1.100', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 61184 (1 times), 21557 (1 times), 44172 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 70 {'session_id': '10.0.1.100_pan:traffic_w2017-08-26 07:20:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'True', 'annotator': '', 'start_time': '2017-08-26 07:20:00+00:00', 'end_time': '2017-08-26 07:29:59+00:00', 'num_events': '435', 'src_ip': '10.0.1.100', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 27255 (1 times), 7327 (1 times), 27549 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+--- dong 71 {'session_id': '10.0.1.101_pan:traffic_w2017-08-25 05:20:00+00:00', 'scenario': 'c2_traffic', 'double_label_check': 'False', 'annotator': '', 'start_time': '2017-08-25 05:20:00+00:00', 'end_time': '2017-08-25 05:22:51+00:00', 'num_events': '126', 'src_ip': '10.0.1.101', 'dst_ip': '45.77.65.211', 'tactic': 'Command and Control', 'technique_id': 'T1071.001', 'severity': 'High', 'confidence': 'High', 'notes': '4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.7'}
+Network traffic summary: 8 outbound connections observed in this time window. Destination addresses: 45.77.65.211 (8 connections). Destination ports: 25543 (1 times), 45936 (1 times), 54176 (1 times). Protocol(s): tcp. Action(s): allow. This pattern of repeated, regularly-spaced connections to the same external address is consistent with automated command-and-control (C2) beaconing behavior.
+
+======================================================================
+(B) DONG LOG PAN GOC CHUA 45.77.65.211 (tim trong cac file du lieu)
+======================================================================
+
+[file] knowledge_base\ground_truth_c2_candidates.csv
+
+  dong goc #1: 10.0.2.109_pan:traffic_w2017-08-26 05:40:00+00:00,c2_traffic,TRUE,,2017-08-26 05:40:00+00:00,2017-08-26 05:49:59+00:00,423,10.0.2.109,45.77.65.211,Command and Control,T1071.001,High,High,"4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.77.65.211 voi tan suat deu dan ~12-21 giay/lan suot 25-27/8/2017 - mau hinh dac trung C2 beaconing tu dong, xac nhan qua thong ke 41816 su kien va parse truc tiep tu raw_text Palo Alto.","Aug 25 22:40:00 10.0.1.1  1,2017/08/25 22:40:00,009401015183,TRAFFIC,end,1,2017/08/25 22:40:00,10.0.2.109,45.77.65.211,71.39.18.125,45.77.65.211,Inside-Outside,frothly\kevin.lagerfield,,ssl,vsys1,Inside,Outside,ethernet1/3,ethernet1/1,Jupiter,20
+  cac truong (chi so: gia tri) 0-34:
+     0: 10.0.2.109_pan:traffic_w2017-08-26 05:40:00+00:00
+     1: c2_traffic
+     2: TRUE
+     3: 
+     4: 2017-08-26 05:40:00+00:00
+     5: 2017-08-26 05:49:59+00:00
+     6: 423
+     7: 10.0.2.109
+     8: 45.77.65.211
+     9: Command and Control
+    10: T1071.001
+    11: High
+    12: High
+    13: 4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.77.65.211 voi tan suat deu dan ~12-21 giay/lan suot 25-27/8/2017 - mau hinh dac trung C2 beaconing tu dong, xac nhan qua thong ke 41816 su kien va parse truc tiep tu raw_text Palo Alto.
+    14: Aug 25 22:40:00 10.0.1.1  1,2017/08/25 22:40:00,009401015183,TRAFFIC,end,1,2017/08/25 22:40:00,10.0.2.109,45.77.65.211,71.39.18.125,45.77.65.211,Inside-Outside,frothly\kevin.lagerfield,,ssl,vsys1,Inside,Outside,ethernet1/3,ethernet1/1,Jupiter,2017/08/25 22:40:00,49294,1,53627,443,35114,443,0x40001c,tcp,allow,3522,1090,2432,14,2017/08/25 22:39:28,1,not-resolved,0,2260475,0x0,10.0.0.0-10.255.255.255,US,0,7,7 
+
+
+  dong goc #2: Aug 25 22:40:01 10.0.1.1  1,2017/08/25 22:40:00,009401015183,TRAFFIC,end,1,2017/08/25 22:40:00,10.0.2.109,45.77.65.211,71.39.18.125,45.77.65.211,Inside-Outside,frothly\kevin.lagerfield,,ssl,vsys1,Inside,Outside,ethernet1/3,ethernet1/1,Jupiter,2017/08/25 22:40:00,7268,1,53628,443,52901,443,0x40001c,tcp,allow,3522,1090,2432,14,2017/08/25 22:39:30,0,not-resolved,0,2260479,0x0,10.0.0.0-10.255.255.255,US,0,7,7
+  cac truong (chi so: gia tri) 0-34:
+     0: Aug 25 22:40:01 10.0.1.1  1
+     1: 2017/08/25 22:40:00
+     2: 009401015183
+     3: TRAFFIC
+     4: end
+     5: 1
+     6: 2017/08/25 22:40:00
+     7: 10.0.2.109
+     8: 45.77.65.211
+     9: 71.39.18.125
+    10: 45.77.65.211
+    11: Inside-Outside
+    12: frothly\kevin.lagerfield
+    13: 
+    14: ssl
+    15: vsys1
+    16: Inside
+    17: Outside
+    18: ethernet1/3
+    19: ethernet1/1
+    20: Jupiter
+    21: 2017/08/25 22:40:00
+    22: 7268
+    23: 1
+    24: 53628
+    25: 443
+    26: 52901
+    27: 443
+    28: 0x40001c
+    29: tcp
+    30: allow
+    31: 3522
+    32: 1090
+    33: 2432
+    34: 14
+
+  dong goc #3: Aug 25 22:40:03 10.0.1.1  1,2017/08/25 22:40:03,009401015183,TRAFFIC,start,1,2017/08/25 22:40:03,10.0.2.109,45.77.65.211,71.39.18.125,45.77.65.211,Inside-Outside,frothly\kevin.lagerfield,,ssl,vsys1,Inside,Outside,ethernet1/3,ethernet1/1,Jupiter,2017/08/25 22:40:03,50782,1,53639,443,2836,443,0x400000,tcp,allow,373,307,66,4,2017/08/25 22:40:02,0,any,0,2260484,0x0,10.0.0.0-10.255.255.255,US,0,3,1
+  cac truong (chi so: gia tri) 0-34:
+     0: Aug 25 22:40:03 10.0.1.1  1
+     1: 2017/08/25 22:40:03
+     2: 009401015183
+     3: TRAFFIC
+     4: start
+     5: 1
+     6: 2017/08/25 22:40:03
+     7: 10.0.2.109
+     8: 45.77.65.211
+     9: 71.39.18.125
+    10: 45.77.65.211
+    11: Inside-Outside
+    12: frothly\kevin.lagerfield
+    13: 
+    14: ssl
+    15: vsys1
+    16: Inside
+    17: Outside
+    18: ethernet1/3
+    19: ethernet1/1
+    20: Jupiter
+    21: 2017/08/25 22:40:03
+    22: 50782
+    23: 1
+    24: 53639
+    25: 443
+    26: 2836
+    27: 443
+    28: 0x400000
+    29: tcp
+    30: allow
+    31: 373
+    32: 307
+    33: 66
+    34: 4
+
+[file] knowledge_base\ground_truth_final_BACKUP.csv
+
+  dong goc #1: 10.0.2.109_pan:traffic_w2017-08-26 05:40:00+00:00,c2_traffic,True,,2017-08-26 05:40:00+00:00,2017-08-26 05:49:59+00:00,423,10.0.2.109,45.77.65.211,Command and Control,T1071.001,High,High,"4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.77.65.211 voi tan suat deu dan ~12-21 giay/lan suot 25-27/8/2017 - mau hinh dac trung C2 beaconing tu dong, xac nhan qua thong ke 41816 su kien va parse truc tiep tu raw_text Palo Alto.","Aug 25 22:40:00 10.0.1.1  1,2017/08/25 22:40:00,009401015183,TRAFFIC,end,1,2017/08/25 22:40:00,10.0.2.109,45.77.65.211,71.39.18.125,45.77.65.211,Inside-Outside,frothly\kevin.lagerfield,,ssl,vsys1,Inside,Outside,ethernet1/3,ethernet1/1,Jupiter,20
+  cac truong (chi so: gia tri) 0-34:
+     0: 10.0.2.109_pan:traffic_w2017-08-26 05:40:00+00:00
+     1: c2_traffic
+     2: True
+     3: 
+     4: 2017-08-26 05:40:00+00:00
+     5: 2017-08-26 05:49:59+00:00
+     6: 423
+     7: 10.0.2.109
+     8: 45.77.65.211
+     9: Command and Control
+    10: T1071.001
+    11: High
+    12: High
+    13: 4 host noi bo (10.0.1.100/101, 10.0.2.107/109) ket noi SSL/443 lien tuc toi 45.77.65.211 voi tan suat deu dan ~12-21 giay/lan suot 25-27/8/2017 - mau hinh dac trung C2 beaconing tu dong, xac nhan qua thong ke 41816 su kien va parse truc tiep tu raw_text Palo Alto.
+    14: Aug 25 22:40:00 10.0.1.1  1,2017/08/25 22:40:00,009401015183,TRAFFIC,end,1,2017/08/25 22:40:00,10.0.2.109,45.77.65.211,71.39.18.125,45.77.65.211,Inside-Outside,frothly\kevin.lagerfield,,ssl,vsys1,Inside,Outside,ethernet1/3,ethernet1/1,Jupiter,2017/08/25 22:40:00,49294,1,53627,443,35114,443,0x40001c,tcp,allow,3522,1090,2432,14,2017/08/25 22:39:28,1,not-resolved,0,2260475,0x0,10.0.0.0-10.255.255.255,US,0,7,7 
+
+
+  dong goc #2: Aug 25 22:40:01 10.0.1.1  1,2017/08/25 22:40:00,009401015183,TRAFFIC,end,1,2017/08/25 22:40:00,10.0.2.109,45.77.65.211,71.39.18.125,45.77.65.211,Inside-Outside,frothly\kevin.lagerfield,,ssl,vsys1,Inside,Outside,ethernet1/3,ethernet1/1,Jupiter,2017/08/25 22:40:00,7268,1,53628,443,52901,443,0x40001c,tcp,allow,3522,1090,2432,14,2017/08/25 22:39:30,0,not-resolved,0,2260479,0x0,10.0.0.0-10.255.255.255,US,0,7,7
+  cac truong (chi so: gia tri) 0-34:
+     0: Aug 25 22:40:01 10.0.1.1  1
+     1: 2017/08/25 22:40:00
+     2: 009401015183
+     3: TRAFFIC
+     4: end
+     5: 1
+     6: 2017/08/25 22:40:00
+     7: 10.0.2.109
+     8: 45.77.65.211
+     9: 71.39.18.125
+    10: 45.77.65.211
+    11: Inside-Outside
+    12: frothly\kevin.lagerfield
+    13: 
+    14: ssl
+    15: vsys1
+    16: Inside
+    17: Outside
+    18: ethernet1/3
+    19: ethernet1/1
+    20: Jupiter
+    21: 2017/08/25 22:40:00
+    22: 7268
+    23: 1
+    24: 53628
+    25: 443
+    26: 52901
+    27: 443
+    28: 0x40001c
+    29: tcp
+    30: allow
+    31: 3522
+    32: 1090
+    33: 2432
+    34: 14
+
+  dong goc #3: Aug 25 22:40:03 10.0.1.1  1,2017/08/25 22:40:03,009401015183,TRAFFIC,start,1,2017/08/25 22:40:03,10.0.2.109,45.77.65.211,71.39.18.125,45.77.65.211,Inside-Outside,frothly\kevin.lagerfield,,ssl,vsys1,Inside,Outside,ethernet1/3,ethernet1/1,Jupiter,2017/08/25 22:40:03,50782,1,53639,443,2836,443,0x400000,tcp,allow,373,307,66,4,2017/08/25 22:40:02,0,any,0,2260484,0x0,10.0.0.0-10.255.255.255,US,0,3,1
+  cac truong (chi so: gia tri) 0-34:
+     0: Aug 25 22:40:03 10.0.1.1  1
+     1: 2017/08/25 22:40:03
+     2: 009401015183
+     3: TRAFFIC
+     4: start
+     5: 1
+     6: 2017/08/25 22:40:03
+     7: 10.0.2.109
+     8: 45.77.65.211
+     9: 71.39.18.125
+    10: 45.77.65.211
+    11: Inside-Outside
+    12: frothly\kevin.lagerfield
+    13: 
+    14: ssl
+    15: vsys1
+    16: Inside
+    17: Outside
+    18: ethernet1/3
+    19: ethernet1/1
+    20: Jupiter
+    21: 2017/08/25 22:40:03
+    22: 50782
+    23: 1
+    24: 53639
+    25: 443
+    26: 2836
+    27: 443
+    28: 0x400000
+    29: tcp
+    30: allow
+    31: 373
+    32: 307
+    33: 66
+    34: 4
+
+[i] Da du 2 file, dung quet.

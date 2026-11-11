@@ -1,0 +1,55 @@
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+[+] Ground Truth : knowledge_base/ground_truth_v3_homogeneous.csv
+[+] Mau          : 150 cua so, 50 duong (hat giong 0, giong Buoc 26, 27, 29)
+[+] model=qwen2.5:7b  temperature=0  num_ctx=8192  ung vien=8 (pool 15)
+[+] TIEU CHI DAT TRUOC: Faithfulness (nguyen_van) TANG khi bat co che VA Family Accuracy KHONG GIAM
+
+[+] Da kiem tra: hai doan can bo deu co trong prompt nguyen trang
+
+[*] Bien the     co_coche ........................... xong 33.4 phut
+[*] Bien the  khong_coche ........................... xong 32.7 phut
+
+======================================================================================
+KET QUA RQ3
+======================================================================================
+
+--- co_coche ---
+  Coverage tren lop DUONG : 44/50 = 88.0%  (Uncertain 6)
+  Uncertain tren lop AM   : 13/100 = 13.0%  (o lop am, Uncertain la DUNG)
+  Exact / Family tren duong: 22/50 / 34/50
+  FAITHFULNESS tren 131 cau tra loi co evidence:
+     evidence nguyen van   : 82/131 = 62.6%
+     co so lieu BIA        : 0/131 = 0.0%
+     ty le token khop TB   : 0.967
+  enforce_grounding ghi de : 1 lan
+  Loi LLM                 : 0
+
+--- khong_coche ---
+  Coverage tren lop DUONG : 50/50 = 100.0%  (Uncertain 0)
+  Uncertain tren lop AM   : 0/100 = 0.0%  (o lop am, Uncertain la DUNG)
+  Exact / Family tren duong: 24/50 / 38/50
+  FAITHFULNESS tren 150 cau tra loi co evidence:
+     evidence nguyen van   : 93/150 = 62.0%
+     co so lieu BIA        : 1/150 = 0.7%
+     ty le token khop TB   : 0.910
+  enforce_grounding ghi de : 0 lan
+  Loi LLM                 : 0
+
+======================================================================================
+DOI CHIEU VOI TIEU CHI DAT RA TRUOC KHI CHAY
+======================================================================================
+  (1) Faithfulness TANG khi bat co che : DAT  (62.0% -> 62.6%)
+  (2) Family Accuracy KHONG GIAM       : KHONG DAT  (38/50 -> 34/50)
+
+  KET LUAN: KHONG DAT
+
+  Danh doi do phu: Coverage tren lop duong 100.0% -> 88.0%
+  Neu Coverage giam ma Family khong giam, co che chi bo di cac cau tra loi
+  SAI - do la danh doi co loi. Neu Family cung giam theo, co che dang bo ca
+  cau tra loi dung, va phai bao cao dung nhu vay.
+
+Technique duoc chon, theo bien the:
+      co_coche: {'T1071.001': 73, 'T1571': 23, 'Uncertain': 19, 'T1071.004': 17, 'T1071': 13, 'T1090': 2, 'T1071.002': 2, 'T1205': 1}
+   khong_coche: {'T1071.001': 79, 'T1571': 27, 'T1071': 21, 'T1071.004': 18, 'T1090': 3, 'T1571.001': 1, 'T1071.003': 1}
+
+[+] Da luu chi tiet (ke ca evidence tung phien): knowledge_base/step30_rq3.json

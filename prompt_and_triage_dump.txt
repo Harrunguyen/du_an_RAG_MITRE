@@ -1,0 +1,193 @@
+##############################################################################
+# 1) Cac dong co chua 'triage' (khong phan biet hoa/thuong)
+##############################################################################
+  [dong 5]
+    # PATCH_FIX_TOPTECH_APPLIED
+    # PATCH_IMPROVEMENT_1_APPLIED
+    """
+    GD3 - Buoc 3.3 + 3.4: Context Assembly (NIST) + Grounded Prompting + Triage Gate.
+    GD4 - Da tang TOP_TECHNIQUES tu 3 len 25: xac nhan qua chan doan (script 18)
+    rank thuc te cua Technique dung trung binh la ~21 trong pham vi Tactic da
+    loc - top-3 cu qua hep, cat mat Technique dung truoc khi toi tay LLM.
+
+  [dong 173]
+            return {"error": f"JSON khong hop le: {e}", "raw": raw_response}
+    
+    
+    def build_triage_prompt(log_text: str) -> str:
+        return f"""Ban la chuyen gia phan tich an ninh mang giau kinh nghiem. Doc doan log
+    sau va danh gia: day co phai la hanh vi TAN CONG/DANG NGO hay chi la HOAT DONG
+    HANH CHINH/HE THONG BINH THUONG.
+
+  [dong 193]
+    """
+    
+    
+    def run_triage_check(log_text: str) -> bool:
+        client = ollama.Client(host=OLLAMA_URL, timeout=90)
+        response = client.chat(
+            model=LLM_MODEL,
+
+  [dong 197]
+        client = ollama.Client(host=OLLAMA_URL, timeout=90)
+        response = client.chat(
+            model=LLM_MODEL,
+            messages=[{"role": "user", "content": build_triage_prompt(log_text)}],
+            format="json",
+            options={"temperature": 0, "num_ctx": LLM_NUM_CTX},  # giam tinh ngau nhien - tang do on dinh/
+                                           # kha nang tai lap, quan trong vi day la
+
+  [dong 208]
+    
+    
+    def analyze_log(log_text: str, tactics_index, techniques_index, iocs_index, nist_index=None) -> dict:
+        is_suspicious = run_triage_check(log_text)
+        if not is_suspicious:
+            return {
+                "tactic": "None", "technique_id": "None", "confidence": "High",
+
+  [dong 213]
+            return {
+                "tactic": "None", "technique_id": "None", "confidence": "High",
+                "evidence": "", "mitigation": "",
+                "rationale": "Cong Triage danh gia day la hoat dong hanh chinh/he thong binh thuong, "
+                             "khong tien hanh anh xa MITRE ATT&CK.",
+                "_retrieved_tactics": [], "_retrieved_techniques": [],
+            }
+
+##############################################################################
+# 2) Toan bo ham build_grounded_prompt (neu co)
+##############################################################################
+def build_grounded_prompt(
+    log_text: str, tactic_results: list[dict], technique_results: list[dict],
+    ioc_matches: list[dict], nist_results: list[dict] | None = None,
+) -> str:
+    valid_technique_ids_str = ", ".join(
+        r["metadata"]["technique_id"] for r in technique_results
+    ) or "(khong co ung vien nao)"
+
+    return f"""Ban la tro ly phan tich an ninh mang. Nhiem vu: doc doan log duoi day va XAC DINH ky thuat tan
+cong MITRE ATT&CK phu hop nhat, CHI duoc chon trong so cac UNG VIEN da duoc truy xuat ben duoi.
+KHONG duoc tu bia ra Technique ID nao khac ngoai danh sach ung vien.
+
+DOAN LOG CAN PHAN TICH:
+{log_text}
+
+CAC TACTIC UNG VIEN (da truy xuat tu co so tri thuc MITRE ATT&CK):
+{format_tactic_candidates(tactic_results)}
+
+CAC TECHNIQUE UNG VIEN (da loc theo pham vi Tactic o tren):
+{format_technique_candidates(technique_results)}
+
+CAC IoC LIEN QUAN PHAT HIEN TRONG LOG:
+{format_ioc_matches(ioc_matches)}
+
+HUONG DAN UNG PHO SU CO LIEN QUAN (NIST SP 800-61):
+{format_nist_guidance(nist_results or [])}
+
+QUY TAC BAT BUOC:
+1. CHI duoc chon technique_id nam trong danh sach "CAC TECHNIQUE UNG VIEN" o tren.
+2. Neu KHONG co ung vien nao thuc su phu hop/du tin cay, tra ve technique_id = "Uncertain"
+   va giai thich ly do trong "rationale". KHONG duoc doan mo.
+3. "evidence" phai la 1 doan trich NGUYEN VAN (duoi 200 ky tu) TU CHINH "DOAN LOG CAN PHAN TICH" o tren.
+4. QUAN TRONG - PHAN BIET RO 2 LOAI MA:
+   - "tactic" la ten Tactic (vi du: "Command and Control"), KHONG PHAI ma dang TAxxxx.
+   - "technique_id" BAT BUOC phai la 1 trong CHINH XAC cac gia tri sau: {valid_technique_ids_str},
+     hoac chuoi "Uncertain". TUYET DOI KHONG duoc dien ma dang TAxxxx vao truong "technique_id".
+5. QUAN TRONG NHAT - TRANH THIEN VI VI TRI: danh sach Technique ung vien o tren
+   KHONG duoc xep theo do chinh xac - Technique DUNG NHAT co the nam BAT KY vi
+   tri nao trong danh sach, ke ca cuoi danh sach. TUYET DOI KHONG duoc chi chon
+   Technique dau tien vi no de thay nhat. Truoc khi chon, hay so sanh it nhat
+   3-5 Technique co ve lien quan nhat, tim dac diem RIENG BIET cua tung cai
+   (vd: co nhac toi "non-standard port" khong? co "dynamic DNS/domain generation"
+   khong? co "proxy relay" khong? co "standard web protocol/HTTPS port 443"
+   khong?) roi doi chieu voi bang chung CU THE trong log truoc khi quyet dinh.
+6. Dien truong "comparison_analysis" TRUOC KHI dien "technique_id" - trinh bay
+   ngan gon qua trinh so sanh 3-5 ung vien va ly do loai tru cac ung vien khac.
+7. Chi tra ve DUY NHAT 1 doi tuong JSON hop le, khong them van ban nao khac,
+   dung DUNG THU TU cac truong sau (comparison_analysis phai dung TRUOC
+   technique_id):
+{{"tactic": "...", "comparison_analysis": "...", "technique_id": "...", "confidence": "High/Medium/Low", "evidence": "...", "mitigation": "...", "rationale": "..."}}
+"""
+
+##############################################################################
+# 3) Toan bo ham analyze_log
+##############################################################################
+def analyze_log(log_text: str, tactics_index, techniques_index, iocs_index, nist_index=None) -> dict:
+    is_suspicious = run_triage_check(log_text)
+    if not is_suspicious:
+        return {
+            "tactic": "None", "technique_id": "None", "confidence": "High",
+            "evidence": "", "mitigation": "",
+            "rationale": "Cong Triage danh gia day la hoat dong hanh chinh/he thong binh thuong, "
+                         "khong tien hanh anh xa MITRE ATT&CK.",
+            "_retrieved_tactics": [], "_retrieved_techniques": [],
+        }
+
+    retrieval = hr.hierarchical_retrieve(tactics_index, techniques_index, log_text,
+                                          top_techniques=TOP_TECHNIQUES,
+                                          reranker=_get_ranker(),
+                                          rerank_pool_size=RERANK_POOL_SIZE)
+    ioc_matches = hr.lookup_iocs_in_text(iocs_index, log_text)
+    nist_results = hr.hybrid_search(nist_index, log_text, top_k=2) if nist_index else []
+
+    prompt = build_grounded_prompt(
+        log_text, retrieval["tactics"], retrieval["techniques"], ioc_matches, nist_results
+    )
+
+    client = ollama.Client(host=OLLAMA_URL, timeout=90)
+    response = client.chat(
+        model=LLM_MODEL,
+        messages=[{"role": "user", "content": prompt}],
+        format="json",
+        options={"temperature": 0, "num_ctx": LLM_NUM_CTX},
+    )
+    raw_content = response["message"]["content"]
+
+    result = parse_llm_json(raw_content)
+    if "error" not in result:
+        result = enforce_grounding(result, retrieval["techniques"])
+
+    result["_retrieved_tactics"] = [r["metadata"]["tactic_id"] for r in retrieval["tactics"]]
+    result["_retrieved_techniques"] = [r["metadata"]["technique_id"] for r in retrieval["techniques"]]
+    return result
+
+##############################################################################
+# 4) Cac ham co ten lien quan Triage/Benign/Gate: ['build_triage_prompt', 'run_triage_check']
+##############################################################################
+def build_triage_prompt(log_text: str) -> str:
+    return f"""Ban la chuyen gia phan tich an ninh mang giau kinh nghiem. Doc doan log
+sau va danh gia: day co phai la hanh vi TAN CONG/DANG NGO hay chi la HOAT DONG
+HANH CHINH/HE THONG BINH THUONG.
+
+DOAN LOG:
+{log_text}
+
+LUU Y QUAN TRONG: nhieu log he thong mo ta cac hanh dong nhu "tao tien trinh",
+"thao tac token", "truy cap dich vu" - day la NGON NGU KY THUAT BINH THUONG cua
+he dieu hanh, KHONG tu dong dong nghia voi tan cong. Hay xem xet: tien trinh co
+phai phan mem/dich vu da biet la hop phap khong (vd Splunk, Office, phan mem
+diet virus, cong cu he thong Windows chuan)? Tai khoan thuc hien co phai tai
+khoan may/dich vu (ket thuc bang $) hay SYSTEM/LOCAL SERVICE thuc hien hanh
+dong thuong quy khong?
+
+Chi tra ve JSON: {{"is_suspicious": true/false, "reasoning": "giai thich ngan gon"}}
+"""
+
+def run_triage_check(log_text: str) -> bool:
+    client = ollama.Client(host=OLLAMA_URL, timeout=90)
+    response = client.chat(
+        model=LLM_MODEL,
+        messages=[{"role": "user", "content": build_triage_prompt(log_text)}],
+        format="json",
+        options={"temperature": 0, "num_ctx": LLM_NUM_CTX},  # giam tinh ngau nhien - tang do on dinh/
+                                       # kha nang tai lap, quan trong vi day la
+                                       # buoc quyet dinh nhi phan anh huong lon
+    )
+    result = parse_llm_json(response["message"]["content"])
+    return bool(result.get("is_suspicious", True))
+
+
+##############################################################################
+# 5) Danh sach TAT CA ham top-level trong 13_grounded_prompting.py: ['_get_ranker', '_load_hybrid_retrieval_module', 'format_tactic_candidates', 'format_technique_candidates', 'format_ioc_matches', 'format_nist_guidance', 'build_grounded_prompt', 'enforce_grounding', 'parse_llm_json', 'build_triage_prompt', 'run_triage_check', 'analyze_log', 'main']
+##############################################################################

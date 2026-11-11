@@ -1,0 +1,16 @@
+# A — khong RAG. Hoi thang LLM, khong dua bang chung nao vao prompt.
+# Vai tro: moc duoi cho moi so do khac. Tra loi cau hoi "RAG co ich khong".
+name: A
+nhan_bao_cao: "A"
+mo_ta: Khong truy xuat; prompt chi co log da chuan hoa
+retrieval:
+  mode: none            # none | flat | hierarchical
+  n_tactics: 0
+  probe_depth: 0
+  rerank: false
+  top_techniques: 0
+triage: false
+model:
+  name: qwen2.5:7b
+  temperature: 0
+  num_ctx: 8192

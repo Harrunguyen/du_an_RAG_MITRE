@@ -1,0 +1,80 @@
+==============================================================================
+BUOC 80 - SO LIEU CHUONG 4
+==============================================================================
+
+[1] BO DANH GIA v3
+  tong cua so        : 300  (duong 100 / am 200)
+  nhan Technique     : {'T1071.001': 100}
+  may lop duong      : 4  | may lop am: 13  | giao nhau: 0
+  trung vi su kien   : duong 676.5 | am 48.5
+
+[2] MOC SO SANH TAM THUONG (tinh trucg tiep tu bo danh gia)
+  luat 'so su kien >= k' tot nhat: k=343  F1=0.954  (P=0.979, R=0.930)
+  bo phan loai hang so luon tra T1071.001: dung 100/100 tren lop duong = 100.0%
+
+[3] CAC CAU HINH (mau 150 cua so: 50 duong / 100 am)
+  cau hinh         nguon                            Family            KTC 95%      Exact   loi
+  A                step26_thu.json                0/50         0.0-7.1             0/50     0
+  C                step26_thu.json                0/50         0.0-7.1             0/50     0
+  C'               step26_thu.json               38/50        62.6-85.7           25/50     0
+  B'               step27_bphay.json             14/50        17.5-41.7            7/50     0
+  B' (step35)      step35_three.json             19/50        25.9-51.8               -     0
+  B'' (step35)     step35_three.json              3/44         2.3-18.2               -     6
+  C' (step35)      step35_three.json             37/50        60.4-84.1               -     0
+  C0 (step35)      step35_three.json             40/49        68.6-90.0               -     1
+
+[4] CONG PHAN LOAI SO BO
+  A   : cong tra False 150/150 = 100.0%
+  C   : cong tra False 150/150 = 100.0%
+  C'  : cong tra False 150/150 = 100.0%
+  Cau hinh C (GIU cong): tp=0 fp=0 tn=100 fn=50 -> Exact 0/50, Family 0/50
+
+[5] RQ1 - PHAN TICH THEO CUA SO SO VOI THEO TUNG SU KIEN
+  n cua so duong      : 30
+  tung su kien Family : 7/30 = 23.3%  KTC 11.8-40.9
+  theo cua so  Family : 23/30 = 76.7%  KTC 59.1-88.2
+  chi cua so dung=16  chi tung su kien dung=0  McNemar chinh xac p=3.052e-05
+  so luot goi: tung su kien 10 luot/cua so so voi 1 luot/cua so
+
+[6] RQ2 - PHANG SO VOI PHAN CAP
+  cung lan chay (B' step35 vs C')
+    phang/B''=19  phan cap/C'=37  n=50  chenh 36.0 diem  McNemar tinh lai p=2.772e-04
+  cung mau so, tach bo loc Tactic (B'' vs C')
+    phang/B''=3  phan cap/C'=33  n=44  chenh 68.2 diem  McNemar tinh lai p=1.863e-09
+
+[7] RQ4 - XEP HANG LAI
+  co rerank (C') Family=37/49 | khong rerank (C0) Family=40/49
+  lech: 4 va 8  McNemar tinh lai p=0.3877
+  => khong co bang chung rerank dong gop (p > 0,05)
+
+[8] KHA NANG LAP LAI (cung cau hinh B', cung tap cua so, temperature=0)
+  lan 1 Family=14/50  lan 2 Family=19/50
+  so cua so DOI du doan: 26/50 = 52.0%
+  McNemar tinh lai p=0.3833 -> do chinh xac khong doi, nhung tung cua so thi doi
+
+[9] RQ3 - CO CHE TU CHOI (them nhan Benign)
+  lop am n=98: bao dong gia 54, tra Benign 8, Uncertain 36
+  lop duong n=50: dung 30, bi coi Benign 4, Uncertain 16
+  giam bao dong gia 31.9 diem NHUNG giam phat hien 28.0 diem -> dat=False
+
+[10] SO SANH CAP DOI, TINH TRUC TIEP TU TUNG CUA SO
+  Hai cau hinh ban dau: lech ca bo loc Tactic lan do sau
+    n chung (ca hai hop le) = 50  |  B' = 19/50  |  C' = 37/50
+    ca hai dung=16  chi B'=3  chi C'=21  ca hai sai=10  McNemar chinh xac p=2.772e-04
+  Kiem soat do sau: chi con khac bo loc Tactic
+    n chung (ca hai hop le) = 44  |  B'' = 3/44  |  C' = 33/44
+    ca hai dung=3  chi B''=0  chi C'=30  ca hai sai=11  McNemar chinh xac p=1.863e-09
+  Kiem soat bo loc: chi con khac DO SAU (30 so voi 697)
+    n chung (ca hai hop le) = 44  |  B' = 17/44  |  B'' = 3/44
+    ca hai dung=1  chi B'=16  chi B''=2  ca hai sai=25  McNemar chinh xac p=1.312e-03
+  Kiem soat phan con lai: chi con khac khau xep hang lai
+    n chung (ca hai hop le) = 49  |  C' = 36/49  |  C0 = 40/49
+    ca hai dung=32  chi C'=4  chi C0=8  ca hai sai=5  McNemar chinh xac p=3.877e-01
+
+  Phan bo nhan cua B'' (do sau 697, khong loc Tactic):
+    Uncertain              37
+    error: ReadTimeout     6
+    T1071.001              3
+    T1685.001              2
+    T1599.001              1
+    T1571                  1

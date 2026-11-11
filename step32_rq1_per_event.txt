@@ -1,0 +1,137 @@
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+[+] Tap con: 90 cua so (30 duong / 60 am), la TAP CON cua 150 cua so o Buoc 26
+[+] Phia chunking lay tu knowledge_base/step26_thu.json (cau hinh C'), da kiem tra du 90/90 chi so phien
+[+] Da cat lai 300 cua so tu du lieu hop nhat
+[+] Da kiem tra: 90/90 session_id dung lai dung
+
+[+] model=qwen2.5:7b  temperature=0  num_ctx=8192
+[+] Per-event: 10 su kien moi cua so, chon ngau nhien hat giong 0, CUNG pipeline phan cap nhu C'
+[+] Tong luot goi LLM du kien: 900
+[+] TIEU CHI: chunking cai thien neu Family cap CUA SO cao hon per-event
+
+[  1/90] 10.0.1.100_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1071.004    chunking=T1071        (15.0 s/luot, con ~223 phut)
+[  2/90] 10.0.1.100_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1190        chunking=T1071.001    (13.8 s/luot, con ~202 phut)
+[  3/90] 10.0.1.100_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1071        chunking=T1071.001    (13.1 s/luot, con ~190 phut)
+[  4/90] 10.0.1.100_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1571        chunking=T1071        (13.2 s/luot, con ~189 phut)
+[  5/90] 10.0.1.100_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1190        chunking=T1071.001    (13.2 s/luot, con ~187 phut)
+[  6/90] 10.0.1.100_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1190        chunking=T1071.004    (13.5 s/luot, con ~188 phut)
+[  7/90] 10.0.1.100_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1205.002    chunking=T1071.004    (13.6 s/luot, con ~188 phut)
+[  8/90] 10.0.1.100_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1205.002    chunking=T1071.001    (13.7 s/luot, con ~187 phut)
+[  9/90] 10.0.1.101_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1571        chunking=T1071.001    (13.7 s/luot, con ~185 phut)
+[ 10/90] 10.0.1.101_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1190        chunking=T1071.001    (13.7 s/luot, con ~183 phut)
+[ 11/90] 10.0.1.101_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1571        chunking=T1071.001    (13.7 s/luot, con ~180 phut)
+[ 12/90] 10.0.1.101_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1205        chunking=T1071.004    (13.8 s/luot, con ~179 phut)
+[ 13/90] 10.0.1.101_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1071.004    chunking=T1071        (13.7 s/luot, con ~176 phut)
+[ 14/90] 10.0.1.101_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1190        chunking=T1071        (13.6 s/luot, con ~173 phut)
+[ 15/90] 10.0.1.200_pan:traffic_w2017-08-25 nhan=None       per-event=T1571        chunking=T1205.001    (13.6 s/luot, con ~170 phut)
+[ 16/90] 10.0.1.200_pan:traffic_w2017-08-25 nhan=None       per-event=T1205        chunking=T1071.001    (14.6 s/luot, con ~180 phut)
+[ 17/90] 10.0.1.200_pan:traffic_w2017-08-25 nhan=None       per-event=T1205.002    chunking=T1071.001    (14.6 s/luot, con ~177 phut)
+[ 18/90] 10.0.1.200_pan:traffic_w2017-08-25 nhan=None       per-event=T1205.002    chunking=T1071        (14.5 s/luot, con ~174 phut)
+[ 19/90] 10.0.1.200_pan:traffic_w2017-08-26 nhan=None       per-event=T1571        chunking=T1071.001    (14.4 s/luot, con ~170 phut)
+[ 20/90] 10.0.1.200_pan:traffic_w2017-08-26 nhan=None       per-event=T1205.002    chunking=T1071.001    (14.3 s/luot, con ~167 phut)
+[ 21/90] 10.0.1.200_pan:traffic_w2017-08-26 nhan=None       per-event=T1205.001    chunking=T1071.001    (14.3 s/luot, con ~165 phut)
+[ 22/90] 10.0.1.200_pan:traffic_w2017-08-26 nhan=None       per-event=T1205        chunking=T1071.001    (15.0 s/luot, con ~170 phut)
+[ 23/90] 10.0.1.200_pan:traffic_w2017-08-26 nhan=None       per-event=T1571        chunking=T1071.001    (14.9 s/luot, con ~167 phut)
+[ 24/90] 10.0.1.200_pan:traffic_w2017-08-26 nhan=None       per-event=T1571        chunking=T1071.001    (15.6 s/luot, con ~171 phut)
+[ 25/90] 10.0.1.200_pan:traffic_w2017-08-26 nhan=None       per-event=T1571        chunking=T1071.001    (15.5 s/luot, con ~168 phut)
+[ 26/90] 10.0.1.220_pan:traffic_w2017-08-26 nhan=None       per-event=T1547.006    chunking=T1071.001    (15.4 s/luot, con ~164 phut)
+[ 27/90] 10.0.1.220_pan:traffic_w2017-08-26 nhan=None       per-event=T1071        chunking=T1071        (15.3 s/luot, con ~161 phut)
+[ 28/90] 10.0.1.220_pan:traffic_w2017-08-26 nhan=None       per-event=T1205.002    chunking=T1205        (15.3 s/luot, con ~158 phut)
+[ 29/90] 10.0.1.222_pan:traffic_w2017-08-25 nhan=None       per-event=T1095        chunking=T1071.001    (15.3 s/luot, con ~156 phut)
+[ 30/90] 10.0.1.222_pan:traffic_w2017-08-26 nhan=None       per-event=T1205.001    chunking=T1071        (15.3 s/luot, con ~153 phut)
+[ 31/90] 10.0.2.101_pan:traffic_w2017-08-25 nhan=None       per-event=T1571        chunking=T1071        (15.2 s/luot, con ~150 phut)
+[ 32/90] 10.0.2.101_pan:traffic_w2017-08-25 nhan=None       per-event=T1205.001    chunking=T1071.001    (15.2 s/luot, con ~146 phut)
+[ 33/90] 10.0.2.101_pan:traffic_w2017-08-26 nhan=None       per-event=T1205.001    chunking=T1071.001    (15.1 s/luot, con ~143 phut)
+[ 34/90] 10.0.2.101_pan:traffic_w2017-08-26 nhan=None       per-event=T1205.002    chunking=T1071.001    (15.6 s/luot, con ~145 phut)
+[ 35/90] 10.0.2.101_pan:traffic_w2017-08-26 nhan=None       per-event=T1659        chunking=T1071.001    (15.5 s/luot, con ~142 phut)
+[ 36/90] 10.0.2.101_pan:traffic_w2017-08-26 nhan=None       per-event=T1571        chunking=Uncertain    (15.4 s/luot, con ~139 phut)
+[ 37/90] 10.0.2.101_pan:traffic_w2017-08-26 nhan=None       per-event=T1659        chunking=T1071.004    (15.9 s/luot, con ~140 phut)
+[ 38/90] 10.0.2.101_pan:traffic_w2017-08-26 nhan=None       per-event=T1190        chunking=T1071        (15.8 s/luot, con ~137 phut)
+[ 39/90] 10.0.2.102_pan:traffic_w2017-08-25 nhan=None       per-event=T1071.004    chunking=T1071        (15.7 s/luot, con ~134 phut)
+[ 40/90] 10.0.2.103_pan:traffic_w2017-08-25 nhan=None       per-event=T1499.001    chunking=T1571        (15.6 s/luot, con ~130 phut)
+[ 41/90] 10.0.2.103_pan:traffic_w2017-08-26 nhan=None       per-event=T1498.001    chunking=Uncertain    (15.6 s/luot, con ~127 phut)
+[ 42/90] 10.0.2.103_pan:traffic_w2017-08-26 nhan=None       per-event=T1498.001    chunking=T1571        (15.5 s/luot, con ~124 phut)
+[ 43/90] 10.0.2.103_pan:traffic_w2017-08-26 nhan=None       per-event=T1498.001    chunking=Uncertain    (15.5 s/luot, con ~121 phut)
+[ 44/90] 10.0.2.103_pan:traffic_w2017-08-26 nhan=None       per-event=T1499        chunking=T1571        (15.5 s/luot, con ~119 phut)
+[ 45/90] 10.0.2.103_pan:traffic_w2017-08-26 nhan=None       per-event=T1569.002    chunking=T1071.001    (15.8 s/luot, con ~119 phut)
+[ 46/90] 10.0.2.105_pan:traffic_w2017-08-25 nhan=None       per-event=T1190        chunking=T1071.001    (15.8 s/luot, con ~116 phut)
+[ 47/90] 10.0.2.105_pan:traffic_w2017-08-26 nhan=None       per-event=T1090.001    chunking=Uncertain    (15.8 s/luot, con ~113 phut)
+[ 48/90] 10.0.2.105_pan:traffic_w2017-08-26 nhan=None       per-event=T1205.002    chunking=T1071.001    (15.7 s/luot, con ~110 phut)
+[ 49/90] 10.0.2.105_pan:traffic_w2017-08-26 nhan=None       per-event=T1205.002    chunking=Uncertain    (15.6 s/luot, con ~107 phut)
+[ 50/90] 10.0.2.105_pan:traffic_w2017-08-26 nhan=None       per-event=T1499.001    chunking=T1071.001    (15.6 s/luot, con ~104 phut)
+[ 51/90] 10.0.2.105_pan:traffic_w2017-08-26 nhan=None       per-event=T1137.005    chunking=T1571        (15.6 s/luot, con ~101 phut)
+[ 52/90] 10.0.2.105_pan:traffic_w2017-08-26 nhan=None       per-event=T1205.002    chunking=T1071.004    (15.9 s/luot, con ~101 phut)
+[ 53/90] 10.0.2.105_pan:traffic_w2017-08-26 nhan=None       per-event=T1190        chunking=T1571        (15.9 s/luot, con ~98 phut)
+[ 54/90] 10.0.2.105_pan:traffic_w2017-08-26 nhan=None       per-event=T1505.003    chunking=T1571        (16.8 s/luot, con ~101 phut)
+[ 55/90] 10.0.2.105_pan:traffic_w2017-08-26 nhan=None       per-event=T1571        chunking=Uncertain    (16.7 s/luot, con ~98 phut)
+[ 56/90] 10.0.2.107_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1571        chunking=T1571        (16.7 s/luot, con ~95 phut)
+[ 57/90] 10.0.2.107_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1071.001    chunking=T1071.001    (16.7 s/luot, con ~92 phut)
+[ 58/90] 10.0.2.107_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1090.001    chunking=T1571        (16.6 s/luot, con ~89 phut)
+[ 59/90] 10.0.2.107_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1071        chunking=T1071.001    (16.6 s/luot, con ~86 phut)
+[ 60/90] 10.0.2.107_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1071        chunking=T1071.004    (16.5 s/luot, con ~83 phut)
+[ 61/90] 10.0.2.107_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1571        chunking=T1071.001    (16.5 s/luot, con ~80 phut)
+[ 62/90] 10.0.2.107_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1571        chunking=T1071.001    (16.4 s/luot, con ~76 phut)
+[ 63/90] 10.0.2.107_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1571        chunking=T1571        (16.3 s/luot, con ~74 phut)
+[ 64/90] 10.0.2.107_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1190        chunking=T1571        (16.3 s/luot, con ~71 phut)
+[ 65/90] 10.0.2.107_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1571        chunking=T1071.001    (16.3 s/luot, con ~68 phut)
+[ 66/90] 10.0.2.107_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1205.002    chunking=T1571        (16.2 s/luot, con ~65 phut)
+[ 67/90] 10.0.2.108_pan:traffic_w2017-08-25 nhan=None       per-event=T1205        chunking=T1571        (16.5 s/luot, con ~63 phut)
+[ 68/90] 10.0.2.108_pan:traffic_w2017-08-25 nhan=None       per-event=T1205.002    chunking=Uncertain    (16.4 s/luot, con ~60 phut)
+[ 69/90] 10.0.2.108_pan:traffic_w2017-08-25 nhan=None       per-event=T1205.002    chunking=T1071        (16.4 s/luot, con ~57 phut)
+[ 70/90] 10.0.2.108_pan:traffic_w2017-08-26 nhan=None       per-event=T1505.003    chunking=T1571        (16.3 s/luot, con ~54 phut)
+[ 71/90] 10.0.2.108_pan:traffic_w2017-08-26 nhan=None       per-event=T1498.001    chunking=T1571        (16.3 s/luot, con ~52 phut)
+[ 72/90] 10.0.2.108_pan:traffic_w2017-08-26 nhan=None       per-event=T1556.008    chunking=T1071.004    (16.2 s/luot, con ~49 phut)
+[ 73/90] 10.0.2.108_pan:traffic_w2017-08-26 nhan=None       per-event=T1190        chunking=T1071.001    (16.2 s/luot, con ~46 phut)
+[ 74/90] 10.0.2.108_pan:traffic_w2017-08-26 nhan=None       per-event=T1205        chunking=T1071.001    (16.1 s/luot, con ~43 phut)
+[ 75/90] 10.0.2.109_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1571        chunking=T1071        (16.4 s/luot, con ~41 phut)
+[ 76/90] 10.0.2.109_pan:traffic_w2017-08-25 nhan=T1071.001  per-event=T1071.001    chunking=T1071.001    (16.3 s/luot, con ~38 phut)
+[ 77/90] 10.0.2.109_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1558.004    chunking=Uncertain    (16.3 s/luot, con ~35 phut)
+[ 78/90] 10.0.2.109_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1571        chunking=T1090        (16.2 s/luot, con ~32 phut)
+[ 79/90] 10.0.2.109_pan:traffic_w2017-08-26 nhan=T1071.001  per-event=T1571        chunking=T1071.001    (16.2 s/luot, con ~30 phut)
+[ 80/90] 10.0.2.110_pan:traffic_w2017-08-25 nhan=None       per-event=T1498.001    chunking=T1571        (16.1 s/luot, con ~27 phut)
+[ 81/90] 10.0.2.110_pan:traffic_w2017-08-25 nhan=None       per-event=T1498.001    chunking=T1071.001    (16.1 s/luot, con ~24 phut)
+[ 82/90] 10.0.2.110_pan:traffic_w2017-08-26 nhan=None       per-event=T1505.003    chunking=T1071        (16.1 s/luot, con ~21 phut)
+[ 83/90] 10.0.2.110_pan:traffic_w2017-08-26 nhan=None       per-event=T1505.003    chunking=T1071.004    (16.1 s/luot, con ~19 phut)
+[ 84/90] 10.0.4.4_pan:traffic_w2017-08-25 0 nhan=None       per-event=T1190        chunking=T1071.001    (16.0 s/luot, con ~16 phut)
+[ 85/90] 10.0.4.4_pan:traffic_w2017-08-26 0 nhan=None       per-event=T1071        chunking=T1071.001    (16.0 s/luot, con ~13 phut)
+[ 86/90] 10.0.4.4_pan:traffic_w2017-08-26 0 nhan=None       per-event=T1571        chunking=T1071.001    (15.9 s/luot, con ~11 phut)
+[ 87/90] 10.0.4.5_pan:traffic_w2017-08-25 0 nhan=None       per-event=T1205.002    chunking=Uncertain    (15.9 s/luot, con ~8 phut)
+[ 88/90] 10.0.4.5_pan:traffic_w2017-08-25 0 nhan=None       per-event=T1571        chunking=T1071.001    (15.9 s/luot, con ~5 phut)
+[ 89/90] 10.0.4.5_pan:traffic_w2017-08-26 0 nhan=None       per-event=T1190        chunking=T1071.001    (15.8 s/luot, con ~3 phut)
+[ 90/90] 160.153.91.7_pan:traffic_w2017-08- nhan=None       per-event=T1190        chunking=T1071.001    (15.8 s/luot, con ~0 phut)
+
+============================================================================================
+RQ1 - NUA DO CHINH XAC  (90 cua so, 10 su kien/cua so)
+============================================================================================
+    don vi dau vao        Exact       Family  Precision   Recall      F1    TP/FP/TN/FN
+      tung su kien    2/30   6.7%    7/30  23.3%      0.333    1.000   0.500      30/60/0/0
+ cua so (chunking)   14/30  46.7%   23/30  76.7%      0.358    0.967   0.523      29/52/8/1
+
+============================================================================================
+TY LE 'NO' TREN TUNG SU KIEN - de ngoai suy khi khong cat bot
+============================================================================================
+    cua so duong: 206/300 su kien cho nhan khong-Uncertain = 68.7%
+      neu lay  10 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+      neu lay 100 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+      neu lay 676 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+       cua so am: 367/581 su kien cho nhan khong-Uncertain = 63.2%
+      neu lay  10 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+      neu lay 100 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+      neu lay 676 su kien: xac suat cua so no it nhat 1 lan = 100.0%
+
+============================================================================================
+DOI CHIEU TIEU CHI
+============================================================================================
+  Family cap cua so: per-event 7/30 so voi chunking 23/30
+  => Chunking cai thien do chinh xac: CO
+
+  GIOI HAN BAT BUOC GHI KEM:
+  (a) Chi lay 10 tren trung vi 676 su kien moi cua so duong, nen
+      RECALL cua per-event la CHAN DUOI. Bang ty le no o tren cho thay neu
+      lay du su kien thi ca cua so duong VA cua so am deu gan nhu chac chan
+      se no, nen Recall tien ve 1 va Precision tien ve ty le lop duong.
+  (b) Luat tong hop da chon theo huong UU AI per-event o phia Recall.
+  (c) Chi phi: per-event ton gap 10 lan so luot goi cho cung so cua so, va gap ~486 lan neu
+      xu ly du moi su kien (Buoc 28).
+
+[+] Da luu: knowledge_base/step32_rq1_per_event.json

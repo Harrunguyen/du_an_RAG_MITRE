@@ -1,0 +1,52 @@
+[+] Ground Truth: knowledge_base/ground_truth_v2_nohint.csv  |  12 phien tan cong
+[+] LLM=qwen2.5:7b  TOP_TECHNIQUES=8
+[!] LUU Y: thi nghiem nay BO QUA cong Triage - khong phai ket qua dau-cuoi.
+
+[*] Lan 1  pool=15  che do=      current [*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+............ xong 3.0 phut | dung chinh xac 0/12 | cung ho 2/12 | GT trong danh sach 12/12
+[*] Lan 1  pool=15  che do=         sort ............ xong 3.1 phut | dung chinh xac 12/12 | cung ho 12/12 | GT trong danh sach 12/12
+[*] Lan 1  pool=15  che do=      noscore ............ xong 3.3 phut | dung chinh xac 1/12 | cung ho 2/12 | GT trong danh sach 12/12
+[*] Lan 1  pool=15  che do= sort_noscore ............ xong 3.3 phut | dung chinh xac 12/12 | cung ho 12/12 | GT trong danh sach 12/12
+[*] Lan 1  pool=15  che do=     norerank ............ xong 3.1 phut | dung chinh xac 10/12 | cung ho 10/12 | GT trong danh sach 12/12
+[*] Lan 2  pool=15  che do=      current ............ xong 3.2 phut | dung chinh xac 1/12 | cung ho 2/12 | GT trong danh sach 12/12
+[*] Lan 2  pool=15  che do=         sort ............ xong 3.4 phut | dung chinh xac 11/12 | cung ho 12/12 | GT trong danh sach 12/12
+[*] Lan 2  pool=15  che do=      noscore ............ xong 3.4 phut | dung chinh xac 1/12 | cung ho 2/12 | GT trong danh sach 12/12
+[*] Lan 2  pool=15  che do= sort_noscore ............ xong 3.4 phut | dung chinh xac 11/12 | cung ho 12/12 | GT trong danh sach 12/12
+[*] Lan 2  pool=15  che do=     norerank ............ xong 3.5 phut | dung chinh xac 10/12 | cung ho 10/12 | GT trong danh sach 12/12
+
+======================================================================
+TONG KET (chi do khau CHON Technique, da bo qua Triage)
+======================================================================
+Lan  Pool        Che do  Dung chinh xac   Cung ho  GT trong ds  Loi | hang trung binh cua GT
+  1    15       current           0/12       2/12        12/12    0 | 5.9
+  1    15          sort          12/12      12/12        12/12    0 | 1.0
+  1    15       noscore           1/12       2/12        12/12    0 | 5.9
+  1    15  sort_noscore          12/12      12/12        12/12    0 | 1.0
+  1    15      norerank          10/12      10/12        12/12    0 | 1.0
+  2    15       current           1/12       2/12        12/12    0 | 5.9
+  2    15          sort          11/12      12/12        12/12    0 | 1.0
+  2    15       noscore           1/12       2/12        12/12    0 | 5.9
+  2    15  sort_noscore          11/12      12/12        12/12    0 | 1.0
+  2    15      norerank          10/12      10/12        12/12    0 | 1.0
+
+Technique LLM chon, theo tung che do:
+  Lan 1 pool 15       current: {'T1090': 8, 'T1071.003': 1, 'Uncertain': 1, 'T1071': 1, 'T1090.002': 1}
+  Lan 1 pool 15          sort: {'T1071.001': 12}
+  Lan 1 pool 15       noscore: {'T1071': 1, 'T1090.002': 3, 'T1071.001': 1, 'T1090': 6, 'Uncertain': 1}
+  Lan 1 pool 15  sort_noscore: {'T1071.001': 12}
+  Lan 1 pool 15      norerank: {'T1071.001': 10, 'T1571': 2}
+  Lan 2 pool 15       current: {'T1090.002': 2, 'T1071.001': 1, 'Uncertain': 1, 'T1071': 1, 'T1090': 7}
+  Lan 2 pool 15          sort: {'T1071.001': 11, 'T1071': 1}
+  Lan 2 pool 15       noscore: {'T1071.001': 1, 'T1090': 6, 'T1071': 1, 'T1090.002': 3, 'Uncertain': 1}
+  Lan 2 pool 15  sort_noscore: {'T1071.001': 11, 'T1071': 1}
+  Lan 2 pool 15      norerank: {'T1071.001': 10, 'T1571': 2}
+
+So sanh voi tieu chi dat ra truoc: che do tot hon 'current' phai co
+Exact cao hon o DA SO cac lan lap VA khong lam giam Family.
+           sort: Exact cao hon 2/2 lan, Family thap hon 0/2 lan -> DAT
+        noscore: Exact cao hon 1/2 lan, Family thap hon 0/2 lan -> KHONG DAT
+   sort_noscore: Exact cao hon 2/2 lan, Family thap hon 0/2 lan -> DAT
+       norerank: Exact cao hon 2/2 lan, Family thap hon 0/2 lan -> DAT
+
+[+] Da luu chi tiet: knowledge_base/step9_selection_results.json
+[i] Hay gui toan bo output vao chat.

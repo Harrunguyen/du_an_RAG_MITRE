@@ -1,0 +1,58 @@
+[+] LLM=qwen2.5:7b  TOP_TECHNIQUES=8  pool=15  lan lap=2
+[+] TIEU CHI DAT RA TRUOC: Family Accuracy TANG tren Mordor VA KHONG GIAM tren BOTS
+[!] BO QUA cong Triage - thi nghiem tach thanh phan, KHONG phai ket qua dau-cuoi cua he thong
+
+[*] Dang tai model Flashrank (lan dau co the mat vai phut de tai ve)...
+==========================================================================================
+TAP: knowledge_base/ground_truth_mordor.csv   (6 phien tan cong)
+==========================================================================================
+[*] Lan 1  co so tri thuc v1 ...... xong 1.5 phut | cung ho 1/6 | chinh xac 0/6 | loi 0 | co dap an trong ds 3/6
+[*] Lan 1  co so tri thuc v2 x...xx xong 1.1 phut | cung ho 0/6 | chinh xac 0/6 | loi 3 | co dap an trong ds 4/6
+[*] Lan 2  co so tri thuc v1 ...... xong 1.2 phut | cung ho 1/6 | chinh xac 0/6 | loi 0 | co dap an trong ds 3/6
+[*] Lan 2  co so tri thuc v2 x.x.x. xong 0.9 phut | cung ho 1/6 | chinh xac 0/6 | loi 3 | co dap an trong ds 4/6
+
+==========================================================================================
+TAP: knowledge_base/ground_truth_v2_nohint.csv   (12 phien tan cong)
+==========================================================================================
+[*] Lan 1  co so tri thuc v1 ............ xong 2.5 phut | cung ho 9/12 | chinh xac 9/12 | loi 0 | co dap an trong ds 12/12
+[*] Lan 1  co so tri thuc v2 ............ xong 2.8 phut | cung ho 10/12 | chinh xac 9/12 | loi 0 | co dap an trong ds 12/12
+[*] Lan 2  co so tri thuc v1 ............ xong 2.4 phut | cung ho 11/12 | chinh xac 11/12 | loi 0 | co dap an trong ds 12/12
+[*] Lan 2  co so tri thuc v2 ............ xong 2.6 phut | cung ho 12/12 | chinh xac 8/12 | loi 0 | co dap an trong ds 12/12
+
+==========================================================================================
+TONG KET
+==========================================================================================
+                                         tap   KB  lan   cung ho  chinh xac  loi  co dap an
+      knowledge_base/ground_truth_mordor.csv   v1    1      1/6        0/6     0       3/6 
+      knowledge_base/ground_truth_mordor.csv   v2    1      0/6        0/6     3       4/6 
+      knowledge_base/ground_truth_mordor.csv   v1    2      1/6        0/6     0       3/6 
+      knowledge_base/ground_truth_mordor.csv   v2    2      1/6        0/6     3       4/6 
+    nowledge_base/ground_truth_v2_nohint.csv   v1    1      9/12       9/12    0      12/12
+    nowledge_base/ground_truth_v2_nohint.csv   v2    1     10/12       9/12    0      12/12
+    nowledge_base/ground_truth_v2_nohint.csv   v1    2     11/12      11/12    0      12/12
+    nowledge_base/ground_truth_v2_nohint.csv   v2    2     12/12       8/12    0      12/12
+
+Technique LLM chon, theo tung cau hinh:
+    ledge_base/ground_truth_mordor.csv v1 lan 1: {'Uncertain': 5, 'T1059.006': 1}
+    ledge_base/ground_truth_mordor.csv v2 lan 1: {'error: ResponseError': 3, 'Uncertain': 2, 'T1074': 1}
+    ledge_base/ground_truth_mordor.csv v1 lan 2: {'Uncertain': 5, 'T1059.006': 1}
+    ledge_base/ground_truth_mordor.csv v2 lan 2: {'error: ResponseError': 3, 'Uncertain': 1, 'T1074': 1, 'T1059.006': 1}
+    ge_base/ground_truth_v2_nohint.csv v1 lan 1: {'T1071.001': 9, 'T1090': 3}
+    ge_base/ground_truth_v2_nohint.csv v2 lan 1: {'T1071': 1, 'T1571': 1, 'T1071.001': 9, 'Uncertain': 1}
+    ge_base/ground_truth_v2_nohint.csv v1 lan 2: {'T1071.001': 11, 'T1090': 1}
+    ge_base/ground_truth_v2_nohint.csv v2 lan 2: {'T1071.001': 8, 'T1071': 4}
+
+==========================================================================================
+DOI CHIEU VOI TIEU CHI DAT RA TRUOC KHI CHAY
+==========================================================================================
+  (1) Family Accuracy TANG tren Mordor    : KHONG DAT  (16.7% -> 8.3%)
+  (2) Family Accuracy KHONG GIAM tren BOTS: DAT  (83.3% -> 91.7%)
+
+  KET LUAN: KHONG DAT - KHONG nhan v2
+  Khong nhan. Ghi dung ket qua nay vao bao cao. KHONG noi rong gioi han
+  DETECT_DESC_MAXLEN, khong doi so lan lap, khong doi chi so quyet dinh
+  de tim con so dep hon - lam the la hieu chinh theo tap kiem thu.
+
+[i] Nhac lai: con so o day da BO QUA cong Triage, nen khong phai ket qua
+    dau-cuoi cua he thong hoan chinh. Cong Triage van la diem yeu rieng,
+    chua duoc giai quyet.
