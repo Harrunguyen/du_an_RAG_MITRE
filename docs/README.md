@@ -159,3 +159,36 @@ trường chứa `technique_id=`/`technique_name=`, xoá tên kho dữ liệu. Q
 
 `test_label_schema.py` 10/10 xanh, `test_no_path_leak.py` 5/5 xanh, và phép quét
 đầy đủ 266 cửa sổ cho 0 rò rỉ.
+
+## 11/11/2026 — đo lại mốc tầm thường bằng mã trong kho
+
+`src/measure/baselines.py` nay là mã thật, không còn stub. Chạy:
+
+    python -m src.measure.baselines
+
+Kết quả trên 266 cửa sổ, 62 Technique:
+
+| Mốc | micro | macro |
+| --- | ---: | ---: |
+| B0 hằng số (hợp lệ) | 11,3% | 1,6% |
+| B1 tập Event ID (hợp lệ) | 25,9% | **13,1%** |
+| B2 Channel (hợp lệ) | 5,6% | 5,1% |
+| B3 Provider (hợp lệ) | 6,4% | 5,3% |
+| B4 EventID + Provider (hợp lệ) | 25,9% | **13,2%** |
+| B5 token tên tệp (KHÔNG hợp lệ) | 53,4% | 31,2% |
+
+B0–B4 trùng đúng lần đo ngày 08/11. **B5 đổi từ 35,2% xuống 31,2%**: con số này
+phụ thuộc luật tách token tên tệp, và luật trong kho (`[A-Za-z]{3,}|\d{3,}`) khác
+luật dùng ở script rời hôm đó. Lấy 31,2% vì nó chạy lại được. Kết luận không đổi:
+tên tệp vẫn mạnh gấp 2,4 lần mốc hợp lệ tốt nhất.
+
+**Ngưỡng đạt cập nhật: 23,2% macro** (B4 13,2% cộng 10 điểm), thay cho 23,1%.
+
+Thêm **B6 — đọc mã ATT&CK lộ trong nội dung**: phủ 18/266 cửa sổ (6,8%), đoán
+đúng 5, chính xác 27,8% trên phần phủ. Thấp vì mã lộ thường là sub-technique khác
+với nhãn, nhưng 6,8% số cửa sổ được nhắc bài vẫn không chấp nhận được, nên vẫn lọc.
+
+Một chi tiết đã sửa khi viết: mốc tầm thường **không** giới hạn 60 sự kiện mỗi
+cửa sổ. Mức 60 trong khâu chuẩn hoá là để vừa cửa sổ ngữ cảnh của mô hình; mốc
+tầm thường đo thuộc tính của dữ liệu nên phải thấy hết. 18/266 cửa sổ (6,8%) có
+hơn 60 sự kiện, và nếu cắt thì B1 lệch thành 13,5%.
