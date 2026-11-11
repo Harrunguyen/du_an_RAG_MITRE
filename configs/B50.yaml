@@ -1,0 +1,34 @@
+# B50 — y het B' nhung dua 50 ung vien vao prompt thay vi 8.
+#
+# Dung sau khi do B' (8) va B20 (20) tren dev: ti le CHUYEN DOI gan nhu
+# khong doi — 41,9% va 41,8%. Tuc la lo ngai "nhieu ung vien thi mo hinh
+# lan hon" KHONG xay ra trong khoang 8-20, va do chinh xac bam sat tran
+# do khau truy xuat dat ra. Neu ti le do con giu o 50 thi lay 50 hon han;
+# neu no tut thi ta biet gioi han nam o dau. Do chinh la de biet dieu do.
+#
+# Ly do thu: tran do khau truy xuat dat ra la hit@k. Tren tap dev, hit@8 muc
+# Technique cha la 56,8% con hit@20 la 79,0%. Lay 20 ung vien nang tran len
+# 22 diem.
+#
+# Nhung hai hieu ung nguoc chieu nhau va khong doan duoc cai nao thang:
+#   + tran cao hon: nhieu cua so co co hoi tra loi dung hon;
+#   - nhieu thu de lan hon: mo hinh phai chon 1 trong 20 thay vi 1 trong 8, va
+#     12 ung vien them vao deu la nhung cai BM25 xep thap hon;
+#   - prompt dai hon nen cham hon, tren CPU thi dieu nay dang ke.
+#
+# CHI doi mot truong so voi B.yaml. Moi thu khac giu nguyen de phep so sach.
+name: B50
+nhan_bao_cao: "B′-50"
+mo_ta: Nhu B' nhung 50 ung vien
+retrieval:
+  mode: flat
+  n_tactics: 0
+  probe_depth: 697
+  rerank: false
+  rerank_depth: 50
+  top_techniques: 50
+triage: false
+model:
+  name: qwen2.5:7b
+  temperature: 0
+  num_ctx: 8192

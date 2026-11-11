@@ -7,7 +7,15 @@ retrieval:
   mode: flat
   n_tactics: 0
   probe_depth: 697      # toan bo Technique con hieu luc cua ban 20.1
-  rerank: true
+  # TAT tu 12/11/2026, co can cu chu khong phai de chay cho nhanh:
+  #   - muc 5.9: Cross-encoder khong vuot duoc khong-rerank o bat ky do sau nao;
+  #     tot nhat la 54,3% so voi 56,8%, p = 0,79;
+  #   - no ton 124,7 giay so voi 0,4 giay, hon 300 lan;
+  #   - no giu mot mo hinh PyTorch trong bo nho suot luot chay, tranh cho voi
+  #     chinh LLM, va da gay loi HTTP 500 khi Ollama nap qwen2.5:7b.
+  # Ba ly do doc lap cung chi mot huong.
+  rerank: false
+  rerank_depth: 50
   top_techniques: 8
 triage: false
 model:

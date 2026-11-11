@@ -8,6 +8,7 @@ retrieval:
   n_tactics: 2
   probe_depth: 30
   rerank: true
+  rerank_depth: 50       # chi tinh chinh 50 ung vien dau, khong nem ca kho vao
   top_techniques: 8
 triage: false
 model:

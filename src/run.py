@@ -57,15 +57,24 @@ def kiem_sha():
 
 
 def chay(cfg, config_hash, dataset, split, seed, gioi_han):
-    """Vong chay chinh. Cac khau duoi day lam o tuan 1-4 theo muc 7.2."""
-    from .normalize import evtx as chuan_hoa_evtx  # noqa: F401
-    from . import window  # noqa: F401
-    from .retrieve import hybrid  # noqa: F401
-    from .generate import prompt, ground  # noqa: F401
+    """Vong chay chinh: chuan hoa -> truy xuat -> prompt -> grounding -> JSON."""
+    import time as _t
+
+    from .generate import ground, llm, prompt
+    from .kb import build as kb
+    from .normalize import evtx as chuan_hoa_evtx
+    from .retrieve.hybrid import TruyXuat
 
     dong = doc_manifest(dataset, split)
     if gioi_han:
         dong = dong[:gioi_han]
+
+    co_truy_xuat = cfg["retrieval"]["mode"] != "none"
+    # dung_vector=False la lua chon co can cu, khong phai bo sot: muc 5.9 do duoc
+    # nhung vector thua BM25 (56,8% so voi 22-27%, p = 0,00004) va tron vao chi
+    # keo xuong. Khau truy xuat vi vay chay BM25 thuan.
+    tx = TruyXuat(dung_vector=False, in_ra=True) if co_truy_xuat else None
+    kho_theo_ma = {d["ma"]: d for d in kb.nap()} if co_truy_xuat else {}
 
     ket_qua = {
         "run_id": schema.tao_run_id(cfg["name"], dataset, split, seed),
@@ -82,12 +91,51 @@ def chay(cfg, config_hash, dataset, split, seed, gioi_han):
         "predictions": [],
     }
 
-    for r in dong:
-        t0 = time.time()
-        raise NotImplementedError(
-            "Khau chuan hoa va truy xuat chua viet (tuan 1-4, muc 7.2). "
-            "Khung nay da san sang nhan chung."
-        )
+    for k, r in enumerate(dong, 1):
+        t0 = _t.time()
+        pred = None
+        loi = None
+        ung_vien = []
+        try:
+            # Doc tep MOT lan, dung ra hai ban: ban day du de truy xuat (dung
+            # ban da do o muc 5.x), ban gon de dua vao prompt. Ban gon ngan hon
+            # 43% ma do chinh xac truy xuat y het, nen tiet kiem duoc thoi gian
+            # nap prompt — khau chiem phan lon do tre khi chay tren CPU.
+            su_kien = chuan_hoa_evtx.doc_su_kien(paths.tep_cua_so(r))
+            van_ban = chuan_hoa_evtx.tom_tat(su_kien)
+            # Chan 6.000 ky tu cho phan log trong prompt. Trung vi ban gon chi
+            # 1.242 ky tu nen muc nay khong dung toi da so cua so; no chi cat
+            # duoi dai. Khau truy xuat van doc ban day du, nen cat o day khong
+            # anh huong so lieu truy xuat da do.
+            van_ban_gon = chuan_hoa_evtx.tom_tat_gon(su_kien, ky_tu_toi_da=6000)
+            if tx is not None:
+                ung_vien, _phu = tx.truy_xuat(van_ban, cfg)
+            tin = prompt.dung(van_ban_gon, ung_vien, kho_theo_ma, gon=True)
+            dau_ra = llm.goi(tin, cfg["model"]["name"],
+                             cfg["model"]["temperature"], cfg["model"]["num_ctx"])
+            pred, _bc, loi = ground.rang_buoc(dau_ra, ung_vien)
+        except Exception as e:                       # mot cua so hong khong duoc
+            loi = "%s: %s" % (type(e).__name__, str(e)[:200])   # lam hong ca luot
+
+        gold = [r["technique"]]
+        hang = None
+        if ung_vien and r["technique"] in ung_vien:
+            hang = ung_vien.index(r["technique"]) + 1
+
+        ket_qua["predictions"].append({
+            "window_id": r["window_id"],
+            "gold": gold,
+            "gold_parent": [r["technique_parent"]],
+            "gold_tactics": [t for t in r["tactic_hop_le"].split(";") if t],
+            "pred": pred,
+            "candidates": ung_vien,
+            "rank_of_gold": hang,
+            "n_events": int(r["n_events"]),
+            "latency_s": round(_t.time() - t0, 2),
+            "error": loi,
+        })
+        if k % 10 == 0 or k == len(dong):
+            print("  %d/%d cua so" % (k, len(dong)), flush=True)
 
     ket_qua["finished_at"] = datetime.now().isoformat(timespec="seconds")
     return schema.ghi(ket_qua)
@@ -98,6 +146,11 @@ def main(argv=None):
     p.add_argument("--config")
     p.add_argument("--dataset", choices=["evtx", "apt29"], default="evtx")
     p.add_argument("--split", choices=["dev", "test"], default="dev")
+    # --seed CHI de dat ten luot chay. CO Y khong truyen xuong Ollama: ba lan
+    # lap ton tai de do dao dong tu than cua mo hinh. Truyen seed xuong la ep
+    # ba luot ra ket qua y het nhau, va con so "do on dinh" tro thanh vo nghia.
+    # O giua ky, cung mot cau hinh chay hai lan da lech 26 trong 50 cua so du
+    # temperature = 0; day chinh la thu can do.
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--limit", type=int, default=0,
                    help="chi chay N cua so dau, de thu nhanh")

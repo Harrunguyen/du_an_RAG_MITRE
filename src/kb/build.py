@@ -18,6 +18,63 @@ DICH = paths.DATA / "kb" / "attack_passages.jsonl"
 DICH_TACTIC = paths.DATA / "kb" / "attack_tactics.jsonl"
 
 
+PHAT_HIEN_TOI_DA = 2500
+
+
+def gom_phat_hien(du_lieu):
+    """Gom huong dan phat hien cho tung Technique.
+
+    ATT&CK tu ban 17 tro di da chuyen phan phat hien ra khoi attack-pattern:
+    x_mitre_detection nay RONG o ca 867 attack-pattern. Thay vao do co
+    x-mitre-detection-strategy (708 doi tuong, noi toi Technique qua quan he
+    'detects') va x-mitre-analytic (1773 doi tuong, mo ta cu the cach phat hien,
+    kem x_mitre_log_source_references ghi ro kenh log).
+
+    Day chinh la phan van ban co tu vung gan log nhat, nen bo qua no la bo qua
+    tin hieu tot nhat cho khau truy xuat.
+    """
+    an = {o["id"]: o for o in du_lieu["objects"] if o.get("type") == "x-mitre-analytic"}
+    ds = {o["id"]: o for o in du_lieu["objects"]
+          if o.get("type") == "x-mitre-detection-strategy"}
+    ra = {}
+    for o in du_lieu["objects"]:
+        if (o.get("type") != "relationship"
+                or o.get("relationship_type") != "detects"
+                or o["source_ref"] not in ds):
+            continue
+        chien_luoc = ds[o["source_ref"]]
+        phan = ra.setdefault(o["target_ref"], {"ten": [], "mo_ta": [], "nguon": []})
+        if chien_luoc.get("name"):
+            phan["ten"].append(chien_luoc["name"])
+        for ref in chien_luoc.get("x_mitre_analytic_refs") or []:
+            a = an.get(ref)
+            if not a:
+                continue
+            if a.get("description"):
+                phan["mo_ta"].append(a["description"].strip())
+            for ls in a.get("x_mitre_log_source_references") or []:
+                ten = ls.get("name") or ""
+                kenh = ls.get("channel") or ""
+                if ten:
+                    phan["nguon"].append("%s %s" % (ten, kenh) if kenh else ten)
+    return ra
+
+
+def _ghep_phat_hien(phan):
+    if not phan:
+        return ""
+    manh = []
+    if phan["ten"]:
+        manh.append(" ".join(dict.fromkeys(phan["ten"])))
+    nguon = list(dict.fromkeys(phan["nguon"]))
+    if nguon:
+        manh.append("Nguon log: %s" % "; ".join(nguon[:12]))
+    if phan["mo_ta"]:
+        manh.append(" ".join(dict.fromkeys(phan["mo_ta"])))
+    s = " ".join(manh)
+    return s[:PHAT_HIEN_TOI_DA]
+
+
 def doan_van(muc, mo_ta, phat_hien, nen_tang, nguon_du_lieu, ten_tactic):
     """Ghep mot Technique thanh mot doan van ban lien mach."""
     phan = ["%s: %s" % (muc["ma"], muc["ten"])]
@@ -35,9 +92,10 @@ def doan_van(muc, mo_ta, phat_hien, nen_tang, nguon_du_lieu, ten_tactic):
     return "\n".join(phan)
 
 
-def dung(in_ra=True):
+def dung(in_ra=True, co_phat_hien=True):
     du_lieu = json.loads(paths.ATTACK_JSON.read_text(encoding="utf-8"))
     idx = attack.nap()
+    pht = gom_phat_hien(du_lieu) if co_phat_hien else {}
 
     # ten day du cua tung Tactic, de doan van doc duoc
     ten_tactic = {}
@@ -66,7 +124,7 @@ def dung(in_ra=True):
             "van_ban": doan_van(
                 muc,
                 (o.get("description") or "").strip(),
-                (o.get("x_mitre_detection") or "").strip(),
+                _ghep_phat_hien(pht.get(muc["stix_id"])),
                 o.get("x_mitre_platforms") or [],
                 o.get("x_mitre_data_sources") or [],
                 ten_tactic),
@@ -83,6 +141,8 @@ def dung(in_ra=True):
         print("  trong do %d sub-technique" % sum(1 for d in ra if d["la_sub"]))
         print("  do dai doan: trung vi %d, nho nhat %d, lon nhat %d ky tu"
               % (dai[len(dai) // 2], dai[0], dai[-1]))
+        co = sum(1 for d in ra if "Phat hien:" in d["van_ban"])
+        print("  co phan Phat hien: %d/%d doan" % (co, len(ra)))
     dung_tactic(ra, du_lieu, ten_tactic, in_ra)
     return ra
 
@@ -141,5 +201,5 @@ def nap():
 
 
 if __name__ == "__main__":
-    dung()
+    dung(co_phat_hien="--khong-phat-hien" not in sys.argv)
     sys.exit(0)

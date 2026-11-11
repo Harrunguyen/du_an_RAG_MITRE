@@ -40,6 +40,8 @@ def kiem_tra(cfg, nguon=""):
         loi.append("retrieval.mode phai thuoc %s" % sorted(MODE_HOP_LE))
     if r.get("mode") == "hierarchical" and not r.get("n_tactics"):
         loi.append("mode hierarchical thi n_tactics phai > 0")
+    if r.get("rerank") and not r.get("rerank_depth"):
+        loi.append("bat rerank thi phai ghi ro rerank_depth")
     if r.get("mode") == "none" and r.get("top_techniques"):
         loi.append("mode none thi khong duoc dua Technique nao vao prompt")
 

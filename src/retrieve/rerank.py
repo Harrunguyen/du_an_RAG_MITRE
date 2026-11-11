@@ -9,12 +9,19 @@ Cau hinh C0 tat khau nay. Hieu so C' tru C0 chinh la dong gop cua Cross-encoder.
 TEN_MO_HINH = "cross-encoder/ms-marco-TinyBERT-L-2-v2"
 DAI_TOI_DA = 2000
 
-_mo_hinh = None
+# Mo hinh nen BERT nen chi doc duoc 512 token. Voi van ban truy van dai 2.200 ky
+# tu, phan no THUC SU nhin thay la khuc dau: dong tieu de va mot hai su kien dau
+# — tuc la phan khuon, it thong tin nhat. Day la mot cach giai thich cu the cho
+# ket qua do ngay 11/11/2026: rerank cang sau cang hai (56,8% -> 46,9% -> 35,8%
+# -> 23,5% khi xep lai top-20, 50, 100).
+GIOI_HAN_TOKEN_XAP_XI = 512
+
+_cache = {}
 
 
-def _nap():
-    global _mo_hinh
-    if _mo_hinh is None:
+def _nap(ten=None):
+    ten = ten or TEN_MO_HINH
+    if ten not in _cache:
         try:
             from sentence_transformers import CrossEncoder
         except ImportError:
@@ -22,18 +29,18 @@ def _nap():
                 "Thieu sentence-transformers cho khau xep hang lai.\n"
                 "    pip install sentence-transformers\n"
                 "Hoac do voi cau hinh C0 (rerank: false) de bo qua khau nay.")
-        _mo_hinh = CrossEncoder(TEN_MO_HINH)
-    return _mo_hinh
+        _cache[ten] = CrossEncoder(ten)
+    return _cache[ten]
 
 
-def xep_lai(truy_van, cac_muc, chi_so):
+def xep_lai(truy_van, cac_muc, chi_so, ten_mo_hinh=None):
     """cac_muc: danh sach muc kho (co 'van_ban'); chi_so: chi so goc tuong ung.
 
     Tra ve chi_so da sap xep lai theo diem Cross-encoder giam dan.
     """
     if not cac_muc:
         return []
-    m = _nap()
+    m = _nap(ten_mo_hinh)
     tv = truy_van[:DAI_TOI_DA]
     cap = [(tv, muc["van_ban"][:DAI_TOI_DA]) for muc in cac_muc]
     diem = m.predict(cap)

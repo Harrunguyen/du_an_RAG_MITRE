@@ -1,0 +1,29 @@
+CỔNG 2 ĐÃ MỞ — TẬP TEST ĐƯỢC PHÉP DÙNG TỪ ĐÂY
+
+Ngày mở: 12/11/2026
+Người quyết định: chủ nhiệm đề tài
+
+Ba điều kiện của Cổng 2, đã kiểm trước khi mở:
+
+1. Cổng 1 đạt. Pipeline chạy đầu-cuối trên tập dev với cả hai cấu hình
+   (20261112-A-evtx-dev-s1, 20261112-Bp-evtx-dev-s1), không lượt nào lỗi.
+   23/23 test xanh: test_label_schema 10, test_no_path_leak 5, test_grounding 8.
+
+2. Mọi siêu tham số đã khoá. Xem labels/cau_hinh_da_khoa.md — trong đó ghi cả
+   danh sách đầy đủ những gì đã dò trên tập dev, để người đọc tự đánh giá rủi ro
+   khớp quá vào dev.
+
+3. sha256 danh sách id tập test đã đối chiếu, khớp:
+   187ffbdfe95e181fc47021819122863286c3208e66c502eef750d89f35eefdeb
+   185 cửa sổ, kiểm bằng: python -m src.run --kiem-sha
+
+TỪ ĐÂY TRỞ ĐI:
+
+- Không sửa cấu hình, prompt, kho tri thức, hay cách chia tập.
+- Không chạy lại tập test để "thử xem có khá hơn không".
+- Kết quả ra sao thì báo cáo đúng như vậy, kể cả khi không đạt ngưỡng 25,3% macro.
+
+Số đo tham chiếu trên tập dev, để đối chiếu về sau:
+  A      2,5% micro / 3,3% macro  (mức Technique cha)
+  B'    22,2% micro / 18,5% macro
+  B'-20 28,4% micro / 20,3% macro

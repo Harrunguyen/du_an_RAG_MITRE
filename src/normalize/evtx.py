@@ -175,3 +175,28 @@ def tom_tat(su_kien, ky_tu_toi_da=KY_TU_TOI_DA):
 def chuan_hoa(duong_dan_evtx, gioi_han=SU_KIEN_TOI_DA, ky_tu_toi_da=KY_TU_TOI_DA):
     """Doc mot tep .evtx va tra ve van ban dua cho mo hinh."""
     return tom_tat(doc_su_kien(duong_dan_evtx, gioi_han), ky_tu_toi_da)
+
+
+def tom_tat_gon(su_kien, ky_tu_toi_da=KY_TU_TOI_DA):
+    """Ban gon: bo dong tieu de va bo ten kenh/nguon/may, chi giu EventID va
+    cac truong du lieu.
+
+    Do ngay 11/11/2026 tren tap dev: do chinh xac truy xuat y HET ban day du
+    (hit@8 23,5% / 56,8%) nhung ngan hon 43% (trung vi 1.242 so voi 2.195 ky tu).
+    Khong phai cai thien do chinh xac, ma la tiet kiem ngan sach ngu canh — va
+    la cach dua phan nhieu thong tin nhat vao 512 token dau cho Cross-encoder.
+    """
+    dong = []
+    for s in su_kien:
+        if s["event_id"]:
+            dong.append("EventID=%s" % s["event_id"])
+        for k, v in s["data"].items():
+            if k not in BO_QUA and v:
+                dong.append("%s=%s" % (k, v))
+        if sum(len(d) + 1 for d in dong) > ky_tu_toi_da:
+            break
+    return "\n".join(dong)
+
+
+def chuan_hoa_gon(duong_dan_evtx, gioi_han=SU_KIEN_TOI_DA, ky_tu_toi_da=KY_TU_TOI_DA):
+    return tom_tat_gon(doc_su_kien(duong_dan_evtx, gioi_han), ky_tu_toi_da)

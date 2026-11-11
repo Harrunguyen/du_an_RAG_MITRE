@@ -1,0 +1,28 @@
+# B20 — y het B' nhung dua 20 ung vien vao prompt thay vi 8.
+#
+# Ly do thu: tran do khau truy xuat dat ra la hit@k. Tren tap dev, hit@8 muc
+# Technique cha la 56,8% con hit@20 la 79,0%. Lay 20 ung vien nang tran len
+# 22 diem.
+#
+# Nhung hai hieu ung nguoc chieu nhau va khong doan duoc cai nao thang:
+#   + tran cao hon: nhieu cua so co co hoi tra loi dung hon;
+#   - nhieu thu de lan hon: mo hinh phai chon 1 trong 20 thay vi 1 trong 8, va
+#     12 ung vien them vao deu la nhung cai BM25 xep thap hon;
+#   - prompt dai hon nen cham hon, tren CPU thi dieu nay dang ke.
+#
+# CHI doi mot truong so voi B.yaml. Moi thu khac giu nguyen de phep so sach.
+name: B20
+nhan_bao_cao: "B′-20"
+mo_ta: Nhu B' nhung 20 ung vien
+retrieval:
+  mode: flat
+  n_tactics: 0
+  probe_depth: 697
+  rerank: false
+  rerank_depth: 50
+  top_techniques: 20
+triage: false
+model:
+  name: qwen2.5:7b
+  temperature: 0
+  num_ctx: 8192
