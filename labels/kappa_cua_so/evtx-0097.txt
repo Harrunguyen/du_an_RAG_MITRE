@@ -1,0 +1,11 @@
+So su kien: 2
+Kenh: DNS Server
+Nguon: Microsoft-Windows-DNS-Server-Service
+Event ID: 150
+May: rootdc1.offsec.lan
+Khoang thoi gian: 2021-05-18 21:18:40.607019+00:00 den 2021-05-18 21:23:27.038305+00:00
+
+[1] 2021-05-18 21:18:40.607019+00:00 EventID=150 Channel=DNS Server Provider=Microsoft-Windows-DNS-Server-Service Computer=rootdc1.offsec.lan
+    param1=.\mimilib.dll
+[2] 2021-05-18 21:23:27.038305+00:00 EventID=150 Channel=DNS Server Provider=Microsoft-Windows-DNS-Server-Service Computer=rootdc1.offsec.lan
+    param1=.\mimilib.dll

@@ -50,6 +50,9 @@ def goi(tin_nhan, mo_hinh="qwen2.5:7b", temperature=0, num_ctx=8192,
         "model": mo_hinh,
         "messages": tin_nhan,
         "stream": False,
+        # Giu mo hinh trong bo nho 30 phut. Mac dinh Ollama do sau 5 phut roi,
+        # va nap lai 5,5 GB mat hang chuc giay — rat te khi demo truc tiep.
+        "keep_alive": "30m",
         "options": {"temperature": temperature, "num_ctx": num_ctx,
                     "num_predict": num_predict},
     }

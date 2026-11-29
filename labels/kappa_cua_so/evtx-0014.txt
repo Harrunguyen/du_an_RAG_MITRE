@@ -1,0 +1,258 @@
+So su kien: 59
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4688, 4697
+May: srvdefender01.offsec.lan
+Khoang thoi gian: 2021-04-21 14:56:43.234146+00:00 den 2021-04-21 15:19:03.019337+00:00
+
+[1] 2021-04-21 14:56:43.234146+00:00 EventID=4697 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001659379
+    ServiceName=iOWamcEn
+    ServiceFileName=%COMSPEC% /b /c start /b /min powershell.exe -nop -w hidden -noni -c "if([IntPtr]::Size -eq 4){$b='powershell.exe'}else{$b=$env:windir+'\syswow64\WindowsPowerShell\v1.0\powershell.exe'};$s=New-Object ...
+    ServiceType=0x00000010
+    ServiceStartType=3
+    ServiceAccount=LocalSystem
+[2] 2021-04-21 14:56:43.246338+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000001510
+    NewProcessName=C:\Windows\System32\cmd.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000238
+    CommandLine=C:\Windows\system32\cmd.exe /b /c start /b /min powershell.exe -nop -w hidden -noni -c "if([IntPtr]::Size -eq 4){$b='powershell.exe'}else{$b=$env:windir+'\syswow64\WindowsPowerShell\v1.0\powershell.ex...
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\services.exe
+    MandatoryLabel=S-1-16-16384
+[3] 2021-04-21 14:56:43.280333+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000001140
+    NewProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000001510
+    CommandLine=powershell.exe -nop -w hidden -noni -c "if([IntPtr]::Size -eq 4){$b='powershell.exe'}else{$b=$env:windir+'\syswow64\WindowsPowerShell\v1.0\powershell.exe'};$s=New-Object System.Diagnostics.ProcessStar...
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\cmd.exe
+    MandatoryLabel=S-1-16-16384
+[4] 2021-04-21 14:56:43.345871+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000000b34
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000001140
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    MandatoryLabel=S-1-16-16384
+[5] 2021-04-21 14:56:46.597935+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000013b8
+    NewProcessName=C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000001140
+    CommandLine="C:\Windows\syswow64\WindowsPowerShell\v1.0\powershell.exe" -noni -nop -w hidden -c &([scriptblock]::create((New-Object System.IO.StreamReader(New-Object System.IO.Compression.GzipStream((New-Object S...
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    MandatoryLabel=S-1-16-16384
+[6] 2021-04-21 14:56:47.113365+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000001588
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x00000000000013b8
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+    MandatoryLabel=S-1-16-16384
+[7] 2021-04-21 14:57:03.015963+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x000000000000112c
+    NewProcessName=C:\Windows\System32\cscript.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000001638
+    CommandLine="C:\Windows\system32\cscript.exe" /nologo "MonitorKnowledgeDiscovery.vbs"
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Program Files\Microsoft Monitoring Agent\Agent\MonitoringHost.exe
+    MandatoryLabel=S-1-16-16384
+[8] 2021-04-21 14:57:03.030233+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000000764
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000112c
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\cscript.exe
+    MandatoryLabel=S-1-16-16384
+[9] 2021-04-21 14:58:03.005512+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000011e4
+    NewProcessName=C:\Windows\System32\cscript.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000001638
+    CommandLine="C:\Windows\system32\cscript.exe" /nologo "MonitorKnowledgeDiscovery.vbs"
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Program Files\Microsoft Monitoring Agent\Agent\MonitoringHost.exe
+    MandatoryLabel=S-1-16-16384
+[10] 2021-04-21 14:58:03.023771+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000000abc
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x00000000000011e4
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\cscript.exe
+    MandatoryLabel=S-1-16-16384
+[11] 2021-04-21 14:59:03.014391+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x000000000000158c
+    NewProcessName=C:\Windows\System32\cscript.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000001638
+    CommandLine="C:\Windows\system32\cscript.exe" /nologo "MonitorKnowledgeDiscovery.vbs"
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Program Files\Microsoft Monitoring Agent\Agent\MonitoringHost.exe
+    MandatoryLabel=S-1-16-16384
+[12] 2021-04-21 14:59:03.029125+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000013b4
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000158c
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\cscript.exe
+    MandatoryLabel=S-1-16-16384
+[13] 2021-04-21 15:00:03.014166+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000013c4
+    NewProcessName=C:\Windows\System32\cscript.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000001638
+    CommandLine="C:\Windows\system32\cscript.exe" /nologo "MonitorKnowledgeDiscovery.vbs"
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Program Files\Microsoft Monitoring Agent\Agent\MonitoringHost.exe
+    MandatoryLabel=S-1-16-16384
+[14] 2021-04-21 15:00:03.031452+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000000de4
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x00000000000013c4
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\cscript.exe
+    MandatoryLabel=S-1-16-16384
+[15] 2021-04-21 15:00:03.204407+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000001388
+    NewProcessName=C:\Program Files\Microsoft Monitoring Agent\Agent\Health Service State\Monitoring Host Temporary Files 1\26\WindowsOSBinaries\MOF\MOFWriter.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000001638
+    CommandLine="C:\Program Files\Microsoft Monitoring Agent\Agent\Health Service State\Monitoring Host Temporary Files 1\26\WindowsOSBinaries\MOF\MOFWriter.exe" -baseline "C:\Program Files\Microsoft Monitoring Agent...
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Program Files\Microsoft Monitoring Agent\Agent\MonitoringHost.exe
+    MandatoryLabel=S-1-16-16384
+[16] 2021-04-21 15:00:03.228067+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000016e0
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000001388
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Program Files\Microsoft Monitoring Agent\Agent\Health Service State\Monitoring Host Temporary Files 1\26\WindowsOSBinaries\MOF\MOFWriter.exe
+    MandatoryLabel=S-1-16-16384
+... (cat bot, con 43 su kien)

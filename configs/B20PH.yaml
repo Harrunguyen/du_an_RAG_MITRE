@@ -1,0 +1,42 @@
+# B20-PH — y het B20 nhung dong mo ta moi ung vien trong prompt lay tu phan
+# "Phat hien" cua kho tri thuc, thay vi tu phan dau cua doan van.
+#
+# Ly do thu, do ngay 13/11/2026 sau khi phan ra ket qua chinh thuc cua B20:
+# trong 185 cua so test, 61 cua so co nhan vang NAM TRONG danh sach 20 ung vien
+# ma mo hinh van chon sai. Kiem tra prompt thuc te thi thay muc cat 300 ky tu
+# (run.py goi gon=True) lam 706/706 doan MAT HAN phan "Phat hien:" — phan duy
+# nhat chua Event ID, ten kenh log va ten truong. Vi tri bat dau phan do co
+# trung vi 1393 ky tu.
+#
+# Phan con lai trong 300 ky tu do gan het la thu khong phan biet duoc: ma va
+# ten Technique (da co o dong dau), Tactic (da co o dong dau), va danh sach nen
+# tang (gan nhu giong nhau giua cac Technique). Vi du T1098 Account
+# Manipulation va T1136 Create Account — doi bi lan trong 3 cua so sai — mo
+# hinh chi doc duoc khoang 95 ky tu van xuoi khai quat ve moi ben, khong co mot
+# ten truong log nao de phan biet.
+#
+# Do dai prompt khong doi, nen do tre khong doi. Day la danh doi noi dung.
+#
+# LUU Y VE PHUONG PHAP: cau hinh nay duoc nghi ra SAU khi da xem phan ra ket
+# qua test cua B20, nen no KHONG phai cau hinh tien dang ky. Chi do tren tap
+# dev. Neu thang tren dev thi chay DUNG MOT LAN tren test va bao cao CANH B20,
+# khong thay the B20, va phai ghi ro trong bao cao rang no la hau nghiem.
+#
+# CHI khac B20.yaml mot khoa: prompt.ung_vien_van_ban. Moi thu khac giu nguyen.
+name: B20PH
+nhan_bao_cao: "B′-20-PH"
+mo_ta: Nhu B20 nhung dong ung vien lay tu phan Phat hien
+retrieval:
+  mode: flat
+  n_tactics: 0
+  probe_depth: 697
+  rerank: false
+  rerank_depth: 50
+  top_techniques: 20
+triage: false
+prompt:
+  ung_vien_van_ban: phat_hien
+model:
+  name: qwen2.5:7b
+  temperature: 0
+  num_ctx: 8192

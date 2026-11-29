@@ -1,0 +1,3808 @@
+{
+  "run_id": "20261112-A-evtx-test-s2",
+  "config_hash": "d30a8d9a04ba4bcdaa77abba33923e81aba257fe5663f49253c0abb20501c803",
+  "config": {
+    "name": "A",
+    "nhan_bao_cao": "A",
+    "mo_ta": "Khong truy xuat; prompt chi co log da chuan hoa",
+    "retrieval": {
+      "mode": "none",
+      "n_tactics": 0,
+      "probe_depth": 0,
+      "rerank": false,
+      "top_techniques": 0
+    },
+    "triage": false,
+    "model": {
+      "name": "qwen2.5:7b",
+      "temperature": 0,
+      "num_ctx": 8192
+    }
+  },
+  "code_commit": "9eaee6fb8eb5f798b4c106242058dc4d55105ed4",
+  "dataset": "evtx",
+  "split": "test",
+  "attack_version": "enterprise-attack-20.1",
+  "model": "qwen2.5:7b",
+  "seed": 2,
+  "started_at": "2026-11-12T13:09:05",
+  "finished_at": "2026-11-12T15:00:21",
+  "predictions": [
+    {
+      "window_id": "evtx-0001",
+      "gold": [
+        "T1078"
+      ],
+      "gold_parent": [
+        "T1078"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0003",
+        "TA0004",
+        "TA0001"
+      ],
+      "pred": [
+        "T1003"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 27.71,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0004",
+      "gold": [
+        "T1047"
+      ],
+      "gold_parent": [
+        "T1047"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 19.76,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0005",
+      "gold": [
+        "T1047"
+      ],
+      "gold_parent": [
+        "T1047"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 5,
+      "latency_s": 37.96,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0006",
+      "gold": [
+        "T1047"
+      ],
+      "gold_parent": [
+        "T1047"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1023,
+      "latency_s": 72.04,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0008",
+      "gold": [
+        "T1053.005"
+      ],
+      "gold_parent": [
+        "T1053"
+      ],
+      "gold_tactics": [
+        "TA0002",
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 12.35,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0009",
+      "gold": [
+        "T1053.005"
+      ],
+      "gold_parent": [
+        "T1053"
+      ],
+      "gold_tactics": [
+        "TA0002",
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 12.1,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0010",
+      "gold": [
+        "T1053.005"
+      ],
+      "gold_parent": [
+        "T1053"
+      ],
+      "gold_tactics": [
+        "TA0002",
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 17.55,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0012",
+      "gold": [
+        "T1053.005"
+      ],
+      "gold_parent": [
+        "T1053"
+      ],
+      "gold_tactics": [
+        "TA0002",
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 20.97,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0013",
+      "gold": [
+        "T1059.001"
+      ],
+      "gold_parent": [
+        "T1059"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 19.49,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0015",
+      "gold": [
+        "T1059.003"
+      ],
+      "gold_parent": [
+        "T1059"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 140,
+      "latency_s": 65.93,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0016",
+      "gold": [
+        "T1204"
+      ],
+      "gold_parent": [
+        "T1204"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 7,
+      "latency_s": 44.6,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0017",
+      "gold": [
+        "T1569.002"
+      ],
+      "gold_parent": [
+        "T1569"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 14.93,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0018",
+      "gold": [
+        "T1569.002"
+      ],
+      "gold_parent": [
+        "T1569"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 246,
+      "latency_s": 74.1,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0019",
+      "gold": [
+        "T1569.002"
+      ],
+      "gold_parent": [
+        "T1569"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 733,
+      "latency_s": 86.99,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0021",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 14.35,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0023",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 12.37,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0024",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 15.16,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0025",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 9.86,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0026",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1040"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 8,
+      "latency_s": 54.62,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0027",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 29.12,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0028",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 11,
+      "latency_s": 57.07,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0029",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 13.0,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0031",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 12.38,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0033",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 26.24,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0035",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 14.82,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0036",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 13.25,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0037",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 12.11,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0038",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 17.85,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0039",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 12.1,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0040",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 11.36,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0041",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1098"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 23.34,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0044",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1098"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 16.64,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0048",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 16.95,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0049",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 9,
+      "latency_s": 70.76,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0050",
+      "gold": [
+        "T1098"
+      ],
+      "gold_parent": [
+        "T1098"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 5,
+      "latency_s": 43.19,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0051",
+      "gold": [
+        "T1136"
+      ],
+      "gold_parent": [
+        "T1136"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 12.14,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0052",
+      "gold": [
+        "T1136"
+      ],
+      "gold_parent": [
+        "T1136"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 12.66,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0053",
+      "gold": [
+        "T1136"
+      ],
+      "gold_parent": [
+        "T1136"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 9,
+      "latency_s": 43.94,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0056",
+      "gold": [
+        "T1136"
+      ],
+      "gold_parent": [
+        "T1136"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 16.3,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0057",
+      "gold": [
+        "T1136"
+      ],
+      "gold_parent": [
+        "T1136"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 11.97,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0058",
+      "gold": [
+        "T1136"
+      ],
+      "gold_parent": [
+        "T1136"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 15.16,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0059",
+      "gold": [
+        "T1136"
+      ],
+      "gold_parent": [
+        "T1136"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 13.94,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0061",
+      "gold": [
+        "T1136"
+      ],
+      "gold_parent": [
+        "T1136"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 22.06,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0063",
+      "gold": [
+        "T1197"
+      ],
+      "gold_parent": [
+        "T1197"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0003",
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 16.42,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0064",
+      "gold": [
+        "T1197"
+      ],
+      "gold_parent": [
+        "T1197"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0003",
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 6,
+      "latency_s": 17.06,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0065",
+      "gold": [
+        "T1197"
+      ],
+      "gold_parent": [
+        "T1197"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0003",
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 11,
+      "latency_s": 26.84,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0066",
+      "gold": [
+        "T1505"
+      ],
+      "gold_parent": [
+        "T1505"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 10.52,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0068",
+      "gold": [
+        "T1505.001"
+      ],
+      "gold_parent": [
+        "T1505"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 7.82,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0071",
+      "gold": [
+        "T1505.001"
+      ],
+      "gold_parent": [
+        "T1505"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 23.93,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0072",
+      "gold": [
+        "T1505.001"
+      ],
+      "gold_parent": [
+        "T1505"
+      ],
+      "gold_tactics": [
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 12.17,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0073",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 12.58,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0075",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 10.45,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0076",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 16.09,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0081",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 10.79,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0082",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 15.88,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0083",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 17.87,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0084",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 8.79,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0085",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1574.003"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 6,
+      "latency_s": 17.12,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0086",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 7.29,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0087",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 10,
+      "latency_s": 26.24,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0088",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 10,
+      "latency_s": 27.41,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0089",
+      "gold": [
+        "T1543.003"
+      ],
+      "gold_parent": [
+        "T1543"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 8,
+      "latency_s": 20.09,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0090",
+      "gold": [
+        "T1546"
+      ],
+      "gold_parent": [
+        "T1546"
+      ],
+      "gold_tactics": [
+        "TA0004",
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 18,
+      "latency_s": 60.77,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0091",
+      "gold": [
+        "T1546"
+      ],
+      "gold_parent": [
+        "T1546"
+      ],
+      "gold_tactics": [
+        "TA0004",
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 17.1,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0092",
+      "gold": [
+        "T1546"
+      ],
+      "gold_parent": [
+        "T1546"
+      ],
+      "gold_tactics": [
+        "TA0004",
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 11.78,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0093",
+      "gold": [
+        "T1546"
+      ],
+      "gold_parent": [
+        "T1546"
+      ],
+      "gold_tactics": [
+        "TA0004",
+        "TA0003"
+      ],
+      "pred": [
+        "T1250"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 23.5,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0096",
+      "gold": [
+        "T1547"
+      ],
+      "gold_parent": [
+        "T1547"
+      ],
+      "gold_tactics": [
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 10.09,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0097",
+      "gold": [
+        "T1574"
+      ],
+      "gold_parent": [
+        "T1574"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 8.21,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0099",
+      "gold": [
+        "T1574"
+      ],
+      "gold_parent": [
+        "T1574"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 9.47,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0100",
+      "gold": [
+        "T1068"
+      ],
+      "gold_parent": [
+        "T1068"
+      ],
+      "gold_tactics": [
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 594,
+      "latency_s": 60.47,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0103",
+      "gold": [
+        "T1134"
+      ],
+      "gold_parent": [
+        "T1134"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 5,
+      "latency_s": 20.18,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0104",
+      "gold": [
+        "T1134"
+      ],
+      "gold_parent": [
+        "T1134"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0004"
+      ],
+      "pred": [
+        "T1048"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 9,
+      "latency_s": 46.6,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0105",
+      "gold": [
+        "T1134"
+      ],
+      "gold_parent": [
+        "T1134"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0004"
+      ],
+      "pred": [
+        "T1548.001"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 11,
+      "latency_s": 35.27,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0107",
+      "gold": [
+        "T1134.005"
+      ],
+      "gold_parent": [
+        "T1134"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 25.69,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0108",
+      "gold": [
+        "T1484"
+      ],
+      "gold_parent": [
+        "T1484"
+      ],
+      "gold_tactics": [
+        "TA0112",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 6,
+      "latency_s": 35.44,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0109",
+      "gold": [
+        "T1484.001"
+      ],
+      "gold_parent": [
+        "T1484"
+      ],
+      "gold_tactics": [
+        "TA0112",
+        "TA0004"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 11,
+      "latency_s": 84.89,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0110",
+      "gold": [
+        "T1546"
+      ],
+      "gold_parent": [
+        "T1546"
+      ],
+      "gold_tactics": [
+        "TA0004",
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 18.42,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0111",
+      "gold": [
+        "T1546"
+      ],
+      "gold_parent": [
+        "T1546"
+      ],
+      "gold_tactics": [
+        "TA0004",
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 14.91,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0113",
+      "gold": [
+        "T1546"
+      ],
+      "gold_parent": [
+        "T1546"
+      ],
+      "gold_tactics": [
+        "TA0004",
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 20,
+      "latency_s": 71.42,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0115",
+      "gold": [
+        "T1574"
+      ],
+      "gold_parent": [
+        "T1574"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 15.32,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0117",
+      "gold": [
+        "T1574"
+      ],
+      "gold_parent": [
+        "T1574"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0002"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 14,
+      "latency_s": 22.55,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0118",
+      "gold": [
+        "T1574"
+      ],
+      "gold_parent": [
+        "T1574"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0002"
+      ],
+      "pred": [
+        "T1040"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 53,
+      "latency_s": 67.11,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0121",
+      "gold": [
+        "T1027"
+      ],
+      "gold_parent": [
+        "T1027"
+      ],
+      "gold_tactics": [
+        "TA0005"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 13,
+      "latency_s": 25.72,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0122",
+      "gold": [
+        "T1027"
+      ],
+      "gold_parent": [
+        "T1027"
+      ],
+      "gold_tactics": [
+        "TA0005"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 24,
+      "latency_s": 50.15,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0123",
+      "gold": [
+        "T1027"
+      ],
+      "gold_parent": [
+        "T1027"
+      ],
+      "gold_tactics": [
+        "TA0005"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 735,
+      "latency_s": 58.79,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0125",
+      "gold": [
+        "T1685.005"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 28,
+      "latency_s": 61.47,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0126",
+      "gold": [
+        "T1685.005"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 13.07,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0127",
+      "gold": [
+        "T1685.005"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 6,
+      "latency_s": 16.03,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0128",
+      "gold": [
+        "T1070.006"
+      ],
+      "gold_parent": [
+        "T1070"
+      ],
+      "gold_tactics": [
+        "TA0005"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 8,
+      "latency_s": 38.08,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0129",
+      "gold": [
+        "T1078.002"
+      ],
+      "gold_parent": [
+        "T1078"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0003",
+        "TA0004",
+        "TA0001"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 8,
+      "latency_s": 49.53,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0131",
+      "gold": [
+        "T1112"
+      ],
+      "gold_parent": [
+        "T1112"
+      ],
+      "gold_tactics": [
+        "TA0112",
+        "TA0003"
+      ],
+      "pred": [
+        "T1548.001"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 824,
+      "latency_s": 70.52,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0132",
+      "gold": [
+        "T1112"
+      ],
+      "gold_parent": [
+        "T1112"
+      ],
+      "gold_tactics": [
+        "TA0112",
+        "TA0003"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 132,
+      "latency_s": 40.15,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0133",
+      "gold": [
+        "T1140"
+      ],
+      "gold_parent": [
+        "T1140"
+      ],
+      "gold_tactics": [
+        "TA0005"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 13.72,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0134",
+      "gold": [
+        "T1202"
+      ],
+      "gold_parent": [
+        "T1202"
+      ],
+      "gold_tactics": [
+        "TA0005"
+      ],
+      "pred": [
+        "T1036"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 182,
+      "latency_s": 40.51,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0136",
+      "gold": [
+        "T1207"
+      ],
+      "gold_parent": [
+        "T1207"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 15.72,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0138",
+      "gold": [
+        "T1222.001"
+      ],
+      "gold_parent": [
+        "T1222"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1210"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 35.99,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0139",
+      "gold": [
+        "T1222.001"
+      ],
+      "gold_parent": [
+        "T1222"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1255"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 37.82,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0140",
+      "gold": [
+        "T1222.001"
+      ],
+      "gold_parent": [
+        "T1222"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1210"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 7,
+      "latency_s": 69.2,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0142",
+      "gold": [
+        "T1222.001"
+      ],
+      "gold_parent": [
+        "T1222"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 25.07,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0143",
+      "gold": [
+        "T1553"
+      ],
+      "gold_parent": [
+        "T1553"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1548.004"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 27,
+      "latency_s": 71.86,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0144",
+      "gold": [
+        "T1555.004"
+      ],
+      "gold_parent": [
+        "T1555"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 15,
+      "latency_s": 61.83,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0147",
+      "gold": [
+        "T1685"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 9,
+      "latency_s": 50.82,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0148",
+      "gold": [
+        "T1685"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 5,
+      "latency_s": 31.41,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0149",
+      "gold": [
+        "T1685"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 15.91,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0150",
+      "gold": [
+        "T1685"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 32,
+      "latency_s": 35.69,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0152",
+      "gold": [
+        "T1685"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 10,
+      "latency_s": 27.98,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0153",
+      "gold": [
+        "T1685"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 20,
+      "latency_s": 50.76,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0154",
+      "gold": [
+        "T1685.001"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1562.002"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 33.63,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0156",
+      "gold": [
+        "T1685.001"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 20.63,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0158",
+      "gold": [
+        "T1685.001"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 22.5,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0160",
+      "gold": [
+        "T1685.001"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 17.71,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0161",
+      "gold": [
+        "T1685.001"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 20.97,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0162",
+      "gold": [
+        "T1685.001"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 30,
+      "latency_s": 108.1,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0164",
+      "gold": [
+        "T1685.001"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 13,
+      "latency_s": 62.26,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0165",
+      "gold": [
+        "T1685.001"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 36.85,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0166",
+      "gold": [
+        "T1685.001"
+      ],
+      "gold_parent": [
+        "T1685"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 6,
+      "latency_s": 15.0,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0167",
+      "gold": [
+        "T1686"
+      ],
+      "gold_parent": [
+        "T1686"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 13.77,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0169",
+      "gold": [
+        "T1686"
+      ],
+      "gold_parent": [
+        "T1686"
+      ],
+      "gold_tactics": [
+        "TA0112"
+      ],
+      "pred": [
+        "T1548.001"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 998,
+      "latency_s": 92.22,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0170",
+      "gold": [
+        "T1564"
+      ],
+      "gold_parent": [
+        "T1564"
+      ],
+      "gold_tactics": [
+        "TA0005"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 9,
+      "latency_s": 74.23,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0171",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 31.49,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0172",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 14,
+      "latency_s": 89.02,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0173",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 38.5,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0176",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1098"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 25.42,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0178",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 7,
+      "latency_s": 42.31,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0179",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1098"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 186,
+      "latency_s": 125.37,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0180",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1098"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 20,
+      "latency_s": 99.27,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0181",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1040"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 20,
+      "latency_s": 99.9,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0182",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 18.03,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0183",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 28,
+      "latency_s": 87.9,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0185",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 5,
+      "latency_s": 39.06,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0186",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 9,
+      "latency_s": 41.75,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0187",
+      "gold": [
+        "T1003"
+      ],
+      "gold_parent": [
+        "T1003"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 28.2,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0190",
+      "gold": [
+        "T1040"
+      ],
+      "gold_parent": [
+        "T1040"
+      ],
+      "gold_tactics": [
+        "TA0006",
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 6,
+      "latency_s": 45.7,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0192",
+      "gold": [
+        "T1110"
+      ],
+      "gold_parent": [
+        "T1110"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1077"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 6,
+      "latency_s": 18.81,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0193",
+      "gold": [
+        "T1110"
+      ],
+      "gold_parent": [
+        "T1110"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1046"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 6,
+      "latency_s": 56.68,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0194",
+      "gold": [
+        "T1110"
+      ],
+      "gold_parent": [
+        "T1110"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1003"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 27,
+      "latency_s": 71.87,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0195",
+      "gold": [
+        "T1110"
+      ],
+      "gold_parent": [
+        "T1110"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1003"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 72,
+      "latency_s": 69.65,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0196",
+      "gold": [
+        "T1110"
+      ],
+      "gold_parent": [
+        "T1110"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1003.001"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 7,
+      "latency_s": 21.29,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0197",
+      "gold": [
+        "T1110"
+      ],
+      "gold_parent": [
+        "T1110"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1046"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 7,
+      "latency_s": 19.7,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0200",
+      "gold": [
+        "T1110"
+      ],
+      "gold_parent": [
+        "T1110"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 52,
+      "latency_s": 89.22,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0201",
+      "gold": [
+        "T1110"
+      ],
+      "gold_parent": [
+        "T1110"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 42,
+      "latency_s": 101.4,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0204",
+      "gold": [
+        "T1555"
+      ],
+      "gold_parent": [
+        "T1555"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 349,
+      "latency_s": 92.6,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0206",
+      "gold": [
+        "T1557"
+      ],
+      "gold_parent": [
+        "T1557"
+      ],
+      "gold_tactics": [
+        "TA0006",
+        "TA0009"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 9.61,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0207",
+      "gold": [
+        "T1558"
+      ],
+      "gold_parent": [
+        "T1558"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1046"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 10,
+      "latency_s": 76.52,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0208",
+      "gold": [
+        "T1558"
+      ],
+      "gold_parent": [
+        "T1558"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 18.92,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0209",
+      "gold": [
+        "T1558"
+      ],
+      "gold_parent": [
+        "T1558"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 13.46,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0213",
+      "gold": [
+        "T1649"
+      ],
+      "gold_parent": [
+        "T1649"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 14.29,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0215",
+      "gold": [
+        "T1649"
+      ],
+      "gold_parent": [
+        "T1649"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 23.91,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0216",
+      "gold": [
+        "T1649"
+      ],
+      "gold_parent": [
+        "T1649"
+      ],
+      "gold_tactics": [
+        "TA0006"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 20.03,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0217",
+      "gold": [
+        "T1016"
+      ],
+      "gold_parent": [
+        "T1016"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 21.11,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0219",
+      "gold": [
+        "T1016"
+      ],
+      "gold_parent": [
+        "T1016"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 23.38,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0221",
+      "gold": [
+        "T1016"
+      ],
+      "gold_parent": [
+        "T1016"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 694,
+      "latency_s": 51.02,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0222",
+      "gold": [
+        "T1018"
+      ],
+      "gold_parent": [
+        "T1018"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 6,
+      "latency_s": 35.51,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0223",
+      "gold": [
+        "T1046"
+      ],
+      "gold_parent": [
+        "T1046"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 15,
+      "latency_s": 104.36,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0225",
+      "gold": [
+        "T1069"
+      ],
+      "gold_parent": [
+        "T1069"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 24,
+      "latency_s": 111.97,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0226",
+      "gold": [
+        "T1069"
+      ],
+      "gold_parent": [
+        "T1069"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 80,
+      "latency_s": 124.39,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0227",
+      "gold": [
+        "T1069"
+      ],
+      "gold_parent": [
+        "T1069"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 3,
+      "latency_s": 19.55,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0229",
+      "gold": [
+        "T1069"
+      ],
+      "gold_parent": [
+        "T1069"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 10,
+      "latency_s": 31.19,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0230",
+      "gold": [
+        "T1087"
+      ],
+      "gold_parent": [
+        "T1087"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 20.82,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0231",
+      "gold": [
+        "T1087"
+      ],
+      "gold_parent": [
+        "T1087"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1041"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 21,
+      "latency_s": 62.62,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0232",
+      "gold": [
+        "T1087"
+      ],
+      "gold_parent": [
+        "T1087"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1040"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 17,
+      "latency_s": 85.59,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0235",
+      "gold": [
+        "T1087"
+      ],
+      "gold_parent": [
+        "T1087"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 24,
+      "latency_s": 79.45,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0236",
+      "gold": [
+        "T1087"
+      ],
+      "gold_parent": [
+        "T1087"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 8.31,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0237",
+      "gold": [
+        "T1087"
+      ],
+      "gold_parent": [
+        "T1087"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 21,
+      "latency_s": 36.76,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0238",
+      "gold": [
+        "T1135"
+      ],
+      "gold_parent": [
+        "T1135"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 16.24,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0240",
+      "gold": [
+        "T1201"
+      ],
+      "gold_parent": [
+        "T1201"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1098"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 8,
+      "latency_s": 72.91,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0242",
+      "gold": [
+        "T1482"
+      ],
+      "gold_parent": [
+        "T1482"
+      ],
+      "gold_tactics": [
+        "TA0007"
+      ],
+      "pred": [
+        "T1097"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 8,
+      "latency_s": 21.22,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0243",
+      "gold": [
+        "T1021.001"
+      ],
+      "gold_parent": [
+        "T1021"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1020"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 14,
+      "latency_s": 65.1,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0245",
+      "gold": [
+        "T1021.001"
+      ],
+      "gold_parent": [
+        "T1021"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 14.48,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0246",
+      "gold": [
+        "T1021.002"
+      ],
+      "gold_parent": [
+        "T1021"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 30,
+      "latency_s": 64.97,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0247",
+      "gold": [
+        "T1021.002"
+      ],
+      "gold_parent": [
+        "T1021"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 18.35,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0249",
+      "gold": [
+        "T1021.002"
+      ],
+      "gold_parent": [
+        "T1021"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 12.58,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0251",
+      "gold": [
+        "T1021.002"
+      ],
+      "gold_parent": [
+        "T1021"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 13.54,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0252",
+      "gold": [
+        "T1021.002"
+      ],
+      "gold_parent": [
+        "T1021"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 14.52,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0254",
+      "gold": [
+        "T1021.003"
+      ],
+      "gold_parent": [
+        "T1021"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 12,
+      "latency_s": 61.55,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0255",
+      "gold": [
+        "T1021.004"
+      ],
+      "gold_parent": [
+        "T1021"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 6,
+      "latency_s": 10.49,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0257",
+      "gold": [
+        "T1021.004"
+      ],
+      "gold_parent": [
+        "T1021"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 30,
+      "latency_s": 47.11,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0258",
+      "gold": [
+        "T1550"
+      ],
+      "gold_parent": [
+        "T1550"
+      ],
+      "gold_tactics": [
+        "TA0008"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 8,
+      "latency_s": 37.89,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0259",
+      "gold": [
+        "T1125"
+      ],
+      "gold_parent": [
+        "T1125"
+      ],
+      "gold_tactics": [
+        "TA0009"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 15.57,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0260",
+      "gold": [
+        "T1090"
+      ],
+      "gold_parent": [
+        "T1090"
+      ],
+      "gold_tactics": [
+        "TA0011"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 10,
+      "latency_s": 14.45,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0261",
+      "gold": [
+        "T1572"
+      ],
+      "gold_parent": [
+        "T1572"
+      ],
+      "gold_tactics": [
+        "TA0011"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 8,
+      "latency_s": 48.42,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0262",
+      "gold": [
+        "T1486"
+      ],
+      "gold_parent": [
+        "T1486"
+      ],
+      "gold_tactics": [
+        "TA0040"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 32,
+      "latency_s": 71.38,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0264",
+      "gold": [
+        "T1490"
+      ],
+      "gold_parent": [
+        "T1490"
+      ],
+      "gold_tactics": [
+        "TA0040"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 4,
+      "latency_s": 19.45,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0265",
+      "gold": [
+        "T1490"
+      ],
+      "gold_parent": [
+        "T1490"
+      ],
+      "gold_tactics": [
+        "TA0040"
+      ],
+      "pred": [
+        "T1003"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 7,
+      "latency_s": 18.18,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0266",
+      "gold": [
+        "T1565"
+      ],
+      "gold_parent": [
+        "T1565"
+      ],
+      "gold_tactics": [
+        "TA0040"
+      ],
+      "pred": [
+        "T1059"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 10.01,
+      "error": null
+    }
+  ]
+}

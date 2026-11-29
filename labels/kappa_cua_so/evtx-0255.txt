@@ -1,0 +1,25 @@
+So su kien: 6
+Kenh: OpenSSH/Operational
+Nguon: OpenSSH
+Event ID: 4
+May: win10-02.offsec.lan
+Khoang thoi gian: 2021-04-22 10:10:37.041796+00:00 den 2021-04-27 10:40:45.284840+00:00
+
+[1] 2021-04-22 10:10:37.041796+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=win10-02.offsec.lan
+    process=sshd
+    payload=Server listening on :: port 22.
+[2] 2021-04-22 10:10:37.041893+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=win10-02.offsec.lan
+    process=sshd
+    payload=Server listening on 0.0.0.0 port 22.
+[3] 2021-04-22 10:19:29.792896+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=win10-02.offsec.lan
+    process=sshd
+    payload=Server listening on :: port 22.
+[4] 2021-04-22 10:19:29.793005+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=win10-02.offsec.lan
+    process=sshd
+    payload=Server listening on 0.0.0.0 port 22.
+[5] 2021-04-27 10:40:45.284756+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=win10-02.offsec.lan
+    process=sshd
+    payload=Server listening on :: port 22.
+[6] 2021-04-27 10:40:45.284840+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=win10-02.offsec.lan
+    process=sshd
+    payload=Server listening on 0.0.0.0 port 22.

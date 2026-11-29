@@ -115,19 +115,27 @@ def dung(in_ra=True, co_phat_hien=True):
         if muc["revoked"] or muc["deprecated"]:
             continue
         o = theo_stix.get(muc["stix_id"], {})
+        mo_ta = (o.get("description") or "").strip()
+        phat_hien = _ghep_phat_hien(pht.get(muc["stix_id"]))
         ra.append({
             "ma": ma,
             "ten": muc["ten"],
             "tactics": muc["tactics"],
             "la_sub": "." in ma,
             "cha": ma.split(".")[0],
+            # van_ban la thu khau TRUY XUAT doi chieu voi log. Giu nguyen tung
+            # byte de moi so lieu truy xuat da do o muc 5.x van tai lap duoc.
             "van_ban": doan_van(
                 muc,
-                (o.get("description") or "").strip(),
-                _ghep_phat_hien(pht.get(muc["stix_id"])),
+                mo_ta,
+                phat_hien,
                 o.get("x_mitre_platforms") or [],
                 o.get("x_mitre_data_sources") or [],
                 ten_tactic),
+            # Hai truong duoi la PHAN RA cua van_ban, them 13/11/2026 de khau
+            # SINH chon duoc dua phan nao vao prompt. Khong he doi van_ban.
+            "mo_ta": mo_ta,
+            "phat_hien": phat_hien,
         })
 
     DICH.parent.mkdir(parents=True, exist_ok=True)

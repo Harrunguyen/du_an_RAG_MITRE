@@ -1,0 +1,51 @@
+So su kien: 4
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4886, 4887
+May: CDCWPKI01.rootblue.lan
+Khoang thoi gian: 2025-12-16 16:09:07.646711+00:00 den 2025-12-16 16:16:04.960495+00:00
+
+[1] 2025-12-16 16:09:07.646711+00:00 EventID=4886 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=CDCWPKI01.rootblue.lan
+    RequestId=32
+    Requester=ROOTBLUE\domadm
+    Attributes=CertificateTemplate:ESC2_User
+    Subject=CN=Domadm
+    CertificateTemplate=ESC2_User
+    AuthenticationService=NTLM
+    AuthenticationLevel=Privacy
+    DCOMorRPC=RPC
+[2] 2025-12-16 16:09:07.676535+00:00 EventID=4887 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=CDCWPKI01.rootblue.lan
+    RequestId=32
+    Requester=ROOTBLUE\domadm
+    Attributes=CertificateTemplate:ESC2_User
+    Disposition=3
+    SubjectKeyIdentifier=40 37 3c b2 29 26 e2 f2 db 6f 24 bc d4 60 5a 4e 5e ca 02 a0
+    Subject=E=domadm@rootblue.lan, CN=domadm, OU=ADMIN_ACCOUNTS, OU=MANAGEMENT, DC=rootblue, DC=lan
+    SubjectAlternativeName=Other Name: Principal Name=domadm@rootblue.lan RFC822 Name=domadm@rootblue.lan
+    CertificateTemplate=ESC2_User
+    SerialNumber=4800000020d06101ad5b3c2779000000000020
+    AuthenticationService=NTLM
+    AuthenticationLevel=Privacy
+    DCOMorRPC=RPC
+[3] 2025-12-16 16:16:04.790813+00:00 EventID=4886 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=CDCWPKI01.rootblue.lan
+    RequestId=33
+    Requester=ROOTBLUE\domadm
+    Attributes=CertificateTemplate:User
+    Subject=CN=Administrator
+    CertificateTemplate=User
+    AuthenticationService=NTLM
+    AuthenticationLevel=Privacy
+    DCOMorRPC=RPC
+[4] 2025-12-16 16:16:04.960495+00:00 EventID=4887 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=CDCWPKI01.rootblue.lan
+    RequestId=33
+    Requester=ROOTBLUE\domadm
+    Attributes=CertificateTemplate:User
+    Disposition=3
+    SubjectKeyIdentifier=6c c0 ad a9 62 5d 1d ac 23 0f 3b 3a 9a 88 ee 1a f3 4a 85 34
+    Subject=CN=Administrator, CN=Users, DC=rootblue, DC=lan
+    SubjectAlternativeName=Other Name: Principal Name=administrator@rootblue.lan
+    CertificateTemplate=User
+    SerialNumber=4800000021ad1413a0af53fe18000000000021
+    AuthenticationService=NTLM
+    AuthenticationLevel=Privacy
+    DCOMorRPC=RPC

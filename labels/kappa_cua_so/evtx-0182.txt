@@ -1,0 +1,35 @@
+So su kien: 2
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4663
+May: AD01.kdmo.lan
+Khoang thoi gian: 2022-11-04 10:47:07.359928+00:00 den 2022-11-04 10:47:07.360662+00:00
+
+[1] 2022-11-04 10:47:07.359928+00:00 EventID=4663 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=AD01.kdmo.lan
+    SubjectUserSid=S-1-5-21-1089590679-3038349081-645448463-500
+    SubjectUserName=Administrator
+    SubjectDomainName=KDMO
+    SubjectLogonId=0x000000000006007a
+    ObjectServer=Security
+    ObjectType=Process
+    ObjectName=\Device\HarddiskVolume4\Windows\System32\lsass.exe
+    HandleId=0x00000000000009ec
+    AccessList=%%4484
+    AccessMask=0x00000010
+    ProcessId=0x000000000000110c
+    ProcessName=C:\Windows\System32\Taskmgr.exe
+    ResourceAttributes=-
+[2] 2022-11-04 10:47:07.360662+00:00 EventID=4663 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=AD01.kdmo.lan
+    SubjectUserSid=S-1-5-21-1089590679-3038349081-645448463-500
+    SubjectUserName=Administrator
+    SubjectDomainName=KDMO
+    SubjectLogonId=0x000000000006007a
+    ObjectServer=Security
+    ObjectType=Process
+    ObjectName=\Device\HarddiskVolume4\Windows\System32\lsass.exe
+    HandleId=0x000000000000089c
+    AccessList=%%4484
+    AccessMask=0x00000010
+    ProcessId=0x000000000000110c
+    ProcessName=C:\Windows\System32\Taskmgr.exe
+    ResourceAttributes=-

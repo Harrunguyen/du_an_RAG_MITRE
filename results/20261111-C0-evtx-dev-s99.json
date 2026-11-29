@@ -1,0 +1,89 @@
+{
+  "run_id": "20261111-C0-evtx-dev-s99",
+  "config_hash": "f088f44a072969853fe0eca6a4bdf1e17bf4b27ebd6a86e67f263e6d4792c656",
+  "config": {
+    "name": "C0",
+    "nhan_bao_cao": "C0",
+    "mo_ta": "Phan cap nhung khong xep hang lai",
+    "retrieval": {
+      "mode": "hierarchical",
+      "n_tactics": 2,
+      "probe_depth": 30,
+      "rerank": false,
+      "top_techniques": 8
+    },
+    "triage": false,
+    "model": {
+      "name": "qwen2.5:7b",
+      "temperature": 0,
+      "num_ctx": 8192
+    }
+  },
+  "code_commit": "a03f4ee8ac4d6dd57fd9c5f036badb0f6e3a9dc1",
+  "dataset": "evtx",
+  "split": "dev",
+  "attack_version": "enterprise-attack-20.1",
+  "model": "qwen2.5:7b",
+  "seed": 99,
+  "started_at": "2026-11-11T17:01:11",
+  "finished_at": "2026-11-11T17:01:11",
+  "predictions": [
+    {
+      "window_id": "evtx-0002",
+      "gold": [
+        "T1078"
+      ],
+      "gold_parent": [
+        "T1078"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0003",
+        "TA0004",
+        "TA0001"
+      ],
+      "pred": [],
+      "candidates": [
+        "T1556.008",
+        "T1547.004",
+        "T1546.010",
+        "T1685.005",
+        "T1685.001",
+        "T1546.003",
+        "T1547.005",
+        "T1546.011"
+      ],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 0.08,
+      "error": "bo 1 ma ngoai danh sach ung vien: T1078"
+    },
+    {
+      "window_id": "evtx-0003",
+      "gold": [
+        "T1047"
+      ],
+      "gold_parent": [
+        "T1047"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [],
+      "candidates": [
+        "T1546.003",
+        "T1134.004",
+        "T1546.008",
+        "T1134.002",
+        "T1685.005",
+        "T1601",
+        "T1556.008",
+        "T1546.011"
+      ],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 0.02,
+      "error": "bo 1 ma ngoai danh sach ung vien: T1078"
+    }
+  ]
+}

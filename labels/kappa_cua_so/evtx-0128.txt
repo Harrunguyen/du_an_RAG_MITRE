@@ -1,0 +1,79 @@
+So su kien: 8
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4616
+May: jump01.offsec.lan
+Khoang thoi gian: 2021-11-24 15:43:16.653427+00:00 den 2021-11-27 15:47:00.369551+00:00
+
+[1] 2021-11-27 15:47:00.365612+00:00 EventID=4616 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=jump01.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000934c5
+    PreviousTime=2021-11-24 15:47:00.388763+00:00
+    NewTime=2021-11-27 15:47:00.368999+00:00
+    ProcessId=0x00000000000040fc
+    ProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+[2] 2021-11-27 15:47:00.369551+00:00 EventID=4616 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=jump01.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000934c5
+    PreviousTime=2021-11-27 15:47:00.365662+00:00
+    NewTime=2021-11-27 15:47:00.368999+00:00
+    ProcessId=0x00000000000040fc
+    ProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+[3] 2021-11-24 15:43:16.657681+00:00 EventID=4616 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=jump01.offsec.lan
+    SubjectUserSid=S-1-5-19
+    SubjectUserName=LOCAL SERVICE
+    SubjectDomainName=NT AUTHORITY
+    SubjectLogonId=0x00000000000003e5
+    PreviousTime=2021-11-27 15:47:00.465385+00:00
+    NewTime=2021-11-24 15:43:16.657000+00:00
+    ProcessId=0x000000000000017c
+    ProcessName=C:\Windows\System32\svchost.exe
+[4] 2021-11-24 15:43:16.653427+00:00 EventID=4616 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=jump01.offsec.lan
+    SubjectUserSid=S-1-5-19
+    SubjectUserName=LOCAL SERVICE
+    SubjectDomainName=NT AUTHORITY
+    SubjectLogonId=0x00000000000003e5
+    PreviousTime=2021-11-24 15:43:16.659672+00:00
+    NewTime=2021-11-24 15:43:16.656000+00:00
+    ProcessId=0x000000000000017c
+    ProcessName=C:\Windows\System32\svchost.exe
+[5] 2021-11-24 15:48:15.210850+00:00 EventID=4616 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=jump01.offsec.lan
+    SubjectUserSid=S-1-5-19
+    SubjectUserName=LOCAL SERVICE
+    SubjectDomainName=NT AUTHORITY
+    SubjectLogonId=0x00000000000003e5
+    PreviousTime=2021-11-24 15:48:05.022785+00:00
+    NewTime=2021-11-24 15:48:15.210859+00:00
+    ProcessId=0x000000000000017c
+    ProcessName=C:\Windows\System32\svchost.exe
+[6] 2021-11-24 15:48:15.210432+00:00 EventID=4616 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=jump01.offsec.lan
+    SubjectUserSid=S-1-5-19
+    SubjectUserName=LOCAL SERVICE
+    SubjectDomainName=NT AUTHORITY
+    SubjectLogonId=0x00000000000003e5
+    PreviousTime=2021-11-24 15:48:15.210953+00:00
+    NewTime=2021-11-24 15:48:15.209999+00:00
+    ProcessId=0x000000000000017c
+    ProcessName=C:\Windows\System32\svchost.exe
+[7] 2021-11-24 15:48:24.985485+00:00 EventID=4616 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=jump01.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000934c5
+    PreviousTime=2021-11-24 15:48:33.084791+00:00
+    NewTime=2021-11-24 15:48:25+00:00
+    ProcessId=0x0000000000005924
+    ProcessName=C:\Windows\System32\dllhost.exe
+[8] 2021-11-24 15:48:25.000237+00:00 EventID=4616 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=jump01.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000934c5
+    PreviousTime=2021-11-24 15:48:24.985521+00:00
+    NewTime=2021-11-24 15:48:25+00:00
+    ProcessId=0x0000000000005924
+    ProcessName=C:\Windows\System32\dllhost.exe

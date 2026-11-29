@@ -1,0 +1,89 @@
+So su kien: 5
+Kenh: Microsoft-Windows-Sysmon/Operational
+Nguon: Microsoft-Windows-Sysmon
+Event ID: 10, 3, 7
+May: fs03vuln.offsec.lan
+Khoang thoi gian: 2021-11-30 22:05:47.229944+00:00 den 2021-11-30 22:06:02.033363+00:00
+
+[1] 2021-11-30 22:05:47.229944+00:00 EventID=7 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=fs03vuln.offsec.lan
+    RuleName=[da-xoa-chu-thich-RuleName-cua-Sysmon]
+    UtcTime=2021-11-30 22:05:47.229
+    ProcessGuid={a57649d1-a03b-61a6-2f23-8d0000000000}
+    ProcessId=2668
+    Image=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    ImageLoaded=C:\Windows\assembly\NativeImages_v4.0.30319_64\System.Manaa57fc8cc#\287ded39f444f2847a5175b4bf51f9c9\System.Management.Automation.ni.dll
+    FileVersion=6.3.9600.17400
+    Description=System.Management.Automation
+    Product=Microsoft (R) Windows (R) Operating System
+    Company=Microsoft Corporation
+    OriginalFileName=System.Management.Automation.dll
+    Hashes=SHA1=4F4193BFF5970968B6EEAD58EB83F9415F32A5C1,MD5=9139657B434F2FA8023775958164DB0C,SHA256=EE9CD13CC38A285D48B00E21CBB11F9CA8C8F435ADF6ADF5281C371DD0A406AA,IMPHASH=00000000000000000000000000000000
+    Signed=false
+    Signature=-
+    SignatureStatus=Unavailable
+[2] 2021-11-30 22:05:50.065567+00:00 EventID=7 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=fs03vuln.offsec.lan
+    RuleName=[da-xoa-chu-thich-RuleName-cua-Sysmon]
+    UtcTime=2021-11-30 22:05:50.049
+    ProcessGuid={a57649d1-a03b-61a6-2f23-8d0000000000}
+    ProcessId=2668
+    Image=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    ImageLoaded=C:\Windows\System32\wbem\wmiutils.dll
+    FileVersion=6.3.9600.17415 (winblue_r4.141028-1500)
+    Description=WMI
+    Product=Microsoft® Windows® Operating System
+    Company=Microsoft Corporation
+    OriginalFileName=wmiutils.dll
+    Hashes=SHA1=1663A59FF35A01F612C878AB83F2AD242BB46FB6,MD5=FC2036AB90490D8FDFB3B3F3B90AF56F,SHA256=E293B79E4C06E8DEFD95F3CB9B70BA1CC50E83C37930DA802B50066AC6DF0509,IMPHASH=77B4BD4D7F94DBB1235EEE9E8C0737DC
+    Signed=true
+    Signature=Microsoft Windows
+    SignatureStatus=Valid
+[3] 2021-11-30 22:05:50.864922+00:00 EventID=3 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=fs03vuln.offsec.lan
+    RuleName=[da-xoa-chu-thich-RuleName-cua-Sysmon]
+    UtcTime=2021-11-30 22:05:44.846
+    ProcessGuid={a57649d1-a03b-61a6-2f23-8d0000000000}
+    ProcessId=2668
+    Image=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    User=OFFSEC\admmig
+    Protocol=tcp
+    Initiated=True
+    SourceIsIpv6=False
+    SourceIp=10.23.42.38
+    SourceHostname=-
+    SourcePort=62095
+    SourcePortName=-
+    DestinationIsIpv6=False
+    DestinationIp=10.23.123.11
+    DestinationHostname=-
+    DestinationPort=443
+    DestinationPortName=-
+[4] 2021-11-30 22:05:59.943117+00:00 EventID=10 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=fs03vuln.offsec.lan
+    RuleName=-
+    UtcTime=2021-11-30 22:05:59.927
+    SourceProcessGUID={a57649d1-a03b-61a6-2f23-8d0000000000}
+    SourceProcessId=2668
+    SourceThreadId=2736
+    SourceImage=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    TargetProcessGUID={a57649d1-92d8-61a4-7191-000000000000}
+    TargetProcessId=480
+    TargetImage=C:\Windows\system32\lsass.exe
+    GrantedAccess=0x0000143a
+    CallTrace=C:\Windows\SYSTEM32\ntdll.dll+90eaa|C:\Windows\system32\KERNELBASE.dll+2e5e|UNKNOWN(000000CDD65B2A68)
+[5] 2021-11-30 22:06:02.033363+00:00 EventID=3 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=fs03vuln.offsec.lan
+    RuleName=[da-xoa-chu-thich-RuleName-cua-Sysmon]
+    UtcTime=2021-11-30 22:05:56.784
+    ProcessGuid={a57649d1-a03b-61a6-2f23-8d0000000000}
+    ProcessId=2668
+    Image=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    User=OFFSEC\admmig
+    Protocol=tcp
+    Initiated=True
+    SourceIsIpv6=False
+    SourceIp=10.23.42.38
+    SourceHostname=-
+    SourcePort=62096
+    SourcePortName=-
+    DestinationIsIpv6=False
+    DestinationIp=10.23.123.11
+    DestinationHostname=-
+    DestinationPort=443
+    DestinationPortName=-

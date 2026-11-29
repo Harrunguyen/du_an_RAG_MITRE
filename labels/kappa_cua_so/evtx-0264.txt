@@ -1,0 +1,54 @@
+So su kien: 4
+Kenh: Security
+Nguon: Microsoft-Windows-Eventlog, Microsoft-Windows-Security-Auditing
+Event ID: 1102, 4688
+May: FS03.offsec.lan
+Khoang thoi gian: 2021-12-19 14:33:08.147545+00:00 den 2021-12-19 14:33:15.319628+00:00
+
+[1] 2021-12-19 14:33:08.147545+00:00 EventID=1102 Channel=Security Provider=Microsoft-Windows-Eventlog Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x000000000542c77d
+[2] 2021-12-19 14:33:13.678976+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x000000000542c77d
+    NewProcessId=0x0000000000000e08
+    NewProcessName=C:\Windows\System32\wbadmin.exe
+    TokenElevationType=%%1937
+    ProcessId=0x0000000000000944
+    CommandLine=wbadmin delete backup -backupTarget:m:\ -deleteOldest
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[3] 2021-12-19 14:33:15.304007+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS03$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000007dc
+    NewProcessName=C:\Windows\System32\wbem\WMIADAP.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000300
+    CommandLine=wmiadap.exe /R /T
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[4] 2021-12-19 14:33:15.319628+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS03$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000000d04
+    NewProcessName=C:\Windows\System32\wbem\WmiPrvSE.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000244
+    CommandLine=C:\Windows\system32\wbem\wmiprvse.exe -Embedding
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000

@@ -1,0 +1,19 @@
+So su kien: 1
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 5137
+May: rootdc1.offsec.lan
+Khoang thoi gian: 2021-03-26 20:41:48.246490+00:00 den 2021-03-26 20:41:48.246490+00:00
+
+[1] 2021-03-26 20:41:48.246490+00:00 EventID=5137 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    OpCorrelationID={4dea43cc-2e4b-41d8-842e-b4052ed0839e}
+    AppCorrelationID=-
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000882d87
+    DSName=offsec.lan
+    DSType=%%14676
+    ObjectDN=CN=JUMP01,CN=Servers,CN=OFFSEC-PREMISE,CN=Sites,CN=Configuration,DC=offsec,DC=lan
+    ObjectGUID={2cb2fa54-a21a-4e2f-b7af-a82a56d9d690}
+    ObjectClass=server

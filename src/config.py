@@ -12,6 +12,9 @@ except ImportError:  # pragma: no cover
     raise SystemExit("Thieu PyYAML. Chay: pip install pyyaml")
 
 MODE_HOP_LE = {"none", "flat", "hierarchical"}
+# Dong mo ta moi ung vien trong prompt lay tu dau. Khong ghi thi mac dinh
+# "mo_ta", tuc la y nguyen hanh vi cua moi cau hinh da chay truoc 13/11/2026.
+KIEU_UNG_VIEN_HOP_LE = {"mo_ta", "phat_hien", "ca_hai"}
 
 
 def doc(duong_dan):
@@ -44,6 +47,17 @@ def kiem_tra(cfg, nguon=""):
         loi.append("bat rerank thi phai ghi ro rerank_depth")
     if r.get("mode") == "none" and r.get("top_techniques"):
         loi.append("mode none thi khong duoc dua Technique nao vao prompt")
+
+    p = cfg.get("prompt") or {}
+    kieu = p.get("ung_vien_van_ban", "mo_ta")
+    if kieu not in KIEU_UNG_VIEN_HOP_LE:
+        loi.append("prompt.ung_vien_van_ban phai thuoc %s, nhan duoc %r"
+                   % (sorted(KIEU_UNG_VIEN_HOP_LE), kieu))
+    if kieu != "mo_ta" and not cfg["retrieval"].get("top_techniques"):
+        loi.append("prompt.ung_vien_van_ban chi co nghia khi co ung vien")
+    dai = p.get("dai_ung_vien")
+    if dai is not None and not (isinstance(dai, int) and 100 <= dai <= 2000):
+        loi.append("prompt.dai_ung_vien phai la so nguyen trong khoang 100-2000")
 
     m = cfg["model"]
     if m.get("temperature") != 0:

@@ -1,0 +1,82 @@
+LOG MẪU ĐỂ DÁN VÀO Ô "Dán một đoạn nhật ký bất kỳ"
+===================================================
+Ba đoạn dưới đây là log DỰNG SẴN, không phải log thật từ bộ dữ liệu.
+Khi demo phải nói rõ điều đó.
+
+Thứ hạng của nhãn mong đợi trong 20 ứng viên, đã đo bằng BM25:
+  Mẫu 1 (tạo tài khoản)   -> T1098 hạng 2, T1136 hạng 3
+  Mẫu 2 (tác vụ định kỳ)  -> T1053.005 hạng 1
+  Mẫu 3 (đọc bộ nhớ LSASS)-> T1003.001 hạng 1
+
+LƯU Ý: hạng 1 ở khâu truy xuất KHÔNG bảo đảm mô hình chọn đúng.
+Tỉ lệ chuyển đổi đo được là 47,0%, nên vẫn có khả năng trả lời sai.
+Phải chạy thử cả ba trước ngày bảo vệ để biết trước kết quả.
+
+
+--------------------------------------------------------------------
+MẪU 1 — Tạo tài khoản rồi thêm vào nhóm quản trị
+--------------------------------------------------------------------
+So su kien: 2
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4720, 4732
+May: dc01.corp.local
+Khoang thoi gian: 2026-11-19 09:14:02 den 2026-11-19 09:14:05
+
+[1] 2026-11-19 09:14:02 EventID=4720 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=dc01.corp.local
+    SubjectUserName=admin.hieu
+    SubjectDomainName=CORP
+    TargetUserName=svc_backup2
+    TargetDomainName=CORP
+    SamAccountName=svc_backup2
+    UserPrincipalName=svc_backup2@corp.local
+    PasswordLastSet=2026-11-19 09:14:02
+    UserAccountControl=%%2080 %%2082
+[2] 2026-11-19 09:14:05 EventID=4732 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=dc01.corp.local
+    SubjectUserName=admin.hieu
+    TargetUserName=Administrators
+    TargetDomainName=Builtin
+    MemberSid=S-1-5-21-1004336348-1177238915-682003330-5174
+
+
+--------------------------------------------------------------------
+MẪU 2 — Tạo tác vụ định kỳ chạy quyền SYSTEM  (khuyên dùng)
+--------------------------------------------------------------------
+So su kien: 2
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4688, 4698
+May: ws07.corp.local
+Khoang thoi gian: 2026-11-19 03:02:11 den 2026-11-19 03:02:12
+
+[1] 2026-11-19 03:02:11 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=ws07.corp.local
+    SubjectUserName=hieu.nt
+    NewProcessName=C:\Windows\System32\schtasks.exe
+    ParentProcessName=C:\Windows\System32\cmd.exe
+    CommandLine=schtasks /create /sc minute /mo 5 /tn WindowsUpdateCheck /tr C:\Users\Public\upd.exe /ru SYSTEM
+[2] 2026-11-19 03:02:12 EventID=4698 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=ws07.corp.local
+    SubjectUserName=hieu.nt
+    TaskName=\WindowsUpdateCheck
+    TaskContent=<Task><Triggers><TimeTrigger><Repetition><Interval>PT5M</Interval></Repetition></TimeTrigger></Triggers><Actions><Exec><Command>C:\Users\Public\upd.exe</Command></Exec></Actions></Task>
+
+
+--------------------------------------------------------------------
+MẪU 3 — Đọc bộ nhớ tiến trình LSASS qua comsvcs.dll
+--------------------------------------------------------------------
+So su kien: 2
+Kenh: Microsoft-Windows-Sysmon/Operational
+Nguon: Microsoft-Windows-Sysmon
+Event ID: 1, 10
+May: ws11.corp.local
+Khoang thoi gian: 2026-11-19 14:40:08 den 2026-11-19 14:40:19
+
+[1] 2026-11-19 14:40:08 EventID=1 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=ws11.corp.local
+    Image=C:\Windows\System32\rundll32.exe
+    CommandLine=rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump 712 C:\Users\Public\out.bin full
+    ParentImage=C:\Windows\System32\cmd.exe
+    User=CORP\hieu.nt
+[2] 2026-11-19 14:40:19 EventID=10 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=ws11.corp.local
+    SourceImage=C:\Windows\System32\rundll32.exe
+    TargetImage=C:\Windows\system32\lsass.exe
+    GrantedAccess=0x1010
+    CallTrace=C:\Windows\SYSTEM32\ntdll.dll+9d234|C:\Windows\System32\comsvcs.dll+1aa09

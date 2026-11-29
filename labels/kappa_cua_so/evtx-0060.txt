@@ -1,0 +1,36 @@
+So su kien: 1
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4741
+May: rootdc1.offsec.lan
+Khoang thoi gian: 2021-12-14 14:42:48.817932+00:00 den 2021-12-14 14:42:48.817932+00:00
+
+[1] 2021-12-14 14:42:48.817932+00:00 EventID=4741 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    TargetUserName=compnay-88$
+    TargetDomainName=OFFSEC
+    TargetSid=S-1-5-21-4230534742-2542757381-3142984815-1296
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1234
+    SubjectUserName=hack1
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000308fb82ad
+    PrivilegeList=SeMachineAccountPrivilege
+    SamAccountName=compnay-88$
+    DisplayName=%%1793
+    UserPrincipalName=-
+    HomeDirectory=%%1793
+    HomePath=%%1793
+    ScriptPath=%%1793
+    ProfilePath=%%1793
+    UserWorkstations=%%1793
+    PasswordLastSet=%%1794
+    AccountExpires=%%1794
+    PrimaryGroupId=515
+    AllowedToDelegateTo=-
+    OldUacValue=0x0
+    NewUacValue=0x84
+    UserAccountControl=%%2082 %%2087
+    UserParameters=%%1792
+    SidHistory=-
+    LogonHours=%%1793
+    DnsHostName=-
+    ServicePrincipalNames=-

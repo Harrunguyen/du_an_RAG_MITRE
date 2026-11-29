@@ -821,3 +821,724 @@ Cờ này **chỉ để đặt tên lượt chạy**, cố ý không truyền xu
 tồn tại để đo dao động tự thân của mô hình; truyền seed xuống là ép ba lượt ra
 kết quả y hệt và con số "độ ổn định" thành vô nghĩa. Ở giữa kỳ, cùng một cấu
 hình chạy hai lần đã lệch 26 trong 50 cửa sổ dù `temperature = 0`.
+
+## 12/11/2026 — phiếu gán nhãn cho phép đo kappa
+
+`python -m src.tao_phieu_kappa --luot 1` → `labels/kappa_luot1.csv`, 50 cửa sổ,
+kèm văn bản từng cửa sổ ở `labels/kappa_cua_so/`.
+
+**Một quyết định phương pháp.** Mục 3.1 mô tả Tầng 2 là "AI đề xuất, người thẩm
+định". Nếu cái AI đó chính là hệ thống đang được đánh giá thì nhãn vàng bị
+nhiễm — nó nghiêng về đúng những gì hệ thống sinh ra, và không sửa được ở khâu
+phân tích. Nên **mẫu kappa gộp luôn với tập chứng thực không-AI của Tầng 3**:
+gán thủ công hoàn toàn, không đề xuất nào từ hệ thống. Phục vụ cả hai mục đích
+và ít việc hơn làm riêng.
+
+Người gán nhãn **được** thấy văn bản cửa sổ đã lọc và nhãn Tầng 1 từ tên thư
+mục (sự thật có sẵn, không phải đề xuất của máy). **Không** thấy đường dẫn hay
+tên tệp — đã kiểm 0/50 tệp có rò rỉ mã ATT&CK, chú thích RuleName của Sysmon
+cũng đã bị che.
+
+Hạt giống chọn mẫu `20261112`, cố định ở cả hai lượt. Thứ tự xáo bằng hạt giống
+101 (lượt 1) và 202 (lượt 2), để lượt 2 không nhớ theo vị trí.
+
+`labels/kappa_huong_dan.md` ghi tiêu chí. Đây là tài liệu quan trọng nhất của
+phép đo: kappa không đo gán đúng hay sai, nó đo tiêu chí có đủ rõ để lặp lại
+sau sáu tuần hay không. Không sửa nó giữa hai lượt.
+
+## 13/11/2026 — KẾT QUẢ CHÍNH THỨC TRÊN TẬP TEST
+
+Sáu lượt, 185 cửa sổ, 0 lỗi. Mức Technique cha là số chính.
+
+| | micro | macro |
+| --- | --- | --- |
+| A — không RAG | 2,16% [2,16–2,16] | 2,15% [2,15–2,15] |
+| **B′-20 — BM25, 20 ứng viên** | **29,19%** [29,19–29,19] | **18,25%** [18,25–18,25] |
+
+Mã đầy đủ: A 1,08% / 0,15%; B′-20 14,59% / 10,80%.
+
+**McNemar chính xác theo cặp, cả ba seed giống nhau: B′-20 hơn ở 54 cửa sổ, kém
+ở 4, p = 3,17 × 10⁻¹².** RAG giúp, không còn gì phải bàn.
+
+### Ngưỡng đạt: KHÔNG ĐẠT
+
+- ngưỡng đã đăng ký trước: **25,3% macro**
+- B′-20 đạt: **18,25% macro**
+
+Không đạt. Ngưỡng này được chốt ngày 11/11 **trước khi** mở tập test, ghi trong
+`labels/cau_hinh_da_khoa.md` và đã commit. Không nới.
+
+### So với mốc tầm thường, tính lại riêng trên 185 cửa sổ test
+
+| | micro | macro |
+| --- | --- | --- |
+| B4 (EventID + Provider), 1-NN | 20,54% | 9,26% |
+| B′-20 | 29,19% | 18,25% |
+
+McNemar theo cặp trên micro: hệ thống hơn ở 42 cửa sổ, kém ở 26, **p = 0,0681 —
+chưa đạt p < 0,05**. Macro thì gần gấp đôi (18,25% so với 9,26%) nhưng macro
+không phải thống kê theo từng cửa sổ nên không có phép so theo cặp tương ứng.
+
+Lưu ý: B4 đo trên cả 266 cửa sổ cho 15,3% macro, còn tính riêng trong 185 cửa sổ
+test cho 9,26% — vì 1-NN leave-one-out trong một tập nhỏ hơn thì ít hàng xóm hơn.
+Ngưỡng 25,3% lấy theo con số 15,3% đã đăng ký trước, nên giữ nguyên; con số
+9,26% là tính thêm sau, ghi để tham khảo chứ không dùng để đổi ngưỡng.
+
+### Phân rã lỗi
+
+| | tỉ lệ |
+| --- | ---: |
+| trần do khâu truy xuất (nhãn đúng nằm trong 20 ứng viên) | 62,2% (115/185) |
+| trong đó mô hình chọn đúng | 47,0% (38,1–56,0) |
+| **hệ thống đạt** | **29,2%** (23,1–36,1) |
+| mất ở khâu truy xuất | 37,8% |
+| mất ở khâu sinh | 33,0% |
+
+Mất mát chia gần đều hai nửa. Không bên nào áp đảo, nên cả hai đều là hướng cải
+thiện chính đáng cho người làm tiếp.
+
+### Ba lợi ích khác của RAG, đo riêng được
+
+| | A | B′-20 |
+| --- | --- | --- |
+| mã ATT&CK không dùng được | **3,2%** | **0,0%** |
+| đoán phổ biến nhất chiếm | T1059, **81,8%** số cửa sổ | T1685.001, 20,5% |
+| trả về rỗng (nói "không biết") | 0 | 5 cửa sổ, 2 trong đó là đúng |
+| trễ trung vị | 23s | 68s |
+
+### Độ dao động giữa ba lượt — gần như không có
+
+| | giống hệt cả ba lần | khác theo cặp |
+| --- | --- | --- |
+| A | 183/185 (98,9%) | 1, 2, 1 cửa sổ |
+| B′-20 | 184/185 (99,5%) | 1, 1, 0 cửa sổ |
+
+micro và macro trùng tới hai chữ số thập phân ở cả ba lượt, biên độ 0,00 điểm.
+
+Giữa kỳ, cùng một cấu hình chạy hai lần lệch 26 trong 50 cửa sổ. Giải thích hợp
+lý nhất: lược đồ JSON đã bó chặt không gian đầu ra. Đây là **giải thích, chưa
+phải kết luận** — giữa kỳ khác cả bài toán lẫn pipeline.
+
+Ba lần lặp vì vậy không thừa: chính nhờ chạy ba lần mới biết nó ổn định, và đó
+là một kết quả.
+
+## 13/11/2026 — Lỗi ở khâu sinh: mô hình không hề đọc được phần phân biệt
+
+Phân rã kết quả chính thức cho thấy 61 trong 185 cửa sổ test có nhãn đúng **nằm
+trong** danh sách 20 ứng viên mà mô hình vẫn chọn sai. Đi kiểm tra prompt thực
+tế thì phát hiện nguyên nhân không nằm ở năng lực mô hình.
+
+`prompt.py` cắt mỗi dòng ứng viên theo `DAI_UNG_VIEN_GON = 300` ký tự
+(`run.py` gọi `gon=True`). Phần `Phat hien:` của đoạn tri thức — phần duy nhất
+chứa Event ID, tên kênh log và tên trường — bắt đầu ở vị trí trung vị **1393**
+ký tự. Hệ quả đo được:
+
+| mức cắt | số đoạn mất hẳn phần `Phat hien` |
+| ---: | ---: |
+| 300 ký tự (mức dùng thật) | **706/706 (100,0%)** |
+| 700 ký tự | 662/706 (93,8%) |
+
+Tức là khâu truy xuất đối chiếu log với văn bản có từ vựng log, nhưng cái đưa
+vào prompt thì đã cắt mất đúng phần đó cho **toàn bộ** ứng viên.
+
+Phần 300 ký tự còn lại tiêu gần hết vào ba thứ không phân biệt được: mã và tên
+Technique (đã có ở dòng đầu của chính dòng ứng viên), Tactic (cũng đã có ở dòng
+đầu), và danh sách nền tảng (gần như giống nhau giữa các Technique). Ví dụ cặp
+T1098 Account Manipulation và T1136 Create Account — cặp bị lẫn trong 3 cửa sổ
+sai `evtx-0021/0023/0025` — mô hình chỉ đọc được khoảng 95 ký tự văn xuôi khái
+quát về mỗi bên, không có một tên trường log nào:
+
+> T1098 — "Adversaries may manipulate accounts to maintain and/or elevate access
+> to victim systems…"
+> T1136 — "Adversaries may create an account to maintain access to victim
+> systems…"
+
+Sau khi đổi sang lấy từ phần `Phat hien`, cùng hạn mức 300 ký tự:
+
+> T1098 — "Nguồn log: WinEventLog:Security EventCode=4738, 4728, 4670;
+> WinEventLog:Sysmon EventCode=1…"
+> T1136 — "Nguồn log: WinEventLog:Security EventCode=4720;
+> WinEventLog:Sysmon EventCode=1…"
+
+4738/4728/4670 là sửa tài khoản, thêm thành viên nhóm, đổi quyền; 4720 là tạo
+tài khoản. Đây đúng là tín hiệu phân biệt hai Technique.
+
+Độ dài prompt **không đổi** (8623 ký tự ở `evtx-0021` cho cả hai kiểu), nên độ
+trễ không đổi. Đây là đánh đổi nội dung, không phải đánh đổi tốc độ.
+
+### Cách cài đặt, và vì sao cài đặt như vậy
+
+Thay vì sửa thẳng, thêm một khoá cấu hình `prompt.ung_vien_van_ban`
+(`mo_ta` | `phat_hien`), mặc định `mo_ta`. `build.py` nay ghi thêm hai trường
+`mo_ta` và `phat_hien` cạnh `van_ban`. Ba điều đã kiểm chứng bằng mã:
+
+1. `van_ban` — thứ khâu truy xuất đối chiếu — **không khác một byte** nào trên
+   cả 706 Technique, nên mọi số liệu truy xuất ở mục 5.x vẫn tái lập.
+2. Prompt trên đường mặc định `mo_ta` **giống hệt từng byte** so với mã cũ.
+3. `config_hash` của `B20.yaml` vẫn là `7eec02fc4d10`, khớp cả ba file kết quả
+   test chính thức.
+
+Nghĩa là kết quả đã báo cáo không bị ảnh hưởng, và cấu hình mới `B20PH.yaml`
+chỉ khác `B20.yaml` **đúng một khoá**.
+
+### Ghi chú phương pháp — cấu hình này là hậu nghiệm
+
+`B20PH` được nghĩ ra **sau** khi đã mở Cổng 2 và đã xem phân rã kết quả test
+của `B20`. Nó vì vậy **không phải cấu hình tiền đăng ký**. Quy tắc tự áp:
+
+- chỉ đo trên tập dev 81 cửa sổ;
+- nếu thắng trên dev thì chạy **đúng một lần** trên test, báo cáo **cạnh**
+  `B′-20` chứ không thay thế, và ghi rõ trong báo cáo rằng nó là hậu nghiệm;
+- `B′-20` vẫn là hệ thống được báo cáo chính thức với ngưỡng đã đăng ký.
+
+### Mốc dev phải vượt (B20, `20261112-B20-evtx-dev-s1`)
+
+| | giá trị |
+| --- | ---: |
+| micro mức cha | 28,4% (19,7–39,0) |
+| macro mức cha | 20,3% |
+| trần truy xuất | 67,9% (55/81) |
+| tỉ lệ chuyển đổi | 41,8% |
+| nhãn vàng có trong ứng viên mà chọn sai | **32 cửa sổ** |
+| trễ trung vị | 63s |
+
+Khâu truy xuất không bị sửa nên trần 67,9% giữ nguyên; mọi cải thiện phải đến
+từ tỉ lệ chuyển đổi trên 32 cửa sổ đó. Dự đoán trước khi chạy, ghi lại để
+không tự chỉnh về sau: nếu cơ chế đúng thì micro tăng; nếu phần `Phat hien`
+của ATT&CK quá khái quát ở nhiều Technique thì có thể không tăng, và đó cũng là
+một kết quả phải báo cáo.
+
+### Đo khả năng thành công TRƯỚC khi chạy, và một tự sửa
+
+Trước khi tiêu 1,5 giờ cho một lượt chạy, đo thẳng xem cơ chế có cửa hay không,
+không cần gọi LLM: trên 32 cửa sổ dev thuộc nhóm "lỗi khâu sinh", lấy Event ID
+mà phần `Phat hien` của mỗi ứng viên nêu ra, đối chiếu với Event ID thật trong
+log, rồi xem nhãn vàng có nổi lên không.
+
+| | số cửa sổ |
+| --- | ---: |
+| có tín hiệu Event ID, và tín hiệu **phân biệt được** giữa các ứng viên | 22/32 (69%) |
+| nhãn vàng có Event ID trùng log | 12/32 (38%) |
+| nhãn vàng lên hạng 1 nếu xếp theo Event ID | 6/32 (19%) |
+| nhãn vàng lên hạng ≤ 3 | 12/32 (38%) |
+
+Mặt rủi ro, đo trên 23 cửa sổ hiện **đang đúng**:
+
+| | số cửa sổ |
+| --- | ---: |
+| nhãn vàng vẫn có Event ID trùng log, ≥ mọi đối thủ | 10/23 (an toàn) |
+| nhãn vàng không trùng, hoặc có ứng viên **sai** trùng mạnh hơn | 13/23 (có thể lật) |
+
+Năm cửa sổ trong nhóm rủi ro có một ứng viên sai trùng Event ID mạnh hơn hẳn
+nhãn vàng: `evtx-0078` (0 so với 1), `evtx-0102` (1 so với 2), `evtx-0114`
+(0 so với 1), `evtx-0151` (0 so với 2), `evtx-0189` (0 so với 3).
+
+**Kết luận từ hai bảng trên: phương án `B20PH` — chỉ lấy phần `Phat hien`, giữ
+nguyên 300 ký tự — bị loại.** Nó đánh cược: được 12 cửa sổ, nhưng đặt 13 cửa sổ
+đang đúng vào chỗ mất thông tin. Tổng không đoán được.
+
+Đồng thời phải tự sửa một chỗ đã viết sai ở trên: phần tiền tố thừa có **trung
+vị 95 ký tự**, không phải ~200. T1098 với 10 nền tảng là một trong 5/706 trường
+hợp tệ nhất, và kết luận "300 ký tự chỉ còn ~95 ký tự nội dung" là suy rộng từ
+một ví dụ. Số đúng: nội dung `Mo ta` mô hình đọc được có trung vị **205** ký tự.
+
+### Phương án được chọn: `B20CH` — giữ cả hai, nâng hạn mức
+
+Hai phép đo nữa cho thấy không cần phải chọn giữa `Mo ta` và `Phat hien`:
+
+1. Mức cắt 300 **chưa từng được đo**. Docstring của `prompt.dung()` ghi đúng câu
+   "chua biet no anh huong the nao nen phai do, khong doan". Nó là mặc định, không
+   phải kết luận.
+2. Prompt hiện chỉ dùng ~2.155 trong 8.192 token — còn thừa khoảng 6.000 token.
+
+Nên `B20CH` bỏ phần tiền tố trùng lặp, nâng hạn mức lên 550 ký tự, rồi chia cho
+cả hai phần theo tỉ lệ 45/55, bên nào ngắn thì nhường phần dư cho bên kia.
+
+| kiểu | độ dài prompt `evtx-0021` | xấu nhất (log đầy 6.000 ký tự) |
+| --- | ---: | ---: |
+| `mo_ta` (B20 hiện tại) | 2.155 token | — |
+| `ca_hai` 550 (B20CH) | 3.500 token | 4.780 token / num_ctx 8.192 |
+
+Không cửa sổ nào mất thông tin so với B20, và mọi cửa sổ đều được thêm phần
+`Phat hien`. Giá phải trả là độ trễ: prompt dài hơn 62%, mà trên CPU thì khâu
+nạp prompt chiếm phần lớn thời gian, nên trễ trung vị dự kiến tăng từ 63s lên
+khoảng 85–95s, tức lượt chạy dev khoảng 2 giờ thay vì 1,5 giờ.
+
+`B20CH` đổi **ba** thứ cùng lúc so với B20: bỏ tiền tố, nâng hạn mức, thêm phần
+`Phat hien`. Nếu nó thắng thì **không** kết luận được thứ nào gây ra, và báo cáo
+phải ghi đúng như vậy. `configs/B20PH.yaml` giữ lại để tách riêng nếu còn thời
+gian — nhưng đó là lượt chạy thứ ba, chỉ làm khi báo cáo đã xong.
+
+### Dự kiến, ghi trước để sau không tự chỉnh
+
+Tín hiệu Event ID có ở 12/32 cửa sổ sai. Phép đo này chỉ đếm Event ID, trong khi
+phần `Phat hien` còn chứa tên tiến trình, đường dẫn tệp và mẫu câu lệnh
+(`usermod`, `/etc/passwd`, `dscl . -create`), nên 12/32 là **giới hạn dưới** của
+tín hiệu, còn 13/23 là **giới hạn trên** của rủi ro. Bất đối xứng này nghiêng về
+phía tăng.
+
+Nếu mô hình chuyển hoá được một nửa trong 12 cửa sổ đó thì dev micro tăng khoảng
+7 điểm, từ 28,4% lên khoảng 36%. Nhưng ngưỡng của đề tài là **25,3% macro trên
+test**, mà B′-20 đang ở 18,25% macro; micro tăng không chuyển một đổi một sang
+macro. Nên phép sửa này **có thể thu hẹp khoảng cách nhưng khó vượt ngưỡng**, và
+điều đó không phải lý do để bỏ nó — chỉ là lý do để không hứa trước.
+
+### Sự cố vận hành 13/11/2026 — thử máy 2 cửa sổ chặn mất lượt chạy đầy đủ
+
+`schema.ghi()` cố tình từ chối ghi đè (`FileExistsError`, "khong ghi de ket qua
+cu") — đúng về mặt an toàn dữ liệu. Nhưng `run_id` chỉ gồm ngày, tên cấu hình,
+bộ dữ liệu, split và seed, nên lượt **thử máy** `--limit 2` và lượt **đầy đủ**
+81 cửa sổ trong cùng một ngày sinh ra y hệt một `run_id`.
+
+Hệ quả: lượt đầy đủ chạy trọn 2 giờ rồi mới chết ở bước ghi file cuối. Checkpoint
+`.dang-chay.json` vẫn còn nên không mất dữ liệu, nhưng mất 2 giờ chờ.
+
+Phát hiện lúc lượt chạy mới bắt đầu vài phút, xử lý bằng cách chuyển hai file thử
+máy sang `results/thu-may/` — thư mục con nên không khớp glob `results/*.json`
+của các script phân tích.
+
+Bài học ghi lại cho lần sau: **thử máy bằng `--limit` phải đổi seed**, ví dụ
+`--seed 99`, để không chiếm tên file của lượt thật. Quy ước `--seed 99` cho thử
+máy đã có từ 11/11 (`20261111-A-evtx-dev-s99`, `20261111-C0-evtx-dev-s99`) nhưng
+lần này không áp dụng. Đây là lần thứ hai một lượt chạy dài bị mất vì lý do ngoài
+mô hình, sau vụ Windows tự cập nhật ngày 12/11.
+
+## 14/11/2026 — Kết quả: `B20CH` KHÔNG cải thiện. Giả thuyết bị bác bỏ trên dev
+
+Lượt chạy `20261113-B20CH-evtx-dev-s1`, 81 cửa sổ, 0 lỗi.
+
+| | B20 | B20CH |
+| --- | ---: | ---: |
+| micro mức cha | **28,4%** (19,7–39,0) | **23,5%** (15,6–33,8) |
+| macro mức cha | 20,3% | 21,1% |
+| trần truy xuất | 67,9% (55/81) | 67,9% (55/81) |
+| tỉ lệ chuyển đổi | 41,8% | **34,5%** |
+| số Technique mỗi lượt | 1,07 | 1,02 |
+| đoán phổ biến nhất chiếm | 19,8% | 13,6% |
+| trễ trung vị | 63s | **106s** |
+
+McNemar ghép cặp trên 81 cửa sổ: **được 2, mất 6, p = 0,2891** — không có ý
+nghĩa thống kê. Phát biểu đúng là: **không có bằng chứng cải thiện**, và cũng
+không đủ bằng chứng kết luận nó tệ hơn một cách chắc chắn; dữ liệu không phân
+biệt được. Nhưng điểm ước lượng đi xuống, và cái giá độ trễ thì chắc chắn: +68%.
+
+| cửa sổ MẤT | vàng | B20 | B20CH | hạng vàng |
+| --- | --- | --- | --- | ---: |
+| evtx-0034 | T1098 | T1098 ✓ | T1134.005 | 10 |
+| evtx-0062 | T1197 | T1197 ✓ | T1204.002 | 1 |
+| evtx-0078 | T1543.003 | T1543 ✓ | T1134.004 | 10 |
+| evtx-0145 | T1685 | T1685.001 ✓ | `[]` (rỗng) | — |
+| evtx-0157 | T1685.001 | T1685.005 ✓ | T1069.003 | — |
+| evtx-0189 | T1003 | T1003.001 + T1059.001 ✓ | T1059.001 | — |
+
+| cửa sổ ĐƯỢC | vàng | B20 | B20CH | hạng vàng |
+| --- | --- | --- | --- | ---: |
+| evtx-0135 | T1207 | T1685.001 | T1207 ✓ | 1 |
+| evtx-0239 | T1135 | T1021.002 | T1135 ✓ | 3 |
+
+### Đã kiểm tra khả năng lỗi đo trước khi nhận là phát hiện
+
+Theo nguyên tắc đã ghi ngày 12/11 — "một kết quả âm bất thường phải bị nghi là
+lỗi đo trước khi được nhận là phát hiện" — bốn chỗ đã kiểm:
+
+1. Danh sách ứng viên **khác nhau 0/81 cửa sổ** — khâu truy xuất đúng là không
+   bị sửa, và trần 67,9% giữ nguyên tuyệt đối ở cả hai lượt.
+2. 0 lỗi, 0 mã ATT&CK không dùng được ở cả hai lượt.
+3. Ghép cặp đủ 81 cửa sổ, cùng thứ tự.
+4. Có cơ chế giải thích được: **số Technique mỗi lượt giảm 1,07 → 1,02**. Phần
+   `Phat hien` làm mô hình quyết đoán hơn, trả lời hẹp hơn — `evtx-0145` còn trả
+   về rỗng, `evtx-0189` bỏ mất mã đúng trong hai mã nó từng nêu. Với chỉ số
+   micro tính "nhãn vàng có nằm trong tập dự đoán hay không", trả lời hẹp hơn
+   thì cơ học là ít trúng hơn.
+
+Kết quả vì vậy nhất quán nội tại, không phải lỗi đo.
+
+### Phép đo trước khi chạy đã dự báo đúng
+
+Dự báo ghi trước: 13/23 cửa sổ đang đúng "có thể lật". Thực tế mất 6, trong đó
+**5 nằm trong nhóm đã cảnh báo** (`evtx-0062`, `evtx-0078`, `evtx-0145`,
+`evtx-0157`, `evtx-0189`), chỉ `evtx-0034` ngoài dự báo. Mặt tăng thì dự báo
+"12/32 cửa sổ có tín hiệu Event ID" chỉ thành 2 cửa sổ thật.
+
+Tức là phép đo rẻ 30 giây bằng đối chiếu Event ID **ước lượng rủi ro khá đúng
+nhưng ước lượng lợi ích quá lạc quan**. Bài học cho phần sau: tín hiệu tồn tại
+trong văn bản không có nghĩa mô hình 7B dùng được tín hiệu đó.
+
+### Quyết định
+
+- `B′-20` **vẫn là hệ thống được báo cáo chính thức**. Không có gì phải sửa lại.
+- `B20CH` **không** được chạy trên tập test. Nó thua trên dev, nên theo đúng quy
+  tắc tự áp ngày 13/11 thì nó dừng ở đây.
+- `B20PH` (chỉ phần `Phat hien`, hạn mức 300) cũng **không** chạy. Nó là phương
+  án hẹp hơn của cùng một giả thuyết vừa bị bác bỏ, và nó còn lấy mất phần
+  `Mo ta` của 13 cửa sổ đang đúng.
+- Mã của cả ba kiểu (`mo_ta`, `phat_hien`, `ca_hai`) **giữ lại** trong
+  `prompt.py`, vì đường mặc định `mo_ta` đã được chứng minh giống hệt từng byte
+  nên không có rủi ro, và vì hai cấu hình kia là bằng chứng của phép thử này.
+
+### Phát hiện này nói gì cho báo cáo
+
+Câu hỏi "khâu sinh mất 33% — có sửa được bằng cách cho mô hình đọc phần hướng
+dẫn phát hiện không?" nay **đã có câu trả lời bằng số liệu, và câu trả lời là
+không**. Đó là câu hỏi thứ tư được trả lời âm, cùng với vector, bộ lọc Tactic và
+Cross-encoder.
+
+Điểm đáng nói hơn: phần `Phat hien` của ATT&CK **có** chứa đúng tín hiệu phân
+biệt — T1098 ra `EventCode=4738, 4728, 4670`, T1136 ra `EventCode=4720` — nhưng
+`qwen2.5:7b` không chuyển được tín hiệu đó thành câu trả lời đúng. Giới hạn vì
+vậy không nằm ở kho tri thức mà nằm ở khâu suy luận. Đây là một kết luận cụ thể
+hơn hẳn "mô hình nhỏ thì yếu", và nó chỉ ra hướng cho người làm tiếp: mô hình
+lớn hơn, hoặc một bước suy luận có cấu trúc, chứ không phải thêm văn bản vào
+prompt.
+
+## 15/11/2026 — Phép đo phụ: `qwen2.5:14b`. Nghẽn CÓ một phần ở năng lực mô hình
+
+Lượt `20261114-B20L-evtx-dev-s1`, 81 cửa sổ, 0 lỗi, `num_ctx` 6144. Chỉ khác
+`B20` ở tên mô hình và `num_ctx` (đã chứng minh `num_ctx` trung tính: prompt dài
+nhất 3.566 token, không cửa sổ nào bị cắt).
+
+| | 7b (B′-20) | 14b (B′-20-14b) |
+| --- | ---: | ---: |
+| micro mức cha | 28,4% (19,7–39,0) | **34,6%** (25,1–45,4) |
+| macro mức cha | 20,3% | **27,1%** |
+| micro mức **mã chính xác** | 7,4% (3,4–15,2) | **18,5%** (11,6–28,3) |
+| macro mức mã chính xác | 6,4% | **15,0%** |
+| trần truy xuất | 67,9% (55/81) | 67,9% (55/81) |
+| **tỉ lệ chuyển đổi** | 41,8% | **50,9%** |
+| đoán phổ biến nhất chiếm | 19,8% | 8,6% |
+| trễ trung vị | 63s | 117s (1,86×) |
+
+### McNemar ghép cặp — hai mức cho hai câu trả lời khác nhau
+
+| mức | 14b được | 14b mất | p |
+| --- | ---: | ---: | ---: |
+| Technique cha | 10 | 5 | 0,302 — **chưa có ý nghĩa** |
+| **mã chính xác** | **9** | **0** | **0,0039 — có ý nghĩa** |
+
+Đây là điểm cốt lõi. Ở mức cha, điểm ước lượng tăng 6,2 điểm nhưng n=81 không đủ
+để khẳng định. Ở mức mã chính xác thì **9 cửa sổ được, 0 cửa sổ mất** — không một
+cửa sổ nào tệ đi. Đó đúng là năng lực phân biệt sub-technique, tức khâu suy luận
+tinh, và nó cải thiện dứt khoát khi tăng kích thước mô hình.
+
+### Nhóm then chốt: 32 cửa sổ có nhãn vàng trong ứng viên mà 7b chọn sai
+
+**14b cứu được 10/32 = 31,2%.** Mẫu điển hình là 14b chọn đúng sub-technique của
+đúng Technique cha, chỗ 7b chọn lạc hẳn sang nhánh khác:
+
+| cửa sổ | vàng | 7b | 14b | hạng vàng |
+| --- | --- | --- | --- | ---: |
+| evtx-0032 | T1098 | T1134.005 | **T1098.007** | 1 |
+| evtx-0069 | T1505.001 | T1546.003 | **T1505.001** | 1 |
+| evtx-0080 | T1543.003 | T1134.004 | **T1543.003** | 2 |
+| evtx-0120 | T1027 | T1134.004 | **T1027.010** | 6 |
+| evtx-0163 | T1685.001 | `[]` (rỗng) | **T1685.001** | 2 |
+| evtx-0188 | T1003 | T1685.005 | **T1003.003** | 4 |
+
+Năm cửa sổ 14b làm mất ở mức cha, phần lớn do trả lời **hẹp hơn** chứ không phải
+sai hẳn: `evtx-0189` 7b nêu hai mã trong đó có mã đúng, 14b chỉ nêu một và bỏ mất
+mã đúng; `evtx-0124` 14b trả về rỗng. Chỉ `evtx-0202` (vàng T1110 ở hạng 1, 14b
+trả T1003.006) là lỗi suy luận thật.
+
+### Kết luận, và giới hạn của kết luận
+
+Câu "giới hạn nằm ở khâu suy luận, không nằm ở kho tri thức" nay **đã được kiểm
+chứng một phần**, với ba mảnh bằng chứng độc lập chỉ cùng một hướng:
+
+1. Trần truy xuất **không đổi tuyệt đối** (67,9%, ứng viên khác nhau 0/81), nên
+   mọi thay đổi đều nằm ở khâu sinh.
+2. Tỉ lệ chuyển đổi tăng 41,8% → 50,9%.
+3. Ở mức mã chính xác: 9 được, 0 mất, p = 0,0039.
+
+Nhưng phải nói rõ phần kết luận KHÔNG đúng: **năng lực mô hình không phải toàn
+bộ câu chuyện.** Ngay cả 14b thì tỉ lệ chuyển đổi mới là 50,9% — gần một nửa số
+cửa sổ đã truy xuất đúng vẫn bị trả lời sai. Và trần 67,9% thì không mô hình nào
+chạm tới được, vì đó là giới hạn của khâu truy xuất.
+
+Giới hạn của chính phép đo này, ghi để không bị hỏi ngược: **một lượt, một seed,
+n=81, trên tập dev**, và ở mức cha thì p = 0,302 chưa đạt. Không được phát biểu
+"14b tốt hơn ở mức Technique cha" như một kết luận thống kê.
+
+### `B′-20` với 7b vẫn là hệ thống chính thức
+
+Dù 14b có macro dev 27,1%, cao hơn ngưỡng 25,3%, **điều đó không có nghĩa là đã
+đạt ngưỡng**. Ngưỡng được đăng ký cho hệ thống đã đăng ký. Đổi mô hình sau khi đã
+xem kết quả dev là đúng thứ mà kỷ luật cổng ngăn, và lấy nó làm con số chính sẽ
+phá hỏng chính cái xương sống phương pháp của đồ án. Thêm hai lý do thực tế: ba
+lượt test với 14b là ~18 giờ, và muốn so RAG công bằng thì phải chạy lại cả cấu
+hình A với 14b, thành ~36 giờ.
+
+`B20L` vì vậy ở nguyên vị trí **phép đo phụ cho chương thảo luận**, và chương đó
+nay có một khuyến nghị cụ thể cho người làm tiếp thay vì một phỏng đoán: tăng
+năng lực mô hình cải thiện khâu sinh một cách đo được, nhưng khâu truy xuất mới
+là trần, và đó là chỗ đáng đầu tư trước.
+
+## 19/11/2026 — Trọng số theo trường: âm. Và một lỗi định nghĩa trong chính báo cáo
+
+### Phép thử trọng số: không cải thiện
+
+Giả thuyết: đoạn tri thức hiện là một túi từ phẳng, nên hơn 1.000 ký tự văn xuôi
+khái quát của ATT&CK đang pha loãng 400–1.500 ký tự từ vựng log nằm trong phần
+`Phat hien`. Thêm nữa, dòng `Nen tang` liệt kê gần như y hệt nhau giữa các
+Technique và chứa đúng từ `windows` — một trong bốn từ hút truy vấn đã ghi nhận.
+
+Phép đo không gọi LLM nên chạy hết vài giây. Tám biến thể, tập dev n=81,
+`src/measure/trong_so.py`:
+
+| biến thể | hit@8 thô | hit@20 thô | McNemar hit@20 so với G0 |
+| --- | ---: | ---: | --- |
+| G0 nguyên trạng | 53,1% | 67,9% | — |
+| G1 Phát hiện ×2 | 54,3% | **70,4%** | hơn 3 / kém 1, p = 0,6250 |
+| G2 Phát hiện ×3 | 53,1% | 67,9% | hơn 3 / kém 3, p = 1,0000 |
+| G3 cắt Mô tả còn 400 | 46,9% | 66,7% | hơn 9 / kém 10, p = 1,0000 |
+| G4 bỏ hẳn Mô tả | 48,1% | 66,7% | hơn 7 / kém 8, p = 1,0000 |
+| G5 bỏ dòng Nền tảng | 48,1% | 69,1% | hơn 3 / kém 2, p = 1,0000 |
+| G6 bỏ Nền tảng + PH×2 | 49,4% | 66,7% | hơn 2 / kém 3, p = 1,0000 |
+| G7 bỏ Nền tảng, cắt Mô tả, PH×2 | 38,3% | 60,5% | hơn 6 / kém 12, p = 0,2379 |
+
+**Không biến thể nào cải thiện có ý nghĩa.** G1 tốt nhất với +2,5 điểm hit@20,
+nhưng hơn 3 kém 1 thì p = 0,625, là nhiễu. Mọi biến thể **bỏ bớt** nội dung đều
+làm xấu đi, kể cả bỏ dòng `Nen tang` vốn bị nghi là nhiễu thuần.
+
+Đây là hướng cải thiện thứ năm được đo và là kết quả âm thứ năm, sau nhúng
+vector, lọc Tactic, Cross-encoder và nhồi phần phát hiện vào prompt.
+
+### Lỗi định nghĩa: hit@k đang đo một đại lượng mà prompt không nhận
+
+Mốc G0 của phép thử trên ra 53,1% hit@8, trong khi sổ tay và báo cáo ghi 56,8%
+cho cùng cấu hình. Theo nguyên tắc đã ghi ngày 12/11, nghi lỗi đo trước, và truy
+ra được nguyên nhân thật.
+
+`src/measure/retrieval.py`, hàm `chay_bm25`, **gộp trùng Technique cha trước khi
+cắt top-k**:
+
+```
+cha = []
+for m in thu:
+    c = m.split(".")[0]
+    if c not in cha: cha.append(c)
+hit["cha"][k] += r["technique_parent"] in cha[:k]
+```
+
+Nghĩa là "hit@20 ở mức Technique cha" được hiểu là *nhãn đúng nằm trong 20
+Technique cha **phân biệt** đầu tiên*, mà để có 20 cha phân biệt thì phải quét
+sâu hơn 20 ứng viên rất nhiều. Trong khi đó prompt nhận **20 ứng viên thô**, kể
+cả khi nhiều ứng viên cùng một Technique cha.
+
+Đo tách hai yếu tố trên cùng tập dev:
+
+| cách tính hit@k mức Technique cha | k=8 | k=20 |
+| --- | ---: | ---: |
+| danh sách ứng viên **thô** — thứ prompt thật sự nhận | **53,1%** | **67,9%** |
+| danh sách Technique cha **đã gộp trùng** — thứ đang báo cáo | 56,8% | 79,0% |
+
+Hàm truy vấn **không** gây lệch gì: `chuan_hoa` chỉ là vỏ bọc của `doc_su_kien`
+cộng `tom_tat`, và hai cách cho số liệu trùng khít. Toàn bộ chênh lệch đến từ
+việc gộp trùng.
+
+**Con số 67,9% là đúng.** Nó khớp chính xác trần truy xuất tính độc lập từ file
+kết quả chạy thật của B20 trên dev. Còn 79,0% đang đo một đại lượng mà pipeline
+không bao giờ gặp.
+
+### Hệ quả, và phần nào KHÔNG bị ảnh hưởng
+
+Không bị ảnh hưởng: mọi **so sánh tương đối** ở khâu truy xuất — vector so với
+BM25, quét n_tactics, Cross-encoder, bốn biến thể truy vấn. Tất cả đều đo trên
+cùng một cơ sở gộp trùng, nên hướng và mức ý nghĩa của chúng giữ nguyên. Cũng
+không ảnh hưởng Chương 4: phép phân rã lỗi ở Mục 4.4 tính từ file kết quả chạy
+thật, nên trần 62,2% trên test và 67,9% trên dev vốn đã đúng.
+
+Bị ảnh hưởng: những chỗ gọi hit@k là **trần của khâu sinh**. Phát biểu đó chỉ
+đúng với bản thô. Cụ thể trong Chương 3 bản đang viết: Mục 3.8.1 và 3.8.3 ghi
+"56,8% hit@8 và 75,3% hit@20" kèm câu "hit@k là trần của khâu sinh" — số đúng
+phải là 53,1% và 67,9%.
+
+Đây cũng là một mâu thuẫn nội tại mà hội đồng bắt được: báo cáo nói hit@20 là
+79,0% ở Chương 3 nhưng trần truy xuất là 67,9% ở Chương 4. Hai con số đó không
+thể cùng đúng nếu không nói rõ chúng đo hai đại lượng khác nhau.
+
+Đã sửa Chương 3 và giữ cả hai định nghĩa, có nhãn rõ ràng cho từng cái.
+
+## 19/11/2026 (tiếp) — Kênh Event ID: kết quả DƯƠNG đầu tiên ở khâu truy xuất
+
+### Vấn đề cần khắc phục
+
+Mục 4.9.2 ghi dạng lỗi truy xuất điển hình: log nói `EventID 4688, 4778, 5142`,
+đoạn tri thức nói "Remote Services", không có một từ nào trùng nên BM25 bất lực.
+Phép thử trọng số buổi sáng không thể bắc cầu này, vì nó chỉ đổi trọng số **trong
+cùng một túi từ**.
+
+Nhưng kho tri thức **có** Event ID: 471 trong 706 Technique có Event ID nằm trong
+phần `Phat hien`. Vấn đề là BM25 trộn chúng vào hàng nghìn từ văn xuôi nên tín
+hiệu bị chìm. Hướng khắc phục: tách Event ID thành **một kênh đối sánh riêng**,
+rồi hợp nhất điểm với BM25. `src/measure/kenh_id.py`.
+
+### Bản đầu: âm, và âm theo liều
+
+Kênh dùng mọi Event ID, đánh trọng số IDF:
+
+| alpha | hit@8 | hit@20 | McNemar hit@20 |
+| ---: | ---: | ---: | --- |
+| 0 | 53,1% | 67,9% | — |
+| 0,25 | 53,1% | 69,1% | hơn 3 / kém 2, p = 1,0000 |
+| 0,5 | 50,6% | 63,0% | hơn 4 / kém 8, p = 0,3877 |
+| 1,0 | 46,9% | 60,5% | hơn 4 / kém 10, p = 0,1796 |
+| 2,0 | 46,9% | 58,0% | hơn 4 / kém 12, p = 0,0768 |
+
+Càng tăng trọng số kênh càng hại, đơn điệu — cùng hình dạng quan hệ liều lượng
+đã thấy ở Cross-encoder. Nguyên nhân nhìn ra được từ phân bố: ID Sysmon `1` có
+mặt ở 269 Technique, `4688` ở 106. Khớp vào những ID đó thì kênh kéo lên cả một
+lớp Technique thực thi tiến trình, đẩy đáp án đúng xuống. IDF mềm không đủ chặn.
+
+### Bản sửa: chỉ giữ Event ID hiếm
+
+Thay IDF mềm bằng ngưỡng cứng — chỉ đối sánh những Event ID có mặt ở không quá
+`df` Technique. Kết quả trên dev là một **cao nguyên ổn định**, không phải một
+điểm may: không đổi khi alpha chạy 0,3–1,0 và df chạy 10–15, và trong 12 cấu hình
+thì 8 cấu hình không mất cửa sổ nào.
+
+| biến thể | hit@8 | hit@20 |
+| --- | --- | --- |
+| mốc, chỉ BM25 | 53,1% | 67,9% |
+| df≤10, alpha=0,30 | **58,0%** (hơn 4 / kém 0, p = 0,125) | **70,4%** (hơn 2 / kém 0, p = 0,500) |
+
+Với 4 cặp bất đồng cùng chiều, kiểm định nhị thức chính xác không thể cho p nhỏ
+hơn 0,125. n=81 không đủ lực, không phải hiệu ứng không tồn tại.
+
+### Một lần duy nhất trên tập test, tham số chốt từ dev
+
+Phép đo truy xuất không gọi LLM, và tập test có n=185 nên đủ lực. Tham số
+`df<=10, alpha=0,30` chốt từ dev trước khi chạy.
+
+| | chỉ BM25 | có kênh Event ID | McNemar |
+| --- | ---: | ---: | --- |
+| hit@8 | 44,9% (83/185) | **50,8%** (94/185) | hơn 13 / kém 2, **p = 0,00739** |
+| hit@20 | 62,2% (115/185) | 63,8% (118/185) | hơn 4 / kém 1, p = 0,375 |
+
+Một phép kiểm tra tính nhất quán quan trọng: mốc hit@20 ra đúng **62,2%
+(115/185)**, trùng khít trần truy xuất tính độc lập từ file kết quả chạy thật ở
+Mục 4.4. Khung đo này tái lập đúng con số chính thức.
+
+### Đọc kết quả cho đúng
+
+**Ở k=8 đây là cải thiện thật, có ý nghĩa thống kê** (p = 0,0074). Đó là kết quả
+dương đầu tiên ở khâu truy xuất sau vector, lọc Tactic, Cross-encoder và trọng số
+theo trường — bốn kết quả âm.
+
+**Nhưng hệ thống dùng 20 ứng viên, và ở k=20 thì mức tăng chỉ 1,6 điểm, p = 0,375.**
+Giải thích: kênh này sắp xếp lại phần đầu danh sách, mà phần lớn thứ nó đẩy lên
+thì vốn đã nằm trong 20. Nên với cấu hình đang triển khai, lợi ích gần như không
+có: 1,6 điểm trần nhân tỉ lệ chuyển đổi 47,0% là khoảng 0,8 điểm độ chính xác
+đầu-cuối.
+
+### Quyết định: KHÔNG đưa vào hệ thống, nhưng CÓ báo cáo
+
+Không đưa vào vì ba lý do: lợi ích đầu-cuối ước tính 0,8 điểm, không đổi được kết
+luận về ngưỡng; xác nhận nó cần một lượt LLM 2 giờ; và nó là cấu hình hậu nghiệm,
+nghĩ ra sau khi đã mở Cổng 2.
+
+Có báo cáo vì nó trả lời được một câu hỏi mà Mục 4.9.2 mới chỉ nêu ra: khoảng
+cách từ vựng giữa Event ID và văn xuôi ATT&CK là **khắc phục được**, và cách khắc
+phục là tách thành kênh đối sánh riêng có lọc độ hiếm — chứ không phải đánh lại
+trọng số trong cùng một túi từ, cách đó đã đo và không ăn thua.
+
+### Phụ lục cùng ngày — ca `evtx-0008` và giới hạn của mọi cách đối sánh từ vựng
+
+Một cửa sổ thử trong lúc demo cho thấy rõ bản chất vấn đề. `evtx-0008`, nhãn
+T1053.005 Scheduled Task, log có đúng một dòng quyết định:
+`NewProcessName=C:\Windows\System32\at.exe`. Với người đọc thì `at.exe` là
+lệnh tạo tác vụ định kỳ của Windows, bằng chứng nằm ngay đó. Nhãn đúng xếp
+**hạng 167 trong 706**.
+
+Hai nguyên nhân, và nguyên nhân thứ hai mới là nguyên nhân thật.
+
+**Một, bộ tách từ phá hỏng tên tệp.** `RE_TOKEN = [a-z0-9]{2,}` tách
+`C:\Windows\System32\at.exe` thành `['windows','system32','at','exe']`. Token
+phân biệt nhất của cả cửa sổ biến thành `at` và `exe`, hai từ vô dụng. Các token
+chung giữa truy vấn và đoạn tri thức, xếp theo IDF giảm dần, là
+`['13','at','exe','security','windows','nguon']` — không token nào mang thông tin.
+
+Đo mức đáng giá của việc sửa: 40/81 cửa sổ dev có tên tệp thực thi trong log,
+nhưng chỉ 2 trong 26 cửa sổ trượt có cầu nối tên tệp mà BM25 không bắt được.
+Trần nếu sửa: hit@20 từ 67,9% lên tối đa **70,4%**, tức khoảng +1,2 điểm đầu-cuối.
+
+**Hai, ATT&CK và log gọi tên hai công cụ khác nhau cho cùng một kỹ thuật.** Đoạn
+T1053.005 **không chứa** `at.exe`; nó chứa `schtasks`. Nên kể cả khi giữ nguyên
+token `at.exe` thì vẫn không khớp được. Đây không phải lỗi cài đặt mà là khoảng
+cách khái niệm giữa hai cách mô tả.
+
+Đó chính là chỗ mà đối sánh từ vựng hết khả năng, và cũng là chỗ mà nhúng vector
+lẽ ra phải giải quyết. Nhưng mục 5.x đã đo: trên bộ dữ liệu này
+`nomic-embed-text` cho 22–27% so với 56,8% của BM25, p = 0,00004. Nghĩa là cả hai
+họ phương pháp đều không bắc được cầu này — một bên vì không có từ chung, một bên
+vì mô hình nhúng không hiểu được log thô.
+
+**Tổng kết sáu hướng đã đo:** nhúng vector (âm), lọc Tactic (âm), Cross-encoder
+(âm), nhồi phần phát hiện vào prompt (âm), trọng số theo trường (âm), kênh Event
+ID (dương ở k=8 với p = 0,0074 nhưng chỉ +1,6 điểm ở k=20). Cộng thêm sửa bộ tách
+từ thì được khoảng +1,2 điểm nữa. Cộng tất cả lại vẫn không đổi được kết luận về
+ngưỡng 25,3% macro.
+
+Kết luận cho chương hướng phát triển: cải thiện tiếp **không** nằm ở tinh chỉnh
+đối sánh từ vựng, mà nằm ở một biểu diễn trung gian giữa log và ATT&CK — ví dụ
+ánh xạ Event ID và tên tiến trình sang khái niệm hành vi trước khi truy xuất.
+
+### Bổ sung 19/11 — độ chính xác ở mức Tactic, và nó đổi câu trả lời về ứng dụng
+
+Technique là mức chấm chính, nhưng mức Tactic chưa từng được đo trên kết quả
+chính thức. Đo bổ sung vì nó quyết định hệ thống dùng được vào việc gì.
+
+| | mức Technique cha | mức Tactic |
+| --- | ---: | ---: |
+| A — không truy xuất | 2,16% | 15,68% |
+| B′-20 | 29,19% | **43,24%** (KTC 95%: 36,3–50,4) |
+
+McNemar ở mức Tactic: B′-20 đúng thêm 67 cửa sổ, sai thêm 16, **p = 1,39 × 10⁻⁸**.
+
+Con số quan trọng hơn cho mục đích ứng dụng: **Tactic đúng có mặt trong 20 ứng
+viên ở 170/185 cửa sổ, tức 91,9%**, trong khi Technique cha đúng chỉ 62,2%.
+
+Khoảng cách 91,9% so với 62,2% nói rằng khâu truy xuất **định vị đúng vùng hành
+vi gần như luôn luôn**, nhưng không phân biệt được Technique cụ thể trong vùng
+đó. `evtx-0005` minh hoạ đúng hiện tượng: nhãn đúng T1047 Windows Management
+Instrumentation ở hạng 26, còn T1546.003 Windows Management Instrumentation Event
+Subscription — cùng nhóm WMI, khác Technique — ở hạng 5.
+
+Hệ quả cho báo cáo: sản phẩm dùng được của hệ thống không phải câu trả lời đơn
+lẻ mà là **danh sách ứng viên có kèm bằng chứng**. Đã thêm Mục 4.11 và Mục 5.5
+"Khả năng ứng dụng ở thời điểm hiện tại" vào báo cáo; mục 5.5 cũ đổi thành 5.6.
+
+### `evtx-0006` — ca lệch nhãn thứ ba, và là ca chứng minh được
+
+Một cửa sổ thử trong lúc demo. Nhãn T1047 Windows Management Instrumentation,
+**1023 sự kiện**. Chuỗi `wmi`, `wbem`, `wmic`, `win32_` xuất hiện **0 lần** trong
+toàn bộ 1023 sự kiện.
+
+Nội dung thật: 960 sự kiện 5145 truy cập chia sẻ (781 lần tới
+`\\*\C$\Windows\assembly\NativeImages_...`), 4 sự kiện 4688 tạo `cmd.exe` và
+`conhost.exe`, 1 sự kiện 1102 xóa nhật ký kiểm toán, và 9 sự kiện truy cập
+`\\*\ADMIN$\__1619090610.0007844` — tên tệp dạng `__<dấu thời gian>` trên ADMIN$
+là dấu vết đặc trưng của công cụ thực thi lệnh từ xa họ Impacket.
+
+Nên hành vi mà nhãn mô tả nhiều khả năng đã xảy ra thật, nhưng lệnh WMI được ghi
+ở kênh `Microsoft-Windows-WMI-Activity/Operational` — **không có trong tệp này**.
+Nhật ký Security trên máy đích chỉ ghi hệ quả.
+
+Hệ thống trả lời T1685.001 và T1685.005. Với sự kiện 1102 có mặt, đó là cách đọc
+**đúng theo nghĩa đen** của bằng chứng được cung cấp.
+
+**Kết luận: đây không phải lỗi khâu truy xuất hay khâu sinh.** Nhãn mô tả cơ chế
+thực thi, hệ thống đọc nội dung quan sát được. Đây là ca thứ ba sau `evtx-0001`
+và `evtx-0002`, và là ca chứng minh được chắc nhất vì từ khóa vắng mặt hoàn toàn
+khỏi dữ liệu thô.
+
+### Mức chặn 60 sự kiện: KHÔNG phải nguyên nhân ở ca này
+
+Cửa sổ có 1023 sự kiện mà `SU_KIEN_TOI_DA = 60` nên prompt chỉ thấy 60. Giả
+thuyết tự nhiên là bằng chứng WMI bị cắt mất. Đã kiểm bằng cách đọc không chặn:
+từ khóa WMI vắng mặt ở **cả 1023** sự kiện, nên mức chặn không giấu đi gì liên
+quan.
+
+Nhưng mức chặn vẫn là một hạn chế đáng ghi vì lý do khác: 960 trong 1023 sự kiện
+là cùng một mã 5145 lặp lại, nên 60 sự kiện lọt vào prompt gần như chỉ là bản sao
+của nhau. Điều này phù hợp với phép đo rằng nhóm cửa sổ trên 60 sự kiện có hit@20
+thấp nhất, 38,9%. Chưa chứng minh được quan hệ nhân quả từ một ca.

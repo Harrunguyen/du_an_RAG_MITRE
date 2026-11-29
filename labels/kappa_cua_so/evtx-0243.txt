@@ -1,0 +1,213 @@
+So su kien: 14
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4688, 4778, 4779
+May: fs01.offsec.lan
+Khoang thoi gian: 2021-05-14 21:01:05.352230+00:00 den 2021-05-14 21:02:35.208431+00:00
+
+[1] 2021-05-14 21:01:05.352230+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000000378
+    NewProcessName=C:\Windows\System32\cmd.exe
+    TokenElevationType=%%1936
+    ProcessId=0x00000000000013e8
+    CommandLine=cmd /k tscon 2 /dest:rdp-tcp#8
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\cmd.exe
+    MandatoryLabel=S-1-16-16384
+[2] 2021-05-14 21:01:05.358894+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000006e8
+    NewProcessName=C:\Windows\System32\tscon.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000378
+    CommandLine=tscon 2 /dest:rdp-tcp#8
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\cmd.exe
+    MandatoryLabel=S-1-16-16384
+[3] 2021-05-14 21:01:05.370029+00:00 EventID=4779 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    AccountName=admmig
+    AccountDomain=OFFSEC
+    LogonID=0x00000000013b5e1e
+    SessionName=RDP-Tcp#8
+    ClientName=JUMP01
+    ClientAddress=10.23.23.9
+[4] 2021-05-14 21:01:05.572712+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000000714
+    NewProcessName=C:\Windows\System32\TSTheme.exe
+    TokenElevationType=%%1938
+    ProcessId=0x000000000000028c
+    CommandLine=C:\Windows\system32\TSTheme.exe -Embedding
+    TargetUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    TargetUserName=admmig
+    TargetDomainName=OFFSEC
+    TargetLogonId=0x00000000013b5e1e
+    ParentProcessName=C:\Windows\System32\svchost.exe
+    MandatoryLabel=S-1-16-8192
+[5] 2021-05-14 21:01:05.744505+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000017a8
+    NewProcessName=C:\Windows\System32\TSTheme.exe
+    TokenElevationType=%%1938
+    ProcessId=0x000000000000028c
+    CommandLine=C:\Windows\system32\TSTheme.exe -Embedding
+    TargetUserSid=S-1-5-21-4230534742-2542757381-3142984815-1180
+    TargetUserName=admmarsid
+    TargetDomainName=OFFSEC
+    TargetLogonId=0x000000000006a423
+    ParentProcessName=C:\Windows\System32\svchost.exe
+    MandatoryLabel=S-1-16-8192
+[6] 2021-05-14 21:01:05.831749+00:00 EventID=4778 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    AccountName=admmarsid
+    AccountDomain=OFFSEC
+    LogonID=0x000000000006a423
+    SessionName=RDP-Tcp#8
+    ClientName=JUMP01
+    ClientAddress=10.23.23.9
+[7] 2021-05-14 21:01:06.203281+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000000c14
+    NewProcessName=C:\Windows\System32\AtBroker.exe
+    TokenElevationType=%%1938
+    ProcessId=0x0000000000000d5c
+    CommandLine=atbroker.exe
+    TargetUserSid=S-1-5-21-4230534742-2542757381-3142984815-1180
+    TargetUserName=admmarsid
+    TargetDomainName=OFFSEC
+    TargetLogonId=0x000000000006a423
+    ParentProcessName=C:\Windows\System32\winlogon.exe
+    MandatoryLabel=S-1-16-8192
+[8] 2021-05-14 21:01:06.206118+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-20
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e4
+    NewProcessId=0x0000000000000438
+    NewProcessName=C:\Windows\System32\rdpclip.exe
+    TokenElevationType=%%1938
+    ProcessId=0x000000000000033c
+    CommandLine=rdpclip
+    TargetUserSid=S-1-5-21-4230534742-2542757381-3142984815-1180
+    TargetUserName=admmarsid
+    TargetDomainName=OFFSEC
+    TargetLogonId=0x000000000006a423
+    ParentProcessName=C:\Windows\System32\svchost.exe
+    MandatoryLabel=S-1-16-8192
+[9] 2021-05-14 21:01:07.051281+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x000000000000110c
+    NewProcessName=C:\Windows\System32\taskhostw.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000430
+    CommandLine=taskhostw.exe
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\svchost.exe
+    MandatoryLabel=S-1-16-16384
+[10] 2021-05-14 21:01:07.150826+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000000460
+    NewProcessName=C:\Windows\System32\dllhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000028c
+    CommandLine=C:\Windows\system32\DllHost.exe /Processid:{133EAC4F-5891-4D04-BADA-D84870380A80}
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\svchost.exe
+    MandatoryLabel=S-1-16-16384
+[11] 2021-05-14 21:01:37.111294+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000001548
+    NewProcessName=C:\Windows\System32\dllhost.exe
+    TokenElevationType=%%1938
+    ProcessId=0x000000000000028c
+    CommandLine=C:\Windows\system32\DllHost.exe /Processid:{AB8902B4-09CA-4BB6-B78D-A8F59079A8D5}
+    TargetUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    TargetUserName=admmig
+    TargetDomainName=OFFSEC
+    TargetLogonId=0x00000000013b5e1e
+    ParentProcessName=C:\Windows\System32\svchost.exe
+    MandatoryLabel=S-1-16-8192
+[12] 2021-05-14 21:02:14.789883+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000005e8
+    NewProcessName=C:\Windows\System32\dllhost.exe
+    TokenElevationType=%%1938
+    ProcessId=0x000000000000028c
+    CommandLine=C:\Windows\system32\DllHost.exe /Processid:{AB8902B4-09CA-4BB6-B78D-A8F59079A8D5}
+    TargetUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    TargetUserName=admmig
+    TargetDomainName=OFFSEC
+    TargetLogonId=0x00000000013b5e1e
+    ParentProcessName=C:\Windows\System32\svchost.exe
+    MandatoryLabel=S-1-16-8192
+[13] 2021-05-14 21:02:35.089520+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000016c4
+    NewProcessName=C:\Windows\System32\taskhostw.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000430
+    CommandLine=taskhostw.exe U
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\svchost.exe
+    MandatoryLabel=S-1-16-16384
+[14] 2021-05-14 21:02:35.208431+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=FS01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000005b8
+    NewProcessName=C:\Windows\System32\dllhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000028c
+    CommandLine=C:\Windows\system32\DllHost.exe /Processid:{E10F6C3A-F1AE-4ADC-AA9D-2FE65525666E}
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\svchost.exe
+    MandatoryLabel=S-1-16-16384

@@ -65,6 +65,39 @@ def kiem_tra(ket_qua):
     return True
 
 
+def duong_dan_do_dang(run_id):
+    return paths.RESULTS / ("%s.dang-chay.json" % run_id)
+
+
+def ghi_do_dang(ket_qua):
+    """Luu diem dung giua chung, de may tat hay tu cap nhat thi khong mat het.
+
+    Them vao ngay 12/11/2026, sau khi Windows tu cap nhat lam mat 2 gio chay.
+    """
+    paths.RESULTS.mkdir(parents=True, exist_ok=True)
+    tam = duong_dan_do_dang(ket_qua["run_id"])
+    tam.write_text(json.dumps(ket_qua, ensure_ascii=False), encoding="utf-8")
+
+
+def doc_do_dang(run_id, config_hash):
+    """Tra ve danh sach du doan da co, neu diem dung khop cau hinh.
+
+    Khong khop config_hash thi BO QUA — tron ket qua cua hai cau hinh khac nhau
+    vao mot file con te hon la chay lai.
+    """
+    tam = duong_dan_do_dang(run_id)
+    if not tam.exists():
+        return []
+    try:
+        d = json.loads(tam.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    if d.get("config_hash") != config_hash:
+        print("  diem dung co nhung config_hash khac — bo qua, chay lai tu dau")
+        return []
+    return d.get("predictions", [])
+
+
 def ghi(ket_qua):
     """Kiem tra roi ghi vao results/<run_id>.json. Tu choi ghi de."""
     kiem_tra(ket_qua)
@@ -73,4 +106,10 @@ def ghi(ket_qua):
     if dich.exists():
         raise FileExistsError("Da co %s. Doi seed hoac xoa tay; khong ghi de ket qua cu." % dich)
     dich.write_text(json.dumps(ket_qua, ensure_ascii=False, indent=2), encoding="utf-8")
+    tam = duong_dan_do_dang(ket_qua["run_id"])
+    if tam.exists():
+        try:
+            tam.unlink()
+        except OSError:
+            pass
     return dich

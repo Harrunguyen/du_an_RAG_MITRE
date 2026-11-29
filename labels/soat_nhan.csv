@@ -1,0 +1,4 @@
+﻿window_id,nhan_vang,he_thong,phan_xu,ket_luan,ly_do,so_phut
+evtx-0004,T1047,T1059.003,1,nhan vang dung,Image la cmd.exe chay execute.bat,3
+evtx-0005,T1047,T1003.001,2,he thong dung hon,nghieng ve lua chon 2,4
+evtx-0006,T1047,T1685.005,ca-hai,ca hai hop ly,ca hai deu hop ly,2

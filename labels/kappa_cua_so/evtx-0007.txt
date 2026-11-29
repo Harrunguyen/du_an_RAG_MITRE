@@ -1,0 +1,62 @@
+So su kien: 4
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4688, 4698
+May: srvdefender01.offsec.lan
+Khoang thoi gian: 2021-04-21 13:30:00.569677+00:00 den 2021-04-21 13:30:03.029421+00:00
+
+[1] 2021-04-21 13:30:00.569677+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000006fc89e
+    NewProcessId=0x00000000000015b4
+    NewProcessName=C:\Windows\System32\schtasks.exe
+    TokenElevationType=%%1937
+    ProcessId=0x00000000000017e8
+    CommandLine="C:\Windows\system32\schtasks.exe" /create /sc minute /mo 1 /tn eviltask /tr C:\tools\shell.cmd /ru SYSTEM
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    MandatoryLabel=S-1-16-12288
+[2] 2021-04-21 13:30:00.589460+00:00 EventID=4698 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000006fc89e
+    TaskName=\eviltask
+    TaskContent=<?xml version="1.0" encoding="UTF-16"?> <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task"> <RegistrationInfo> <Date>2021-04-21T13:30:00</Date> <Author>OFFSEC\admmig</Au...
+[3] 2021-04-21 13:30:03.012768+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x00000000000002ac
+    NewProcessName=C:\Windows\System32\cscript.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000001638
+    CommandLine="C:\Windows\system32\cscript.exe" /nologo "MonitorKnowledgeDiscovery.vbs"
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Program Files\Microsoft Monitoring Agent\Agent\MonitoringHost.exe
+    MandatoryLabel=S-1-16-16384
+[4] 2021-04-21 13:30:03.029421+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=srvdefender01.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=SRVDEFENDER01$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000000003e7
+    NewProcessId=0x0000000000000bc8
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x00000000000002ac
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+    ParentProcessName=C:\Windows\System32\cscript.exe
+    MandatoryLabel=S-1-16-16384

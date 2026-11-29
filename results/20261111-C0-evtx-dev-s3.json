@@ -1,0 +1,182 @@
+{
+  "run_id": "20261111-C0-evtx-dev-s3",
+  "config_hash": "f088f44a072969853fe0eca6a4bdf1e17bf4b27ebd6a86e67f263e6d4792c656",
+  "config": {
+    "name": "C0",
+    "nhan_bao_cao": "C0",
+    "mo_ta": "Phan cap nhung khong xep hang lai",
+    "retrieval": {
+      "mode": "hierarchical",
+      "n_tactics": 2,
+      "probe_depth": 30,
+      "rerank": false,
+      "top_techniques": 8
+    },
+    "triage": false,
+    "model": {
+      "name": "qwen2.5:7b",
+      "temperature": 0,
+      "num_ctx": 8192
+    }
+  },
+  "code_commit": "a03f4ee8ac4d6dd57fd9c5f036badb0f6e3a9dc1",
+  "dataset": "evtx",
+  "split": "dev",
+  "attack_version": "enterprise-attack-20.1",
+  "model": "qwen2.5:7b",
+  "seed": 3,
+  "started_at": "2026-11-11T23:36:41",
+  "finished_at": "2026-11-11T23:43:36",
+  "predictions": [
+    {
+      "window_id": "evtx-0002",
+      "gold": [
+        "T1078"
+      ],
+      "gold_parent": [
+        "T1078"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0003",
+        "TA0004",
+        "TA0001"
+      ],
+      "pred": [
+        "T1547.004"
+      ],
+      "candidates": [
+        "T1556.008",
+        "T1547.004",
+        "T1546.010",
+        "T1685.005",
+        "T1685.001",
+        "T1546.003",
+        "T1547.005",
+        "T1546.011"
+      ],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 63.9,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0003",
+      "gold": [
+        "T1047"
+      ],
+      "gold_parent": [
+        "T1047"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1134.004"
+      ],
+      "candidates": [
+        "T1546.003",
+        "T1134.004",
+        "T1546.008",
+        "T1134.002",
+        "T1685.005",
+        "T1601",
+        "T1556.008",
+        "T1546.011"
+      ],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 48.71,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0007",
+      "gold": [
+        "T1053.005"
+      ],
+      "gold_parent": [
+        "T1053"
+      ],
+      "gold_tactics": [
+        "TA0002",
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1053.005"
+      ],
+      "candidates": [
+        "T1053.005",
+        "T1053",
+        "T1205",
+        "T1546.008",
+        "T1543.003",
+        "T1053.002",
+        "T1685.001",
+        "T1505.003"
+      ],
+      "rank_of_gold": 1,
+      "n_events": 4,
+      "latency_s": 62.36,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0011",
+      "gold": [
+        "T1053.005"
+      ],
+      "gold_parent": [
+        "T1053"
+      ],
+      "gold_tactics": [
+        "TA0002",
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1053"
+      ],
+      "candidates": [
+        "T1205",
+        "T1053",
+        "T1053.005",
+        "T1484.001",
+        "T1053.002",
+        "T1689",
+        "T1685.001",
+        "T1546"
+      ],
+      "rank_of_gold": 3,
+      "n_events": 2,
+      "latency_s": 71.92,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0014",
+      "gold": [
+        "T1059.001"
+      ],
+      "gold_parent": [
+        "T1059"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": null,
+      "candidates": [
+        "T1546.003",
+        "T1543",
+        "T1686.003",
+        "T1688",
+        "T1543.003",
+        "T1546.011",
+        "T1685.001",
+        "T1546.008"
+      ],
+      "rank_of_gold": null,
+      "n_events": 59,
+      "latency_s": 168.09,
+      "error": "khong tach duoc JSON (co thay ma: T1543,T1543.003)"
+    }
+  ]
+}

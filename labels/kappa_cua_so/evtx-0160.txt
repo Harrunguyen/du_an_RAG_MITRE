@@ -1,0 +1,35 @@
+So su kien: 2
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4688
+May: fs02.offsec.lan
+Khoang thoi gian: 2020-07-09 20:09:33.789003+00:00 den 2020-07-09 20:09:33.789003+00:00
+
+[1] 2020-07-09 20:09:33.789003+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1158
+    SubjectUserName=lambda-user
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000020557c5
+    NewProcessId=0x0000000000000978
+    NewProcessName=C:\Windows\System32\auditpol.exe
+    TokenElevationType=%%1936
+    ProcessId=0x00000000000008bc
+    CommandLine="C:\Windows\system32\auditpol.exe" /clear /y
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[2] 2020-07-09 20:09:33.789003+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1158
+    SubjectUserName=lambda-user
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x00000000020557c5
+    NewProcessId=0x00000000000005b4
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000978
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000

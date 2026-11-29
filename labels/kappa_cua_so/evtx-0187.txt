@@ -1,0 +1,40 @@
+So su kien: 3
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4756
+May: rootdc1.offsec.lan
+Khoang thoi gian: 2021-02-02 15:41:44.651459+00:00 den 2021-02-02 15:41:44.664421+00:00
+
+[1] 2021-02-02 15:41:44.651459+00:00 EventID=4756 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    MemberName=CN=admin-hacker,OU=Test-OU,OU=OFFSEC-COMPANY,DC=offsec,DC=lan
+    MemberSid=S-1-5-21-4230534742-2542757381-3142984815-1147
+    TargetUserName=Exchange Servers
+    TargetDomainName=OFFSEC
+    TargetSid=S-1-5-21-4230534742-2542757381-3142984815-1204
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x000000000c336506
+    PrivilegeList=-
+[2] 2021-02-02 15:41:44.654415+00:00 EventID=4756 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    MemberName=CN=admin-hacker,OU=Test-OU,OU=OFFSEC-COMPANY,DC=offsec,DC=lan
+    MemberSid=S-1-5-21-4230534742-2542757381-3142984815-1147
+    TargetUserName=Exchange Trusted Subsystem
+    TargetDomainName=OFFSEC
+    TargetSid=S-1-5-21-4230534742-2542757381-3142984815-1205
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x000000000c336506
+    PrivilegeList=-
+[3] 2021-02-02 15:41:44.664421+00:00 EventID=4756 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    MemberName=CN=admin-hacker,OU=Test-OU,OU=OFFSEC-COMPANY,DC=offsec,DC=lan
+    MemberSid=S-1-5-21-4230534742-2542757381-3142984815-1147
+    TargetUserName=Exchange Windows Permissions
+    TargetDomainName=OFFSEC
+    TargetSid=S-1-5-21-4230534742-2542757381-3142984815-1207
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x000000000c336506
+    PrivilegeList=-

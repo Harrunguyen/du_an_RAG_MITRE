@@ -1,0 +1,51 @@
+# B20-CH — y het B20 nhung dong mo ta moi ung vien trong prompt chua CA HAI
+# phan: Mo ta va Phat hien, va bo han phan tien to trung lap.
+#
+# Can cu, do ngay 13/11/2026 sau khi phan ra ket qua chinh thuc cua B20:
+#
+# 1. Trong 185 cua so test, 61 cua so co nhan vang NAM TRONG 20 ung vien ma mo
+#    hinh van chon sai. Kiem tra prompt that thi muc cat 300 ky tu lam 706/706
+#    doan MAT HAN phan "Phat hien:" — phan duy nhat chua Event ID, ten kenh log
+#    va ten truong. Vi tri bat dau phan do co trung vi 1393 ky tu.
+#
+# 2. Muc cat 300 CHUA TUNG duoc do. Docstring cua prompt.dung() ghi ro:
+#    "chua biet no anh huong the nao nen phai do, khong doan". Va prompt hien
+#    chi dung ~2.155 trong 8.192 token, con thua khoang 6.000 token. Vay khong
+#    co can cu nao buoc phai giu muc 300.
+#
+# 3. Phuong an hep hon — chi lay phan Phat hien, giu nguyen 300 ky tu, tuc
+#    configs/B20PH.yaml — da bi loai sau khi do tren dev: no LAY MAT phan Mo ta
+#    cua 13 trong 23 cua so dang tra loi dung, va 5 trong so do co mot ung vien
+#    SAI co Event ID trung log manh hon ca nhan vang. Rui ro lat nguoc la thuc.
+#
+# Nen cau hinh nay khong chon mot trong hai ma giu ca hai: bo tien to thua (ma,
+# ten, Tactic da nam o dong dau; danh sach nen tang thi gan nhu giong nhau giua
+# cac Technique), roi nang han muc len 550 ky tu va chia cho ca hai phan.
+#
+# LUU Y: cau hinh nay doi BA thu cung luc so voi B20 — bo tien to, nang han muc,
+# them phan Phat hien. Neu no thang thi KHONG the ket luan thu nao gay ra, va
+# bao cao phai ghi dung nhu vay. configs/B20PH.yaml duoc giu lai de co the tach
+# rieng tung thu neu con thoi gian.
+#
+# LUU Y VE PHUONG PHAP: nghi ra SAU khi da mo Cong 2 va da xem phan ra ket qua
+# test cua B20, nen KHONG phai cau hinh tien dang ky. Chi do tren tap dev. Neu
+# thang tren dev thi chay DUNG MOT LAN tren test, bao cao CANH B′-20 chu khong
+# thay the, va ghi ro trong bao cao rang no la hau nghiem.
+name: B20CH
+nhan_bao_cao: "B′-20-CH"
+mo_ta: Nhu B20 nhung dong ung vien co ca Mo ta va Phat hien, han muc 550
+retrieval:
+  mode: flat
+  n_tactics: 0
+  probe_depth: 697
+  rerank: false
+  rerank_depth: 50
+  top_techniques: 20
+triage: false
+prompt:
+  ung_vien_van_ban: ca_hai
+  dai_ung_vien: 550
+model:
+  name: qwen2.5:7b
+  temperature: 0
+  num_ctx: 8192

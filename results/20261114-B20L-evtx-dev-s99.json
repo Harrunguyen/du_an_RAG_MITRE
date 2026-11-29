@@ -1,0 +1,161 @@
+{
+  "run_id": "20261114-B20L-evtx-dev-s99",
+  "config_hash": "932cdeaf1109aa588eef23b009b833b0257f53d40cdee67d27455070d451fb96",
+  "config": {
+    "name": "B20L",
+    "nhan_bao_cao": "B′-20-14b",
+    "mo_ta": "Nhu B20 nhung mo hinh qwen2.5:14b (phep do phu, khong chay tren test)",
+    "retrieval": {
+      "mode": "flat",
+      "n_tactics": 0,
+      "probe_depth": 697,
+      "rerank": false,
+      "rerank_depth": 50,
+      "top_techniques": 20
+    },
+    "triage": false,
+    "model": {
+      "name": "qwen2.5:14b",
+      "temperature": 0,
+      "num_ctx": 6144
+    }
+  },
+  "code_commit": "9eaee6fb8eb5f798b4c106242058dc4d55105ed4",
+  "dataset": "evtx",
+  "split": "dev",
+  "attack_version": "enterprise-attack-20.1",
+  "model": "qwen2.5:14b",
+  "seed": 99,
+  "started_at": "2026-11-14T01:35:06",
+  "finished_at": "2026-11-14T01:41:46",
+  "predictions": [
+    {
+      "window_id": "evtx-0002",
+      "gold": [
+        "T1078"
+      ],
+      "gold_parent": [
+        "T1078"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0003",
+        "TA0004",
+        "TA0001"
+      ],
+      "pred": [
+        "T1110.001"
+      ],
+      "candidates": [
+        "T1110.001",
+        "T1556.008",
+        "T1110.003",
+        "T1547.004",
+        "T1546.010",
+        "T1110.004",
+        "T1685.005",
+        "T1685.001",
+        "T1134.004",
+        "T1134.003",
+        "T1003.001",
+        "T1204.002",
+        "T1546.003",
+        "T1218.013",
+        "T1558.003",
+        "T1547.005",
+        "T1529",
+        "T1546.011",
+        "T1127.001",
+        "T1056.004"
+      ],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 134.08,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0003",
+      "gold": [
+        "T1047"
+      ],
+      "gold_parent": [
+        "T1047"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1134.004"
+      ],
+      "candidates": [
+        "T1546.003",
+        "T1134.004",
+        "T1564.003",
+        "T1204.002",
+        "T1129",
+        "T1546.008",
+        "T1218.014",
+        "T1204.004",
+        "T1552.003",
+        "T1110.002",
+        "T1574.007",
+        "T1027.006",
+        "T1087.001",
+        "T1069.003",
+        "T1134.002",
+        "T1003.001",
+        "T1087.004",
+        "T1011",
+        "T1685.005",
+        "T1127.001"
+      ],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 118.97,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0007",
+      "gold": [
+        "T1053.005"
+      ],
+      "gold_parent": [
+        "T1053"
+      ],
+      "gold_tactics": [
+        "TA0002",
+        "TA0003",
+        "TA0004"
+      ],
+      "pred": [
+        "T1053.005"
+      ],
+      "candidates": [
+        "T1216.001",
+        "T1053.005",
+        "T1124",
+        "T1053",
+        "T1564.003",
+        "T1132.002",
+        "T1127.001",
+        "T1007",
+        "T1132",
+        "T1218.014",
+        "T1205",
+        "T1546.008",
+        "T1134.004",
+        "T1216",
+        "T1216.002",
+        "T1543.003",
+        "T1053.002",
+        "T1027.010",
+        "T1685.001",
+        "T1505.003"
+      ],
+      "rank_of_gold": 2,
+      "n_events": 4,
+      "latency_s": 146.44,
+      "error": null
+    }
+  ]
+}

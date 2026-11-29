@@ -76,6 +76,15 @@ def chay(cfg, config_hash, dataset, split, seed, gioi_han):
     tx = TruyXuat(dung_vector=False, in_ra=True) if co_truy_xuat else None
     kho_theo_ma = {d["ma"]: d for d in kb.nap()} if co_truy_xuat else {}
 
+    # Dong mo ta moi ung vien trong prompt lay tu dau. Khong ghi trong cau hinh
+    # thi la "mo_ta", tuc y nguyen hanh vi cua cac luot chay truoc 13/11/2026.
+    _p = cfg.get("prompt") or {}
+    kieu_ung_vien = _p.get("ung_vien_van_ban", "mo_ta")
+    dai_ung_vien = _p.get("dai_ung_vien")
+    if co_truy_xuat:
+        print("  dong ung vien lay tu: %s | han muc: %s ky tu"
+              % (kieu_ung_vien, dai_ung_vien or "mac dinh"))
+
     ket_qua = {
         "run_id": schema.tao_run_id(cfg["name"], dataset, split, seed),
         "config_hash": config_hash,
@@ -90,6 +99,19 @@ def chay(cfg, config_hash, dataset, split, seed, gioi_han):
         "finished_at": None,
         "predictions": [],
     }
+
+    # Tiep tuc tu diem dung neu co. Khop theo run_id va config_hash, nen chay
+    # lai dung lenh cu la tiep tuc, chay lenh khac la bat dau lai.
+    da_co = schema.doc_do_dang(ket_qua["run_id"], config_hash)
+    # so_da_co phai chot TRUOC, vi ket_qua["predictions"] va da_co la CUNG mot
+    # danh sach — khong chot thi mau so cua tien do phinh len theo.
+    so_da_co = len(da_co)
+    if da_co:
+        ket_qua["predictions"] = da_co
+        xong = {p["window_id"] for p in da_co}
+        dong = [r for r in dong if r["window_id"] not in xong]
+        print("  tiep tuc tu diem dung: da co %d cua so, con %d"
+              % (so_da_co, len(dong)))
 
     for k, r in enumerate(dong, 1):
         t0 = _t.time()
@@ -110,7 +132,8 @@ def chay(cfg, config_hash, dataset, split, seed, gioi_han):
             van_ban_gon = chuan_hoa_evtx.tom_tat_gon(su_kien, ky_tu_toi_da=6000)
             if tx is not None:
                 ung_vien, _phu = tx.truy_xuat(van_ban, cfg)
-            tin = prompt.dung(van_ban_gon, ung_vien, kho_theo_ma, gon=True)
+            tin = prompt.dung(van_ban_gon, ung_vien, kho_theo_ma, gon=True,
+                              kieu=kieu_ung_vien, dai=dai_ung_vien)
             dau_ra = llm.goi(tin, cfg["model"]["name"],
                              cfg["model"]["temperature"], cfg["model"]["num_ctx"])
             pred, _bc, loi = ground.rang_buoc(dau_ra, ung_vien)
@@ -135,7 +158,9 @@ def chay(cfg, config_hash, dataset, split, seed, gioi_han):
             "error": loi,
         })
         if k % 10 == 0 or k == len(dong):
-            print("  %d/%d cua so" % (k, len(dong)), flush=True)
+            schema.ghi_do_dang(ket_qua)
+            print("  %d/%d cua so" % (len(ket_qua["predictions"]),
+                                      len(dong) + so_da_co), flush=True)
 
     ket_qua["finished_at"] = datetime.now().isoformat(timespec="seconds")
     return schema.ghi(ket_qua)

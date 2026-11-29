@@ -1,0 +1,19 @@
+So su kien: 6
+Kenh: Application
+Nguon: MSSQL$RADAR
+Event ID: 18456
+May: mssql01.offsec.lan
+Khoang thoi gian: 2020-07-15 11:31:15.673796+00:00 den 2020-07-15 11:31:21.474283+00:00
+
+[1] 2020-07-15 11:31:15.673796+00:00 EventID=18456 Channel=Application Provider=MSSQL$RADAR Computer=mssql01.offsec.lan
+    Data1=<string>unexisting-user</string> <string> Reason: An attempt to login using SQL authentication failed. Server is configured for Windows authentication only.</string> <string> [CLIENT: 10.23.23.9]</str...
+[2] 2020-07-15 11:31:18.545071+00:00 EventID=18456 Channel=Application Provider=MSSQL$RADAR Computer=mssql01.offsec.lan
+    Data1=<string>unexisting-user</string> <string> Reason: An attempt to login using SQL authentication failed. Server is configured for Windows authentication only.</string> <string> [CLIENT: 10.23.23.9]</str...
+[3] 2020-07-15 11:31:19.447638+00:00 EventID=18456 Channel=Application Provider=MSSQL$RADAR Computer=mssql01.offsec.lan
+    Data1=<string>unexisting-user</string> <string> Reason: An attempt to login using SQL authentication failed. Server is configured for Windows authentication only.</string> <string> [CLIENT: 10.23.23.9]</str...
+[4] 2020-07-15 11:31:20.182016+00:00 EventID=18456 Channel=Application Provider=MSSQL$RADAR Computer=mssql01.offsec.lan
+    Data1=<string>unexisting-user</string> <string> Reason: An attempt to login using SQL authentication failed. Server is configured for Windows authentication only.</string> <string> [CLIENT: 10.23.23.9]</str...
+[5] 2020-07-15 11:31:20.827728+00:00 EventID=18456 Channel=Application Provider=MSSQL$RADAR Computer=mssql01.offsec.lan
+    Data1=<string>unexisting-user</string> <string> Reason: An attempt to login using SQL authentication failed. Server is configured for Windows authentication only.</string> <string> [CLIENT: 10.23.23.9]</str...
+[6] 2020-07-15 11:31:21.474283+00:00 EventID=18456 Channel=Application Provider=MSSQL$RADAR Computer=mssql01.offsec.lan
+    Data1=<string>unexisting-user</string> <string> Reason: An attempt to login using SQL authentication failed. Server is configured for Windows authentication only.</string> <string> [CLIENT: 10.23.23.9]</str...

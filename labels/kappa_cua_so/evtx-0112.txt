@@ -1,0 +1,24 @@
+So su kien: 2
+Kenh: Microsoft-Windows-Sysmon/Operational
+Nguon: Microsoft-Windows-Sysmon
+Event ID: 12, 13
+May: srvdefender01.offsec.lan
+Khoang thoi gian: 2021-04-26 09:16:14.118935+00:00 den 2021-04-26 09:16:14.119167+00:00
+
+[1] 2021-04-26 09:16:14.118935+00:00 EventID=12 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=srvdefender01.offsec.lan
+    RuleName=[da-xoa-chu-thich-RuleName-cua-Sysmon]
+    EventType=CreateKey
+    UtcTime=2021-04-26 09:16:14.116
+    ProcessGuid={5d63072b-84de-6086-7b49-000000000c00}
+    ProcessId=4932
+    Image=C:\Windows\system32\reg.exe
+    TargetObject=HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\sethc.exe
+[2] 2021-04-26 09:16:14.119167+00:00 EventID=13 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=srvdefender01.offsec.lan
+    RuleName=[da-xoa-chu-thich-RuleName-cua-Sysmon]
+    EventType=SetValue
+    UtcTime=2021-04-26 09:16:14.116
+    ProcessGuid={5d63072b-84de-6086-7b49-000000000c00}
+    ProcessId=4932
+    Image=C:\Windows\system32\reg.exe
+    TargetObject=HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\sethc.exe\Debugger
+    Details=C:\windows\system32\cmd.exe

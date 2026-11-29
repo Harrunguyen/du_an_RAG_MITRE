@@ -1,0 +1,43 @@
+# B20-L — y het B20 nhung dung qwen2.5:14b thay vi qwen2.5:7b.
+#
+# MUC DICH: day la PHEP DO PHU cho chuong thao luan, KHONG phai he thong bao
+# cao. Ket qua ngay 14/11/2026 cho thay phan "Phat hien" cua ATT&CK CO chua
+# dung tin hieu phan biet (T1098 ra EventCode=4738,4728,4670; T1136 ra 4720)
+# ma qwen2.5:7b khong chuyen duoc thanh cau tra loi dung. Cau hoi tiep theo la:
+# nghen nam o NANG LUC MO HINH, hay o cach dat bai toan va chat luong nhan?
+# Mot luot dev duy nhat tra loi duoc cau do, va ca hai dap an deu dung duoc:
+#   - 14b nhay len dang ke  -> kien truc dung, mo hinh la gioi han;
+#   - 14b cung ngang 7b     -> nghen o cach dat bai toan / nhan, ket luan manh
+#                              hon, va noi voi hai cua so T1078 lech nhan.
+#
+# KHONG chay tren test. Ba luot test can 185 x 3 x ~170s ~ 26 gio, va ghi chep
+# 12/11/2026 da chot: "doi mo hinh la doi doi tuong nghien cuu va mat tinh so
+# sanh voi bao cao giua ky". B′-20 voi 7b van la he thong chinh thuc.
+#
+# DOI HAI TRUONG so voi B20.yaml, va day la ly do cua truong thu hai:
+#
+# num_ctx 6144 thay vi 8192 — vi RAM, khong vi chat luong. May co 15,25 GB;
+# 14b q4 chiem ~9 GB trong so, KV cache o 8192 them ~1,6 GB, tong ~10,6 GB
+# thuong tru, trong khi Windows da an 4-5 GB. Thieu RAM thi Windows trao dia va
+# moi cua so thanh 5-10 phut chu khong phai ~170s.
+#
+# Da do de chac rang muc nay KHONG lam doi dau ra: tren ca 81 cua so dev voi
+# cau hinh B20, prompt dai nhat la 3.566 token (trung vi 2.253). Cong 300 token
+# sinh ra la 3.866. Ke ca uoc luong token lech 30% thi van la 4.936 < 6.144, nen
+# khong cua so nao bi cat. num_ctx vi vay chi la cai chan, va phep so sanh
+# 7b/14b van sach.
+name: B20L
+nhan_bao_cao: "B′-20-14b"
+mo_ta: Nhu B20 nhung mo hinh qwen2.5:14b (phep do phu, khong chay tren test)
+retrieval:
+  mode: flat
+  n_tactics: 0
+  probe_depth: 697
+  rerank: false
+  rerank_depth: 50
+  top_techniques: 20
+triage: false
+model:
+  name: qwen2.5:14b
+  temperature: 0
+  num_ctx: 6144

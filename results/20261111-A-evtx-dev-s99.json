@@ -1,0 +1,75 @@
+{
+  "run_id": "20261111-A-evtx-dev-s99",
+  "config_hash": "d30a8d9a04ba4bcdaa77abba33923e81aba257fe5663f49253c0abb20501c803",
+  "config": {
+    "name": "A",
+    "nhan_bao_cao": "A",
+    "mo_ta": "Khong truy xuat; prompt chi co log da chuan hoa",
+    "retrieval": {
+      "mode": "none",
+      "n_tactics": 0,
+      "probe_depth": 0,
+      "rerank": false,
+      "top_techniques": 0
+    },
+    "triage": false,
+    "model": {
+      "name": "qwen2.5:7b",
+      "temperature": 0,
+      "num_ctx": 8192
+    }
+  },
+  "code_commit": "a03f4ee8ac4d6dd57fd9c5f036badb0f6e3a9dc1",
+  "dataset": "evtx",
+  "split": "dev",
+  "attack_version": "enterprise-attack-20.1",
+  "model": "qwen2.5:7b",
+  "seed": 99,
+  "started_at": "2026-11-11T17:01:10",
+  "finished_at": "2026-11-11T17:01:10",
+  "predictions": [
+    {
+      "window_id": "evtx-0002",
+      "gold": [
+        "T1078"
+      ],
+      "gold_parent": [
+        "T1078"
+      ],
+      "gold_tactics": [
+        "TA0005",
+        "TA0003",
+        "TA0004",
+        "TA0001"
+      ],
+      "pred": [
+        "T1078"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 2,
+      "latency_s": 0.1,
+      "error": null
+    },
+    {
+      "window_id": "evtx-0003",
+      "gold": [
+        "T1047"
+      ],
+      "gold_parent": [
+        "T1047"
+      ],
+      "gold_tactics": [
+        "TA0002"
+      ],
+      "pred": [
+        "T1078"
+      ],
+      "candidates": [],
+      "rank_of_gold": null,
+      "n_events": 1,
+      "latency_s": 0.05,
+      "error": null
+    }
+  ]
+}

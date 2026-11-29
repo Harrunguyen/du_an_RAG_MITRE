@@ -1,0 +1,40 @@
+So su kien: 3
+Kenh: Security
+Nguon: Microsoft-Windows-Eventlog, Microsoft-Windows-Security-Auditing
+Event ID: 1102, 4688
+May: FS03.offsec.lan
+Khoang thoi gian: 2021-10-22 13:39:49.619123+00:00 den 2021-10-22 13:39:55.502777+00:00
+
+[1] 2021-10-22 13:39:49.619123+00:00 EventID=1102 Channel=Security Provider=Microsoft-Windows-Eventlog Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001f4c65f
+[2] 2021-10-22 13:39:50.927938+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001f4c65f
+    NewProcessId=0x0000000000001328
+    NewProcessName=C:\Windows\System32\netsh.exe
+    TokenElevationType=%%1937
+    ProcessId=0x0000000000000b5c
+    CommandLine=netsh advfirewall show allprofiles
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[3] 2021-10-22 13:39:55.502777+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001f4c65f
+    NewProcessId=0x00000000000010c4
+    NewProcessName=C:\Windows\System32\netsh.exe
+    TokenElevationType=%%1937
+    ProcessId=0x0000000000000b5c
+    CommandLine=netsh a show allprofiles
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000

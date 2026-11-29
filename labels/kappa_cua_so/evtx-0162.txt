@@ -1,0 +1,251 @@
+So su kien: 30
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4719
+May: FS03.offsec.lan
+Khoang thoi gian: 2021-10-25 18:30:36.515905+00:00 den 2021-10-25 18:30:36.515905+00:00
+
+[1] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8272
+    SubcategoryId=%%12288
+    SubcategoryGuid={0cce9210-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448
+[2] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8272
+    SubcategoryId=%%12289
+    SubcategoryGuid={0cce9211-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[3] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8272
+    SubcategoryId=%%12290
+    SubcategoryGuid={0cce9212-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[4] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8272
+    SubcategoryId=%%12292
+    SubcategoryGuid={0cce9214-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[5] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8273
+    SubcategoryId=%%12544
+    SubcategoryGuid={0cce9215-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[6] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8273
+    SubcategoryId=%%12546
+    SubcategoryGuid={0cce9217-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[7] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8273
+    SubcategoryId=%%12548
+    SubcategoryGuid={0cce921b-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[8] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8273
+    SubcategoryId=%%12551
+    SubcategoryGuid={0cce921c-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[9] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8274
+    SubcategoryId=%%12800
+    SubcategoryGuid={0cce921d-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[10] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8274
+    SubcategoryId=%%12801
+    SubcategoryGuid={0cce921e-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448
+[11] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8274
+    SubcategoryId=%%12802
+    SubcategoryGuid={0cce921f-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[12] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8274
+    SubcategoryId=%%12803
+    SubcategoryGuid={0cce9220-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[13] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8274
+    SubcategoryId=%%12804
+    SubcategoryGuid={0cce9227-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[14] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8274
+    SubcategoryId=%%12807
+    SubcategoryGuid={0cce9223-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[15] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8274
+    SubcategoryId=%%12808
+    SubcategoryGuid={0cce9224-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[16] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8274
+    SubcategoryId=%%12811
+    SubcategoryGuid={0cce9244-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[17] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8275
+    SubcategoryId=%%13056
+    SubcategoryGuid={0cce9228-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[18] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8276
+    SubcategoryId=%%13312
+    SubcategoryGuid={0cce922b-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[19] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8276
+    SubcategoryId=%%13316
+    SubcategoryGuid={0cce9248-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448
+[20] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8277
+    SubcategoryId=%%13568
+    SubcategoryGuid={0cce922f-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[21] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8277
+    SubcategoryId=%%13569
+    SubcategoryGuid={0cce9230-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[22] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8277
+    SubcategoryId=%%13570
+    SubcategoryGuid={0cce9231-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[23] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8277
+    SubcategoryId=%%13571
+    SubcategoryGuid={0cce9232-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[24] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8277
+    SubcategoryId=%%13573
+    SubcategoryGuid={0cce9234-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[25] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8278
+    SubcategoryId=%%13824
+    SubcategoryGuid={0cce9235-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[26] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8278
+    SubcategoryId=%%13825
+    SubcategoryGuid={0cce9236-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+[27] 2021-10-25 18:30:36.515905+00:00 EventID=4719 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=FS03.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000000123550
+    CategoryId=%%8278
+    SubcategoryId=%%13826
+    SubcategoryGuid={0cce9237-69ae-11d9-bed3-505054503030}
+    AuditPolicyChanges=%%8448, %%8450
+... (cat bot, con 3 su kien)

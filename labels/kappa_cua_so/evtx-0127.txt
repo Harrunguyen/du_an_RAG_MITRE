@@ -1,0 +1,27 @@
+So su kien: 6
+Kenh: Microsoft-Windows-PowerShell/Operational, Windows PowerShell
+Nguon: Microsoft-Windows-PowerShell, PowerShell
+Event ID: 4103, 4104, 800
+May: FS03.offsec.lan
+Khoang thoi gian: 2021-10-25 18:04:24.089350+00:00 den 2021-10-25 18:04:30.350077+00:00
+
+[1] 2021-10-25 18:04:24.089350+00:00 EventID=4104 Channel=Microsoft-Windows-PowerShell/Operational Provider=Microsoft-Windows-PowerShell Computer=FS03.offsec.lan
+    MessageNumber=1
+    MessageTotal=1
+    ScriptBlockText=Clear-EventLog -LogName application, system -confirm
+    ScriptBlockId=34a9d898-6ca0-4a44-8046-ec7e191a8426
+[2] 2021-10-25 18:04:30+00:00 EventID=800 Channel=Windows PowerShell Provider=PowerShell Computer=FS03.offsec.lan
+    Data1=<string>Clear-EventLog -LogName application, system -confirm</string> <string> DetailSequence=1 DetailTotal=1 SequenceNumber=1018 UserId=OFFSEC\admmig HostName=ConsoleHost HostVersion=4.0 HostId=27005...
+[3] 2021-10-25 18:04:30+00:00 EventID=800 Channel=Windows PowerShell Provider=PowerShell Computer=FS03.offsec.lan
+    Data1=<string> DetailSequence=1 DetailTotal=1 SequenceNumber=1020 UserId=OFFSEC\admmig HostName=ConsoleHost HostVersion=4.0 HostId=270059aa-c0a7-4ab1-b1bc-97ce5be47ddc HostApplication=C:\Windows\System32\Wi...
+[4] 2021-10-25 18:04:30.334471+00:00 EventID=4103 Channel=Microsoft-Windows-PowerShell/Operational Provider=Microsoft-Windows-PowerShell Computer=FS03.offsec.lan
+    ContextInfo=Severity = Informational Host Name = ConsoleHost Host Version = 4.0 Host ID = 270059aa-c0a7-4ab1-b1bc-97ce5be47ddc Host Application = C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe Engine V...
+    Payload=CommandInvocation(Clear-EventLog): "Clear-EventLog" ParameterBinding(Clear-EventLog): name="LogName"; value="application, system" ParameterBinding(Clear-EventLog): name="Confirm"; value="True"
+[5] 2021-10-25 18:04:30.334471+00:00 EventID=4103 Channel=Microsoft-Windows-PowerShell/Operational Provider=Microsoft-Windows-PowerShell Computer=FS03.offsec.lan
+    ContextInfo=Severity = Informational Host Name = ConsoleHost Host Version = 4.0 Host ID = 270059aa-c0a7-4ab1-b1bc-97ce5be47ddc Host Application = C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe Engine V...
+    Payload=CommandInvocation(Out-Default): "Out-Default"
+[6] 2021-10-25 18:04:30.350077+00:00 EventID=4104 Channel=Microsoft-Windows-PowerShell/Operational Provider=Microsoft-Windows-PowerShell Computer=FS03.offsec.lan
+    MessageNumber=1
+    MessageTotal=1
+    ScriptBlockText=prompt
+    ScriptBlockId=a9303d86-1da1-4ff3-b33b-3492ff77ff9a

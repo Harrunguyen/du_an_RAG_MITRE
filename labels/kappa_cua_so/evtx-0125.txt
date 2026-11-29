@@ -1,0 +1,274 @@
+So su kien: 28
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4688
+May: fs02.offsec.lan
+Khoang thoi gian: 2020-07-09 19:07:25.659138+00:00 den 2020-07-09 19:07:26.143526+00:00
+
+[1] 2020-07-09 19:07:25.659138+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x0000000000000a04
+    NewProcessName=C:\Windows\System32\wevtutil.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000008c
+    CommandLine="C:\Windows\system32\wevtutil.exe" cl RTWorkQueueTheading
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[2] 2020-07-09 19:07:25.674763+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x0000000000000494
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000a04
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[3] 2020-07-09 19:07:25.706015+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x0000000000000b1c
+    NewProcessName=C:\Windows\System32\wevtutil.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000008c
+    CommandLine="C:\Windows\system32\wevtutil.exe" cl Security
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[4] 2020-07-09 19:07:25.706015+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x0000000000000684
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000b1c
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[5] 2020-07-09 19:07:25.737265+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x00000000000006e8
+    NewProcessName=C:\Windows\System32\wevtutil.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000008c
+    CommandLine="C:\Windows\system32\wevtutil.exe" cl Setup
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[6] 2020-07-09 19:07:25.737265+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x0000000000000108
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x00000000000006e8
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[7] 2020-07-09 19:07:25.784147+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x00000000000006c4
+    NewProcessName=C:\Windows\System32\wevtutil.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000008c
+    CommandLine="C:\Windows\system32\wevtutil.exe" cl SmbWmiAnalytic
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[8] 2020-07-09 19:07:25.799767+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x0000000000000658
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x00000000000006c4
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[9] 2020-07-09 19:07:25.831017+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x0000000000000978
+    NewProcessName=C:\Windows\System32\wevtutil.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000008c
+    CommandLine="C:\Windows\system32\wevtutil.exe" cl System
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[10] 2020-07-09 19:07:25.831017+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x0000000000000900
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000978
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[11] 2020-07-09 19:07:25.862268+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x0000000000000774
+    NewProcessName=C:\Windows\System32\wevtutil.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000008c
+    CommandLine="C:\Windows\system32\wevtutil.exe" cl SystemEventsBroker
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[12] 2020-07-09 19:07:25.877893+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x00000000000005bc
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x0000000000000774
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[13] 2020-07-09 19:07:25.909143+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x00000000000007f8
+    NewProcessName=C:\Windows\System32\wevtutil.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000008c
+    CommandLine="C:\Windows\system32\wevtutil.exe" cl TabletPC_InputPanel_Channel
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[14] 2020-07-09 19:07:25.909143+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x00000000000008c0
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x00000000000007f8
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[15] 2020-07-09 19:07:25.940395+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x000000000000082c
+    NewProcessName=C:\Windows\System32\wevtutil.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000008c
+    CommandLine="C:\Windows\system32\wevtutil.exe" cl TabletPC_InputPanel_Channel/IHM
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[16] 2020-07-09 19:07:25.940395+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x00000000000006fc
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000082c
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[17] 2020-07-09 19:07:25.971643+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x00000000000009c0
+    NewProcessName=C:\Windows\System32\wevtutil.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000008c
+    CommandLine="C:\Windows\system32\wevtutil.exe" cl UIManager_Channel
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[18] 2020-07-09 19:07:25.971643+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x00000000000001ec
+    NewProcessName=C:\Windows\System32\conhost.exe
+    TokenElevationType=%%1936
+    ProcessId=0x00000000000009c0
+    CommandLine=\??\C:\Windows\system32\conhost.exe 0xffffffff
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+[19] 2020-07-09 19:07:26.002895+00:00 EventID=4688 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=fs02.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000001caf291
+    NewProcessId=0x0000000000000868
+    NewProcessName=C:\Windows\System32\wevtutil.exe
+    TokenElevationType=%%1936
+    ProcessId=0x000000000000008c
+    CommandLine="C:\Windows\system32\wevtutil.exe" cl WINDOWS_KS_CHANNEL
+    TargetUserSid=S-1-0-0
+    TargetUserName=-
+    TargetDomainName=-
+    TargetLogonId=0x0000000000000000
+... (cat bot, con 9 su kien)

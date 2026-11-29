@@ -1,0 +1,34 @@
+So su kien: 3
+Kenh: Microsoft-Windows-Sysmon/Operational
+Nguon: Microsoft-Windows-Sysmon
+Event ID: 19, 20
+May: fs01.offsec.lan
+Khoang thoi gian: 2021-06-09 19:29:58.239843+00:00 den 2021-06-09 19:29:58.392450+00:00
+
+[1] 2021-06-09 19:29:58.239843+00:00 EventID=20 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=fs01.offsec.lan
+    RuleName=[da-xoa-chu-thich-RuleName-cua-Sysmon]
+    EventType=WmiConsumerEvent
+    UtcTime=2021-06-09 19:29:58.224
+    Operation=Created
+    User=OFFSEC\admmig
+    Name="Evil"
+    Type=Command Line
+    Destination="cmd.exe /c echo %ProcessId% >> c:\\\\temp\\\\log.txt"
+[2] 2021-06-09 19:29:58.240353+00:00 EventID=19 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=fs01.offsec.lan
+    RuleName=[da-xoa-chu-thich-RuleName-cua-Sysmon]
+    EventType=WmiFilterEvent
+    UtcTime=2021-06-09 19:29:58.239
+    Operation=Created
+    User=OFFSEC\admmig
+    EventNamespace="root/cimv2"
+    Name="Evil"
+    Query="SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName='notepad.exe'"
+[3] 2021-06-09 19:29:58.392450+00:00 EventID=19 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=fs01.offsec.lan
+    RuleName=[da-xoa-chu-thich-RuleName-cua-Sysmon]
+    EventType=WmiFilterEvent
+    UtcTime=2021-06-09 19:29:58.392
+    Operation=Created
+    User=OFFSEC\admmig
+    EventNamespace="root/cimv2"
+    Name="Evil"
+    Query="SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName='notepad.exe'"

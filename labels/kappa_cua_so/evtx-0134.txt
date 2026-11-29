@@ -1,0 +1,234 @@
+So su kien: 60
+Kenh: Setup
+Nguon: Microsoft-Windows-Servicing
+Event ID: 1, 10, 14, 2, 4, 8
+May: N900B7FFD.kapsch.co.at
+Khoang thoi gian: 2022-03-17 10:27:03.111603+00:00 den 2022-04-15 08:16:06.345997+00:00
+
+[1] 2022-03-17 10:27:03.111603+00:00 EventID=1 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5005716
+    InitialPackageState=5000
+    InitialPackageStateTextized=Absent
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    Client=WindowsUpdateAgent
+[2] 2022-03-17 10:27:30.997992+00:00 EventID=4 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5005716
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[3] 2022-03-17 10:28:21.376015+00:00 EventID=2 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5005716
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[4] 2022-03-17 11:53:28.667530+00:00 EventID=1 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5005260
+    InitialPackageState=5000
+    InitialPackageStateTextized=Absent
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    Client=WindowsUpdateAgent
+[5] 2022-03-17 11:53:34.462038+00:00 EventID=2 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5005260
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[6] 2022-03-17 11:54:50.504517+00:00 EventID=1 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5008876
+    InitialPackageState=5000
+    InitialPackageStateTextized=Absent
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    Client=WindowsUpdateAgent
+[7] 2022-03-17 11:55:45.550137+00:00 EventID=1 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5009467
+    InitialPackageState=5000
+    InitialPackageStateTextized=Absent
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    Client=WindowsUpdateAgent
+[8] 2022-03-17 11:56:40.234938+00:00 EventID=1 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB4589212
+    InitialPackageState=5000
+    InitialPackageStateTextized=Absent
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    Client=WindowsUpdateAgent
+[9] 2022-03-17 11:58:16.759016+00:00 EventID=4 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB4589212
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[10] 2022-03-17 11:58:18.435947+00:00 EventID=4 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5009467
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[11] 2022-03-17 11:58:19.252861+00:00 EventID=4 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5008876
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[12] 2022-03-17 12:00:00.919338+00:00 EventID=2 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB4589212
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[13] 2022-03-17 12:00:00.974195+00:00 EventID=2 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5009467
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[14] 2022-03-17 12:00:00.998793+00:00 EventID=2 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5008876
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[15] 2022-03-17 12:04:29.311146+00:00 EventID=1 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5011352
+    InitialPackageState=5000
+    InitialPackageStateTextized=Absent
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    Client=WindowsUpdateAgent
+[16] 2022-03-17 12:04:29.311148+00:00 EventID=1 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5010342
+    InitialPackageState=5000
+    InitialPackageStateTextized=Absent
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    Client=WindowsUpdateAgent
+[17] 2022-03-17 12:04:35.151363+00:00 EventID=4 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5011352
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[18] 2022-03-17 12:04:35.151365+00:00 EventID=4 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5010342
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[19] 2022-03-17 12:19:30.980158+00:00 EventID=2 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5011352
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[20] 2022-03-17 12:19:30.980165+00:00 EventID=2 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5010342
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=WindowsUpdateAgent
+[21] 2022-04-04 09:34:23.102926+00:00 EventID=8 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=Windows-Defender-Default-Definitions
+    PackageIdentifier=Windows-Defender-Client
+    Client=DISM Package Manager Provider
+[22] 2022-04-04 09:34:28.558432+00:00 EventID=10 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=Windows-Defender-Default-Definitions
+    PackageIdentifier=Windows-Defender-Client
+    ErrorCode=0x0
+    Client=DISM Package Manager Provider
+[23] 2022-04-12 07:16:31.721752+00:00 EventID=8 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=Printing-PrintToPDFServices-Features
+    PackageIdentifier=Microsoft-Windows-Printing-PrintToPDFServices
+    Client=Windows Optional Component Manager
+[24] 2022-04-12 07:16:31.721783+00:00 EventID=8 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=Printing-XPSServices-Features
+    PackageIdentifier=Microsoft-Windows-Printing-XPSServices
+    Client=Windows Optional Component Manager
+[25] 2022-04-12 07:16:31.726240+00:00 EventID=8 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=MediaPlayback
+    PackageIdentifier=Microsoft-Windows-MediaPlayback-OC
+    Client=Windows Optional Component Manager
+[26] 2022-04-12 07:16:31.726244+00:00 EventID=8 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=WindowsMediaPlayer
+    PackageIdentifier=Windows Media Player
+    Client=Windows Optional Component Manager
+[27] 2022-04-12 07:16:31.726343+00:00 EventID=8 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=MSRDC-Infrastructure
+    PackageIdentifier=Microsoft-Windows-RDC
+    Client=Windows Optional Component Manager
+[28] 2022-04-12 07:16:31.726444+00:00 EventID=8 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=WorkFolders-Client
+    PackageIdentifier=Microsoft-Windows-EnterpriseClientSync-Host
+    Client=Windows Optional Component Manager
+[29] 2022-04-12 07:16:31.726463+00:00 EventID=8 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=Printing-Foundation-Features
+    PackageIdentifier=Microsoft-Windows-Printing-Foundation
+    Client=Windows Optional Component Manager
+[30] 2022-04-12 07:16:31.726484+00:00 EventID=8 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=Printing-Foundation-InternetPrinting-Client
+    PackageIdentifier=Microsoft-Windows-Printing-Foundation
+    Client=Windows Optional Component Manager
+[31] 2022-04-12 07:16:31.727303+00:00 EventID=8 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=Internet-Explorer-Optional-amd64
+    PackageIdentifier=Internet-Explorer-Optional-Package
+    Client=Windows Optional Component Manager
+[32] 2022-04-12 07:16:47.029505+00:00 EventID=1 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5010342
+    InitialPackageState=5112
+    InitialPackageStateTextized=Installed
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    Client=LCUReservicing
+[33] 2022-04-12 07:16:55.034742+00:00 EventID=4 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5010342
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=LCUReservicing
+[34] 2022-04-12 07:16:55.037035+00:00 EventID=4 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    PackageIdentifier=KB5010342
+    IntendedPackageState=5112
+    IntendedPackageStateTextized=Installed
+    ErrorCode=0x0
+    Client=LCUReservicing
+[35] 2022-04-12 07:16:55.282148+00:00 EventID=14 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=Printing-PrintToPDFServices-Features
+    PackageIdentifier=Microsoft-Windows-Printing-PrintToPDFServices
+    ErrorCode=0x0
+    Client=Windows Optional Component Manager
+[36] 2022-04-12 07:16:55.282152+00:00 EventID=14 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=Printing-XPSServices-Features
+    PackageIdentifier=Microsoft-Windows-Printing-XPSServices
+    ErrorCode=0x0
+    Client=Windows Optional Component Manager
+[37] 2022-04-12 07:16:55.282343+00:00 EventID=14 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=MediaPlayback
+    PackageIdentifier=Microsoft-Windows-MediaPlayback-OC
+    ErrorCode=0x0
+    Client=Windows Optional Component Manager
+[38] 2022-04-12 07:16:55.282345+00:00 EventID=14 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=WindowsMediaPlayer
+    PackageIdentifier=Windows Media Player
+    ErrorCode=0x0
+    Client=Windows Optional Component Manager
+[39] 2022-04-12 07:16:55.282360+00:00 EventID=14 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=MSRDC-Infrastructure
+    PackageIdentifier=Microsoft-Windows-RDC
+    ErrorCode=0x0
+    Client=Windows Optional Component Manager
+[40] 2022-04-12 07:16:55.282379+00:00 EventID=14 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=WorkFolders-Client
+    PackageIdentifier=Microsoft-Windows-EnterpriseClientSync-Host
+    ErrorCode=0x0
+    Client=Windows Optional Component Manager
+[41] 2022-04-12 07:16:55.282381+00:00 EventID=14 Channel=Setup Provider=Microsoft-Windows-Servicing Computer=N900B7FFD.kapsch.co.at
+    UpdateName=Printing-Foundation-Features
+    PackageIdentifier=Microsoft-Windows-Printing-Foundation
+    ErrorCode=0x0
+    Client=Windows Optional Component Manager
+... (cat bot, con 19 su kien)

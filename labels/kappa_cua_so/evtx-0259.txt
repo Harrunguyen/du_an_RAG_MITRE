@@ -1,0 +1,15 @@
+So su kien: 1
+Kenh: Microsoft-Windows-Sysmon/Operational
+Nguon: Microsoft-Windows-Sysmon
+Event ID: 12
+May: FS03.offsec.lan
+Khoang thoi gian: 2021-12-17 22:44:18.475428+00:00 den 2021-12-17 22:44:18.475428+00:00
+
+[1] 2021-12-17 22:44:18.475428+00:00 EventID=12 Channel=Microsoft-Windows-Sysmon/Operational Provider=Microsoft-Windows-Sysmon Computer=FS03.offsec.lan
+    RuleName=[da-xoa-chu-thich-RuleName-cua-Sysmon]
+    EventType=CreateKey
+    UtcTime=2021-12-17 22:44:18.475
+    ProcessGuid={7cf65fc7-12c2-61bd-ea04-000000001400}
+    ProcessId=2848
+    Image=C:\Windows\system32\reg.exe
+    TargetObject=HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services

@@ -1,0 +1,28 @@
+So su kien: 7
+Kenh: OpenSSH/Operational
+Nguon: OpenSSH
+Event ID: 4
+May: fs01.offsec.lan
+Khoang thoi gian: 2021-05-20 12:49:51.628172+00:00 den 2021-05-20 12:49:54.954416+00:00
+
+[1] 2021-05-20 12:49:51.628172+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=fs01.offsec.lan
+    process=sshd
+    payload=Invalid user hacker from 10.23.23.9 port 60096
+[2] 2021-05-20 12:49:52.315863+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=fs01.offsec.lan
+    process=sshd
+    payload=Failed password for invalid user hacker from 10.23.23.9 port 60096 ssh2
+[3] 2021-05-20 12:49:53.378904+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=fs01.offsec.lan
+    process=sshd
+    payload=Failed password for invalid user hacker from 10.23.23.9 port 60096 ssh2
+[4] 2021-05-20 12:49:54.043404+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=fs01.offsec.lan
+    process=sshd
+    payload=Failed password for invalid user hacker from 10.23.23.9 port 60096 ssh2
+[5] 2021-05-20 12:49:54.662891+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=fs01.offsec.lan
+    process=sshd
+    payload=Failed password for invalid user hacker from 10.23.23.9 port 60096 ssh2
+[6] 2021-05-20 12:49:54.945740+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=fs01.offsec.lan
+    process=sshd
+    payload=Failed password for invalid user hacker from 10.23.23.9 port 60096 ssh2
+[7] 2021-05-20 12:49:54.954416+00:00 EventID=4 Channel=OpenSSH/Operational Provider=OpenSSH Computer=fs01.offsec.lan
+    process=sshd
+    payload=Disconnecting invalid user hacker 10.23.23.9 port 60096: Too many authentication failures [preauth]

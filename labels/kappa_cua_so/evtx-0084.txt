@@ -1,0 +1,23 @@
+So su kien: 4
+Kenh: System
+Nguon: Microsoft-Windows-Eventlog, Service Control Manager
+Event ID: 104, 7036, 7045
+May: jump01.offsec.lan
+Khoang thoi gian: 2021-04-21 09:27:51.181797+00:00 den 2021-04-21 09:27:56.248898+00:00
+
+[1] 2021-04-21 09:27:51.181797+00:00 EventID=104 Channel=System Provider=Microsoft-Windows-Eventlog Computer=jump01.offsec.lan
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    Channel=System
+[2] 2021-04-21 09:27:56.082508+00:00 EventID=7045 Channel=System Provider=Service Control Manager Computer=jump01.offsec.lan
+    ServiceName=PSEXESVC
+    ImagePath=%SystemRoot%\PSEXESVC.exe
+    ServiceType=user mode service
+    StartType=demand start
+    AccountName=LocalSystem
+[3] 2021-04-21 09:27:56.102184+00:00 EventID=7036 Channel=System Provider=Service Control Manager Computer=jump01.offsec.lan
+    param1=PSEXESVC
+    param2=running
+[4] 2021-04-21 09:27:56.248898+00:00 EventID=7036 Channel=System Provider=Service Control Manager Computer=jump01.offsec.lan
+    param1=PSEXESVC
+    param2=stopped

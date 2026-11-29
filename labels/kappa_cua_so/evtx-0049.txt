@@ -1,0 +1,151 @@
+So su kien: 9
+Kenh: Security
+Nguon: Microsoft-Windows-Security-Auditing
+Event ID: 4662, 4738, 5136
+May: rootdc1.offsec.lan
+Khoang thoi gian: 2021-02-22 22:35:11.993826+00:00 den 2021-02-22 22:35:41.701546+00:00
+
+[1] 2021-02-22 22:35:11.993826+00:00 EventID=4662 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000024d7d370
+    ObjectServer=DS
+    ObjectType=%{bf967aba-0de6-11d0-a285-00aa003049e2}
+    ObjectName=%{0948c16d-536f-4a78-b0a3-879febb036ea}
+    OperationType=Object Access
+    HandleId=0x0000000000000000
+    AccessList=%%7688
+    AccessMask=0x00000100
+    Properties=%%7688 {91e647de-d96f-4b70-9557-d63ff4f3ccd8} {6617e4ac-a2f1-43ab-b60c-11fbd1facf05} {b3f93023-9239-4f7c-b99c-6745d87adbc2} {b8dfa744-31dc-4ef1-ac7c-84baf7ef9da7} {b7ff5a38-0818-42b0-8110-d3d154c97f24...
+    AdditionalInfo=-
+[2] 2021-02-22 22:35:20.786627+00:00 EventID=4662 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000024ddd890
+    ObjectServer=DS
+    ObjectType=%{bf967aba-0de6-11d0-a285-00aa003049e2}
+    ObjectName=%{237e2948-81ed-41be-b979-27f0f95b4302}
+    OperationType=Object Access
+    HandleId=0x0000000000000000
+    AccessList=%%1540
+    AccessMask=0x00080000
+    Properties=%%1540 {bf967aba-0de6-11d0-a285-00aa003049e2}
+    AdditionalInfo=-
+[3] 2021-02-22 22:35:20.787666+00:00 EventID=4738 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    Dummy=-
+    TargetUserName=test56
+    TargetDomainName=OFFSEC
+    TargetSid=S-1-5-21-4230534742-2542757381-3142984815-1232
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000024ddd890
+    PrivilegeList=-
+    SamAccountName=-
+    DisplayName=-
+    UserPrincipalName=-
+    HomeDirectory=-
+    HomePath=-
+    ScriptPath=-
+    ProfilePath=-
+    UserWorkstations=-
+    PasswordLastSet=-
+    AccountExpires=-
+    PrimaryGroupId=-
+    AllowedToDelegateTo=-
+    OldUacValue=-
+    NewUacValue=-
+    UserAccountControl=-
+    UserParameters=-
+    SidHistory=-
+    LogonHours=-
+[4] 2021-02-22 22:35:21.252375+00:00 EventID=5136 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    OpCorrelationID={ff60a8e5-d3b1-480d-a55c-f8d3db68277a}
+    AppCorrelationID=-
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000024ddd890
+    DSName=offsec.lan
+    DSType=%%14676
+    ObjectDN=CN=test56,OU=Test-OU,OU=OFFSEC-COMPANY,DC=offsec,DC=lan
+    ObjectGUID={237e2948-81ed-41be-b979-27f0f95b4302}
+    ObjectClass=user
+    AttributeLDAPDisplayName=nTSecurityDescriptor
+    AttributeSyntaxOID=2.5.5.15
+    AttributeValue=O:S-1-5-21-4230534742-2542757381-3142984815-1170G:DAD:AI(OD;;CR;ab721a53-1e2f-11d0-9819-00aa0040529b;;WD)(OD;;CR;ab721a53-1e2f-11d0-9819-00aa0040529b;;PS)(OA;;RP;4c164200-20c0-11d0-a768-00aa006e0529;;...
+    OperationType=%%14675
+[5] 2021-02-22 22:35:21.253088+00:00 EventID=5136 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    OpCorrelationID={ff60a8e5-d3b1-480d-a55c-f8d3db68277a}
+    AppCorrelationID=-
+    SubjectUserSid=S-1-5-21-4230534742-2542757381-3142984815-1111
+    SubjectUserName=admmig
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000024ddd890
+    DSName=offsec.lan
+    DSType=%%14676
+    ObjectDN=CN=test56,OU=Test-OU,OU=OFFSEC-COMPANY,DC=offsec,DC=lan
+    ObjectGUID={237e2948-81ed-41be-b979-27f0f95b4302}
+    ObjectClass=user
+    AttributeLDAPDisplayName=nTSecurityDescriptor
+    AttributeSyntaxOID=2.5.5.15
+    AttributeValue=O:S-1-5-21-4230534742-2542757381-3142984815-1234G:DAD:AI(OD;;CR;ab721a53-1e2f-11d0-9819-00aa0040529b;;WD)(OD;;CR;ab721a53-1e2f-11d0-9819-00aa0040529b;;PS)(OA;;RP;4c164200-20c0-11d0-a768-00aa006e0529;;...
+    OperationType=%%14674
+[6] 2021-02-22 22:35:41.151745+00:00 EventID=4662 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=ROOTDC1$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000024df9365
+    ObjectServer=DS
+    ObjectType=%{bf967a86-0de6-11d0-a285-00aa003049e2}
+    ObjectName=%{832b1c45-2f6e-4c82-be40-d461e377f560}
+    OperationType=Object Access
+    HandleId=0x0000000000000000
+    AccessList=%%7688
+    AccessMask=0x00000100
+    Properties=%%7688 {bf967a86-0de6-11d0-a285-00aa003049e2} {91e647de-d96f-4b70-9557-d63ff4f3ccd8} {6617e4ac-a2f1-43ab-b60c-11fbd1facf05} {b3f93023-9239-4f7c-b99c-6745d87adbc2} {b8dfa744-31dc-4ef1-ac7c-84baf7ef9da7...
+    AdditionalInfo=-
+[7] 2021-02-22 22:35:41.164417+00:00 EventID=4662 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=ROOTDC1$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000024df94e1
+    ObjectServer=DS
+    ObjectType=%{bf967a86-0de6-11d0-a285-00aa003049e2}
+    ObjectName=%{832b1c45-2f6e-4c82-be40-d461e377f560}
+    OperationType=Object Access
+    HandleId=0x0000000000000000
+    AccessList=%%7688
+    AccessMask=0x00000100
+    Properties=%%7688 {bf967a86-0de6-11d0-a285-00aa003049e2} {91e647de-d96f-4b70-9557-d63ff4f3ccd8} {6617e4ac-a2f1-43ab-b60c-11fbd1facf05} {b3f93023-9239-4f7c-b99c-6745d87adbc2} {b8dfa744-31dc-4ef1-ac7c-84baf7ef9da7...
+    AdditionalInfo=-
+[8] 2021-02-22 22:35:41.686682+00:00 EventID=4662 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=ROOTDC1$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000024dfa7a2
+    ObjectServer=DS
+    ObjectType=%{bf967a86-0de6-11d0-a285-00aa003049e2}
+    ObjectName=%{832b1c45-2f6e-4c82-be40-d461e377f560}
+    OperationType=Object Access
+    HandleId=0x0000000000000000
+    AccessList=%%7688
+    AccessMask=0x00000100
+    Properties=%%7688 {bf967a86-0de6-11d0-a285-00aa003049e2} {91e647de-d96f-4b70-9557-d63ff4f3ccd8} {6617e4ac-a2f1-43ab-b60c-11fbd1facf05} {b3f93023-9239-4f7c-b99c-6745d87adbc2} {b8dfa744-31dc-4ef1-ac7c-84baf7ef9da7...
+    AdditionalInfo=-
+[9] 2021-02-22 22:35:41.701546+00:00 EventID=4662 Channel=Security Provider=Microsoft-Windows-Security-Auditing Computer=rootdc1.offsec.lan
+    SubjectUserSid=S-1-5-18
+    SubjectUserName=ROOTDC1$
+    SubjectDomainName=OFFSEC
+    SubjectLogonId=0x0000000024dfa91e
+    ObjectServer=DS
+    ObjectType=%{bf967a86-0de6-11d0-a285-00aa003049e2}
+    ObjectName=%{832b1c45-2f6e-4c82-be40-d461e377f560}
+    OperationType=Object Access
+    HandleId=0x0000000000000000
+    AccessList=%%7688
+    AccessMask=0x00000100
+    Properties=%%7688 {bf967a86-0de6-11d0-a285-00aa003049e2} {91e647de-d96f-4b70-9557-d63ff4f3ccd8} {6617e4ac-a2f1-43ab-b60c-11fbd1facf05} {b3f93023-9239-4f7c-b99c-6745d87adbc2} {b8dfa744-31dc-4ef1-ac7c-84baf7ef9da7...
+    AdditionalInfo=-
