@@ -1,13 +1,28 @@
-"""Kiem tra ro ri ten tep (muc 6.7 ke hoach).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Ly do: moc tam thuong B5 o muc 5.1 dat 35,2% macro chi bang cach doc token trong
-ten tep, gap gan ba lan moc hop le manh nhat (13,1%). Neu mot manh duong dan lot
-vao van ban dua cho mo hinh thi moi con so phia sau deu vo nghia.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Hom nay test nay kiem duoc bo doi chieu duong va am tren chinh manifest. Khi khau
-chuan hoa xong (tuan 1-2) no tu dong kiem luon dau ra that.
+File này tạo ra để:
+    1. Kiểm tra rò rỉ nhãn qua tên tệp
+    2. Đối chiếu đầu ra chuẩn hoá với danh sách chuỗi cấm
 
-Chay:  python tests/test_no_path_leak.py      hoac   pytest tests/
+Ghi chú:
+    Kiem tra ro ri ten tep (muc 6.7 ke hoach).
+
+    Ly do: moc tam thuong B5 o muc 5.1 dat 35,2% macro chi bang cach doc token trong
+    ten tep, gap gan ba lan moc hop le manh nhat (13,1%). Neu mot manh duong dan lot
+    vao van ban dua cho mo hinh thi moi con so phia sau deu vo nghia.
+
+    Hom nay test nay kiem duoc bo doi chieu duong va am tren chinh manifest. Khi khau
+    chuan hoa xong (tuan 1-2) no tu dong kiem luon dau ra that.
+
+    Chay:  python tests/test_no_path_leak.py      hoac   pytest tests/
 """
 import csv
 import io

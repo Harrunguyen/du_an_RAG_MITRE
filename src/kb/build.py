@@ -1,13 +1,30 @@
-"""Dung kho tri thuc ATT&CK tu ban STIX da ghim.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Moi Technique con hieu luc thanh mot doan van ban. Doan nay la thu ma khau truy
-xuat doi chieu voi log, va la bang chung dua vao prompt.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-    python -m src.kb.build
+File này tạo ra để:
+    1. Gom hướng dẫn phát hiện từ các đối tượng mới của ATT&CK bản 17 trở đi
+    2. Ghép mỗi Technique thành một đoạn văn bản liền mạch
+    3. Dựng toàn bộ kho tri thức và ghi ra tệp
+    4. Đọc lại kho tri thức đã dựng
 
-Ghi ra data/kb/attack_passages.jsonl (mot JSON moi dong). Thu muc data/ nam
-trong .gitignore vi day la du lieu dan xuat: dung lai luc nao cung duoc tu ban
-STIX da ghim.
+Ghi chú:
+    Dung kho tri thuc ATT&CK tu ban STIX da ghim.
+
+    Moi Technique con hieu luc thanh mot doan van ban. Doan nay la thu ma khau truy
+    xuat doi chieu voi log, va la bang chung dua vao prompt.
+
+        python -m src.kb.build
+
+    Ghi ra data/kb/attack_passages.jsonl (mot JSON moi dong). Thu muc data/ nam
+    trong .gitignore vi day la du lieu dan xuat: dung lai luc nao cung duoc tu ban
+    STIX da ghim.
 """
 import json
 import sys
@@ -21,6 +38,9 @@ DICH_TACTIC = paths.DATA / "kb" / "attack_tactics.jsonl"
 PHAT_HIEN_TOI_DA = 2500
 
 
+# ------------------------------------------------------------------------
+# 1. Gom hướng dẫn phát hiện từ các đối tượng mới của ATT&CK bản 17 trở đi
+# ------------------------------------------------------------------------
 def gom_phat_hien(du_lieu):
     """Gom huong dan phat hien cho tung Technique.
 
@@ -75,6 +95,9 @@ def _ghep_phat_hien(phan):
     return s[:PHAT_HIEN_TOI_DA]
 
 
+# ------------------------------------------------------------------------
+# 2. Ghép mỗi Technique thành một đoạn văn bản liền mạch
+# ------------------------------------------------------------------------
 def doan_van(muc, mo_ta, phat_hien, nen_tang, nguon_du_lieu, ten_tactic):
     """Ghep mot Technique thanh mot doan van ban lien mach."""
     phan = ["%s: %s" % (muc["ma"], muc["ten"])]
@@ -92,6 +115,9 @@ def doan_van(muc, mo_ta, phat_hien, nen_tang, nguon_du_lieu, ten_tactic):
     return "\n".join(phan)
 
 
+# ------------------------------------------------------------------------
+# 3. Dựng toàn bộ kho tri thức và ghi ra tệp
+# ------------------------------------------------------------------------
 def dung(in_ra=True, co_phat_hien=True):
     du_lieu = json.loads(paths.ATTACK_JSON.read_text(encoding="utf-8"))
     idx = attack.nap()
@@ -200,6 +226,9 @@ def nap_tactic():
         return [json.loads(d) for d in f if d.strip()]
 
 
+# ------------------------------------------------------------------------
+# 4. Đọc lại kho tri thức đã dựng
+# ------------------------------------------------------------------------
 def nap():
     """Doc lai kho da dung. Nem loi neu chua dung."""
     if not DICH.exists():

@@ -1,12 +1,28 @@
-"""Schema file ket qua (muc 6.6 ke hoach).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Nguyen tac: FILE KET QUA CHI CHUA DU DOAN THO, KHONG CHUA CHI SO. Moi con so
-trong bao cao do src/measure/ tinh lai tu cac file nay, nen sua cach tinh khong
-can chay lai mo hinh, va khong co con so nao trong bao cao ma khong truy duoc ve
-mot run_id.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Mot luot goi loi ghi 'error' va 'pred': null, KHONG bo dong do di. Day chinh la
-ly do o giua ky phai giai thich mau so 44 thay vi 50.
+File này tạo ra để:
+    1. Định nghĩa cấu trúc tệp kết quả thí nghiệm
+    2. Ghi kèm mã băm cấu hình, mã commit và phiên bản ATT&CK
+    3. Từ chối ghi đè lên kết quả đã có
+
+Ghi chú:
+    Schema file ket qua (muc 6.6 ke hoach).
+
+    Nguyen tac: FILE KET QUA CHI CHUA DU DOAN THO, KHONG CHUA CHI SO. Moi con so
+    trong bao cao do src/measure/ tinh lai tu cac file nay, nen sua cach tinh khong
+    can chay lai mo hinh, va khong co con so nao trong bao cao ma khong truy duoc ve
+    mot run_id.
+
+    Mot luot goi loi ghi 'error' va 'pred': null, KHONG bo dong do di. Day chinh la
+    ly do o giua ky phai giai thich mau so 44 thay vi 50.
 """
 import json
 import subprocess

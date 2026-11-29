@@ -1,15 +1,31 @@
-"""Ghep cac khau truy xuat lai theo cau hinh.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Nam cong tac cua muc 6.5 doc o day, khong rai ra nhieu script:
-    retrieval.mode           none | flat | hierarchical
-    retrieval.n_tactics      so Tactic giu lai o che do phan cap
-    retrieval.probe_depth    so Technique do o buoc hai
-    retrieval.rerank         co xep hang lai bang Cross-encoder khong
-    retrieval.top_techniques so ung vien cuoi cung dua vao prompt
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Co the chay HOAN TOAN NGOAI TUYEN neu da co bo dem vector (xem
-src/retrieve/vector.py: nhung_kho, nhung_tactic, nhung_cua_so). Nho vay moi thi
-nghiem xep hang chay duoc ma khong can goi Ollama lan nao nua.
+File này tạo ra để:
+    1. Ghép các khâu truy xuất lại theo tệp cấu hình
+    2. Chọn giữa truy xuất phẳng và truy xuất phân cấp
+    3. Giới hạn độ sâu của bước xếp hạng lại
+
+Ghi chú:
+    Ghep cac khau truy xuat lai theo cau hinh.
+
+    Nam cong tac cua muc 6.5 doc o day, khong rai ra nhieu script:
+        retrieval.mode           none | flat | hierarchical
+        retrieval.n_tactics      so Tactic giu lai o che do phan cap
+        retrieval.probe_depth    so Technique do o buoc hai
+        retrieval.rerank         co xep hang lai bang Cross-encoder khong
+        retrieval.top_techniques so ung vien cuoi cung dua vao prompt
+
+    Co the chay HOAN TOAN NGOAI TUYEN neu da co bo dem vector (xem
+    src/retrieve/vector.py: nhung_kho, nhung_tactic, nhung_cua_so). Nho vay moi thi
+    nghiem xep hang chay duoc ma khong can goi Ollama lan nao nua.
 """
 from ..kb import build as kb
 from .bm25 import BM25

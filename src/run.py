@@ -1,9 +1,25 @@
-"""Mot entrypoint duy nhat cho moi thi nghiem (muc 6.4 ke hoach).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-    python -m src.run --config configs/C.yaml --dataset evtx --split dev --seed 1
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Khong con moi thi nghiem mot script. Khac biet giua cac cau hinh nam trong file
-YAML, khong nam trong ma nguon.
+File này tạo ra để:
+    1. Đọc manifest và chặn tập kiểm tra cho tới khi Cổng 2 được mở
+    2. Chạy vòng thí nghiệm, có lưu điểm dừng để chạy lại không mất tiến trình
+    3. Nhận tham số dòng lệnh và khởi chạy
+
+Ghi chú:
+    Mot entrypoint duy nhat cho moi thi nghiem (muc 6.4 ke hoach).
+
+        python -m src.run --config configs/C.yaml --dataset evtx --split dev --seed 1
+
+    Khong con moi thi nghiem mot script. Khac biet giua cac cau hinh nam trong file
+    YAML, khong nam trong ma nguon.
 """
 import argparse
 import csv
@@ -15,6 +31,9 @@ from datetime import datetime
 from . import attack, config, paths, schema
 
 
+# ------------------------------------------------------------------------
+# 1. Đọc manifest và chặn tập kiểm tra cho tới khi Cổng 2 được mở
+# ------------------------------------------------------------------------
 def doc_manifest(dataset, split):
     tep = paths.MANIFEST_EVTX if dataset == "evtx" else paths.MANIFEST_APT29
     if not tep.exists():
@@ -56,6 +75,9 @@ def kiem_sha():
     return 0 if thuc == ghim else 1
 
 
+# ------------------------------------------------------------------------
+# 2. Chạy vòng thí nghiệm, có lưu điểm dừng để chạy lại không mất tiến trình
+# ------------------------------------------------------------------------
 def chay(cfg, config_hash, dataset, split, seed, gioi_han):
     """Vong chay chinh: chuan hoa -> truy xuat -> prompt -> grounding -> JSON."""
     import time as _t
@@ -166,6 +188,9 @@ def chay(cfg, config_hash, dataset, split, seed, gioi_han):
     return schema.ghi(ket_qua)
 
 
+# ------------------------------------------------------------------------
+# 3. Nhận tham số dòng lệnh và khởi chạy
+# ------------------------------------------------------------------------
 def main(argv=None):
     p = argparse.ArgumentParser(prog="python -m src.run")
     p.add_argument("--config")

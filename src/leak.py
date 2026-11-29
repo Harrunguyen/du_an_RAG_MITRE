@@ -1,12 +1,28 @@
-"""Chan ro ri ten tep (muc 6.7 ke hoach).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Ly do ton tai: moc tam thuong B5 o muc 5.1 dat 35,2% macro CHI bang cach doc
-token trong ten tep, trong khi moc hop le manh nhat (B1, tap Event ID) chi dat
-13,1%. Nghia la ten tep gan nhu chinh la nhan. Neu mot manh nao cua duong dan
-lot vao van ban dua cho mo hinh thi moi con so phia sau deu vo nghia.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Quy tac: khong chuoi nao lay tu duong dan duoc xuat hien trong ban tom tat cua
-so, trong prompt, hay trong chi muc vector.
+File này tạo ra để:
+    1. Dựng danh sách chuỗi cấm suy ra từ đường dẫn tệp
+    2. Dò rò rỉ nhãn trong văn bản đã chuẩn hoá
+    3. Đếm và báo cáo tên Technique xuất hiện nguyên văn
+
+Ghi chú:
+    Chan ro ri ten tep (muc 6.7 ke hoach).
+
+    Ly do ton tai: moc tam thuong B5 o muc 5.1 dat 35,2% macro CHI bang cach doc
+    token trong ten tep, trong khi moc hop le manh nhat (B1, tap Event ID) chi dat
+    13,1%. Nghia la ten tep gan nhu chinh la nhan. Neu mot manh nao cua duong dan
+    lot vao van ban dua cho mo hinh thi moi con so phia sau deu vo nghia.
+
+    Quy tac: khong chuoi nao lay tu duong dan duoc xuat hien trong ban tom tat cua
+    so, trong prompt, hay trong chi muc vector.
 """
 import re
 import unicodedata

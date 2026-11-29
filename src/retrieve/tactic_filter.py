@@ -1,12 +1,27 @@
-"""Loc theo Tactic: buoc dau cua che do truy xuat phan cap.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Y tuong: thay vi do thang 706 Technique, truoc het chon n_tactics Tactic co kha
-nang nhat trong 15, roi chi do trong so Technique thuoc cac Tactic do.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Rui ro da biet, va da do duoc (muc 5.7): neu buoc chon Tactic sai thi Technique
-dung bi loai ngay tu dau va khong co duong quay lai. Vi vay ham chon() tra ve
-ca danh sach Tactic da chon, de do rieng ti le "chon dung Tactic" tach khoi ti
-le "tim dung Technique".
+File này tạo ra để:
+    1. Chọn một số Tactic liên quan nhất với cửa sổ nhật ký
+    2. Lọc không gian Technique theo các Tactic đã chọn
+
+Ghi chú:
+    Loc theo Tactic: buoc dau cua che do truy xuat phan cap.
+
+    Y tuong: thay vi do thang 706 Technique, truoc het chon n_tactics Tactic co kha
+    nang nhat trong 15, roi chi do trong so Technique thuoc cac Tactic do.
+
+    Rui ro da biet, va da do duoc (muc 5.7): neu buoc chon Tactic sai thi Technique
+    dung bi loai ngay tu dau va khong co duong quay lai. Vi vay ham chon() tra ve
+    ca danh sach Tactic da chon, de do rieng ti le "chon dung Tactic" tach khoi ti
+    le "tim dung Technique".
 """
 from ..kb import build as kb
 from .bm25 import BM25

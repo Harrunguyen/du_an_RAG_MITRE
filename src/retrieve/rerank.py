@@ -1,10 +1,25 @@
-"""Xep hang lai bang Cross-encoder (ms-marco-TinyBERT).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Khac biet voi truy xuat hai thap: truy xuat nhung truy van va tai lieu rieng roi
-so sanh, con Cross-encoder doc CA CAP cung luc nen bat duoc quan he tinh te hon.
-Doi lai no cham, nen chi chay tren danh sach da rut gon (probe_depth).
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Cau hinh C0 tat khau nay. Hieu so C' tru C0 chinh la dong gop cua Cross-encoder.
+File này tạo ra để:
+    1. Xếp hạng lại ứng viên bằng mô hình Cross-encoder
+    2. Cho phép chọn mô hình xếp hạng để so sánh
+
+Ghi chú:
+    Xep hang lai bang Cross-encoder (ms-marco-TinyBERT).
+
+    Khac biet voi truy xuat hai thap: truy xuat nhung truy van va tai lieu rieng roi
+    so sanh, con Cross-encoder doc CA CAP cung luc nen bat duoc quan he tinh te hon.
+    Doi lai no cham, nen chi chay tren danh sach da rut gon (probe_depth).
+
+    Cau hinh C0 tat khau nay. Hieu so C' tru C0 chinh la dong gop cua Cross-encoder.
 """
 TEN_MO_HINH = "cross-encoder/ms-marco-TinyBERT-L-2-v2"
 DAI_TOI_DA = 2000

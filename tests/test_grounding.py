@@ -1,10 +1,25 @@
-"""Kiem logic grounding (muc 6.7 mo rong).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Grounding la thu quyet dinh con so "RAG co ich khong" co y nghia hay khong:
-khong co no thi mo hinh doc ra mot ma dung tu tri nho chu khong phai tu bang
-chung, va phep so cau hinh A voi cac cau hinh RAG tro nen vo nghia.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Chay:  python tests/test_grounding.py      hoac   pytest tests/
+File này tạo ra để:
+    1. Kiểm tra logic ràng buộc câu trả lời theo bằng chứng
+    2. Bảo đảm mã đúng nhưng ngoài danh sách ứng viên vẫn bị loại
+
+Ghi chú:
+    Kiem logic grounding (muc 6.7 mo rong).
+
+    Grounding la thu quyet dinh con so "RAG co ich khong" co y nghia hay khong:
+    khong co no thi mo hinh doc ra mot ma dung tu tri nho chu khong phai tu bang
+    chung, va phep so cau hinh A voi cac cau hinh RAG tro nen vo nghia.
+
+    Chay:  python tests/test_grounding.py      hoac   pytest tests/
 """
 import pathlib
 import sys

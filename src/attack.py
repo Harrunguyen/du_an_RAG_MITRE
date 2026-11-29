@@ -1,7 +1,23 @@
-"""Doc ban ATT&CK STIX da ghim va dung chi muc tra cuu.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Gold Tactic LAY TU DAY, khong lay tu ten thu muc. Ly do o muc 4.3: 49 trong 266
-cua so cua bo EVTX co Tactic thu muc khong con hop le o ban 20.1.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
+
+File này tạo ra để:
+    1. Đọc bản ATT&CK STIX đã ghim theo mã băm sha256
+    2. Dựng chỉ mục tra cứu Technique và Tactic
+    3. Loại các Technique đã thu hồi hoặc đã ngừng dùng
+
+Ghi chú:
+    Doc ban ATT&CK STIX da ghim va dung chi muc tra cuu.
+
+    Gold Tactic LAY TU DAY, khong lay tu ten thu muc. Ly do o muc 4.3: 49 trong 266
+    cua so cua bo EVTX co Tactic thu muc khong con hop le o ban 20.1.
 """
 import hashlib
 import json

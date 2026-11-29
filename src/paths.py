@@ -1,7 +1,21 @@
-"""Duong dan goc cua du an.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Moi module khac lay duong dan tu day chu khong hard-code, de khi doi cho dat
-du lieu chi phai sua mot noi.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
+
+File này tạo ra để:
+    1. Gom mọi đường dẫn của dự án về một chỗ duy nhất
+
+Ghi chú:
+    Duong dan goc cua du an.
+
+    Moi module khac lay duong dan tu day chu khong hard-code, de khi doi cho dat
+    du lieu chi phai sua mot noi.
 """
 from pathlib import Path
 

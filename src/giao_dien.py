@@ -1,14 +1,30 @@
-"""Giao dien web cho demo. Chi dung thu vien chuan, khong cai them gi.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-    python -m src.giao_dien
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Roi mo trinh duyet vao dia chi ma lenh in ra.
+File này tạo ra để:
+    1. Mở giao diện web cục bộ phục vụ buổi demo
+    2. Chạy hai cấu hình và hiện kết quả cạnh nhau để so sánh
+    3. Chẩn đoán dạng thất bại của từng lượt chạy
 
-Vi sao khong dung Streamlit: ngay bao ve thi thu khong can cai la thu khong
-hong duoc. Toan bo giao dien nay nam trong mot tep, chay bang Python co san.
+Ghi chú:
+    Giao dien web cho demo. Chi dung thu vien chuan, khong cai them gi.
 
-Giao dien hien thi tieng Viet CO DAU. Khong duoc bo dau de cho tien: day la
-thu chieu len man hinh truoc hoi dong.
+        python -m src.giao_dien
+
+    Roi mo trinh duyet vao dia chi ma lenh in ra.
+
+    Vi sao khong dung Streamlit: ngay bao ve thi thu khong can cai la thu khong
+    hong duoc. Toan bo giao dien nay nam trong mot tep, chay bang Python co san.
+
+    Giao dien hien thi tieng Viet CO DAU. Khong duoc bo dau de cho tien: day la
+    thu chieu len man hinh truoc hoi dong.
 """
 import html
 import json

@@ -1,10 +1,26 @@
-"""Do khau truy xuat, tach roi khoi khau sinh (muc 7.2, tuan 5).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Khong goi LLM nen chay nhanh va quet duoc nhieu cau hinh. Neu Hit@k da thap thi
-loi nam o truy xuat chu khong phai o mo hinh, va sua dung cho do.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Hit@k  : ti le cua so co nhan dung nam trong k ung vien dau.
-MRR    : trung binh nghich dao thu hang cua nhan dung (0 neu khong co trong danh sach).
+File này tạo ra để:
+    1. Đo chất lượng khâu truy xuất, tách rời khỏi khâu sinh
+    2. So sánh các nguồn xếp hạng: BM25, vector và hợp nhất RRF
+    3. Quét tham số lọc Tactic và độ sâu xếp hạng lại
+
+Ghi chú:
+    Do khau truy xuat, tach roi khoi khau sinh (muc 7.2, tuan 5).
+
+    Khong goi LLM nen chay nhanh va quet duoc nhieu cau hinh. Neu Hit@k da thap thi
+    loi nam o truy xuat chu khong phai o mo hinh, va sua dung cho do.
+
+    Hit@k  : ti le cua so co nhan dung nam trong k ung vien dau.
+    MRR    : trung binh nghich dao thu hang cua nhan dung (0 neu khong co trong danh sach).
 """
 import statistics as st
 

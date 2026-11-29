@@ -1,22 +1,38 @@
-"""Phieu soat nhan MU: nhan vang hay du doan cua he thong bam bang chung hon.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-    python -m src.phieu_soat_nhan --tao
-    python -m src.phieu_soat_nhan --doc
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-== Viec nay KHONG cai thien do chinh xac ==
+File này tạo ra để:
+    1. Dựng phiếu soát nhãn mù cho các cửa sổ bị trả lời sai
+    2. Giấu nhãn vàng và dự đoán của hệ thống khỏi người soát
+    3. Lưu đáp án riêng để đối chiếu sau khi soát xong
 
-No khong dong gi toi he thong. No cho biet con so 29,19% nen duoc DOC nhu the
-nao. Va tuyet doi KHONG duoc dung ket qua soat de sua nhan vang roi cham lai:
-sua nhan sau khi da thay ket qua la thao tung, lam hong ca phep danh gia. Ket
-qua soat chi duoc bao cao nhu mot phan tich rieng, ghi ro la phan tich hau kiem.
+Ghi chú:
+    Phieu soat nhan MU: nhan vang hay du doan cua he thong bam bang chung hon.
 
-== Vi sao MU ==
+        python -m src.phieu_soat_nhan --tao
+        python -m src.phieu_soat_nhan --doc
 
-Neu biet dau la nhan cua bo du lieu, nguoi soat se nghieng ve no — "bo du lieu
-chac dung hon minh". Nen phieu chi hien HAI lua chon, thu tu xao ngau nhien, va
-khong noi cai nao tu dau. Dap an luu rieng o mot tep KHONG duoc mo truoc khi
-soat xong. Cach nay lap lai dung chuan ma 64_tao_phieu_gan_nhan.py da dat ra o
-giai doan truoc.
+    == Viec nay KHONG cai thien do chinh xac ==
+
+    No khong dong gi toi he thong. No cho biet con so 29,19% nen duoc DOC nhu the
+    nao. Va tuyet doi KHONG duoc dung ket qua soat de sua nhan vang roi cham lai:
+    sua nhan sau khi da thay ket qua la thao tung, lam hong ca phep danh gia. Ket
+    qua soat chi duoc bao cao nhu mot phan tich rieng, ghi ro la phan tich hau kiem.
+
+    == Vi sao MU ==
+
+    Neu biet dau la nhan cua bo du lieu, nguoi soat se nghieng ve no — "bo du lieu
+    chac dung hon minh". Nen phieu chi hien HAI lua chon, thu tu xao ngau nhien, va
+    khong noi cai nao tu dau. Dap an luu rieng o mot tep KHONG duoc mo truoc khi
+    soat xong. Cach nay lap lai dung chuan ma 64_tao_phieu_gan_nhan.py da dat ra o
+    giai doan truoc.
 """
 import argparse
 import csv

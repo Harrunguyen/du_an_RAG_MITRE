@@ -1,17 +1,33 @@
-"""Do khau sinh tu file ket qua (muc 6.6).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Nguyen tac: file ket qua chi chua du doan tho; moi chi so trong bao cao do day
-tinh lai. Sua cach tinh khong can chay lai mo hinh.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Hai muc cham, theo quyet dinh 11/11/2026:
-  - muc Technique cha la SO CHINH (51 lop), vi 44 nhan wildcard von da quy ve cha;
-  - ma day du bao cao kem (62 lop).
+File này tạo ra để:
+    1. Đo độ chính xác khâu sinh từ tệp kết quả
+    2. Tính micro, macro và khoảng tin cậy Wilson
+    3. Đếm mã không dùng được và dự đoán phổ biến nhất
 
-Macro la trung binh theo lop, micro la trung binh theo cua so. Macro la so chinh
-vi phan bo lop rat lech.
+Ghi chú:
+    Do khau sinh tu file ket qua (muc 6.6).
 
-Mot luot loi (pred null) tinh la SAI chu khong bi loai khoi mau so. Day la ly do
-giua ky phai giai thich mau so 44 thay vi 50; lan nay khong lap lai.
+    Nguyen tac: file ket qua chi chua du doan tho; moi chi so trong bao cao do day
+    tinh lai. Sua cach tinh khong can chay lai mo hinh.
+
+    Hai muc cham, theo quyet dinh 11/11/2026:
+      - muc Technique cha la SO CHINH (51 lop), vi 44 nhan wildcard von da quy ve cha;
+      - ma day du bao cao kem (62 lop).
+
+    Macro la trung binh theo lop, micro la trung binh theo cua so. Macro la so chinh
+    vi phan bo lop rat lech.
+
+    Mot luot loi (pred null) tinh la SAI chu khong bi loai khoi mau so. Day la ly do
+    giua ky phai giai thich mau so 44 thay vi 50; lan nay khong lap lai.
 """
 import collections
 import json

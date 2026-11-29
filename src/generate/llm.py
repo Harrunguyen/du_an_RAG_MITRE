@@ -1,4 +1,21 @@
-"""Goi mo hinh ngon ngu qua Ollama. Dung thu vien chuan, khong them phu thuoc."""
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
+
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
+
+File này tạo ra để:
+    1. Gọi mô hình ngôn ngữ qua Ollama trên máy cục bộ
+    2. Ép câu trả lời theo lược đồ JSON có cấu trúc
+    3. Báo trạng thái GPU và lỗi HTTP để chẩn đoán
+
+Ghi chú:
+    Goi mo hinh ngon ngu qua Ollama. Dung thu vien chuan, khong them phu thuoc.
+"""
 import json
 import urllib.error
 import urllib.request

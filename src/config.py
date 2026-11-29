@@ -1,7 +1,23 @@
-"""Doc file cau hinh YAML, kiem tra, va bam sha256.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Nam cong tac cua muc 3.6 bao cao giua ky nam trong file nay chu khong phai nam
-script khac nhau. Config hash di vao moi file ket qua de truy nguoc duoc.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
+
+File này tạo ra để:
+    1. Đọc và kiểm tra tệp cấu hình YAML
+    2. Băm sha256 tệp cấu hình để truy nguyên được kết quả
+    3. Chặn cấu hình không hợp lệ trước khi chạy
+
+Ghi chú:
+    Doc file cau hinh YAML, kiem tra, va bam sha256.
+
+    Nam cong tac cua muc 3.6 bao cao giua ky nam trong file nay chu khong phai nam
+    script khac nhau. Config hash di vao moi file ket qua de truy nguoc duoc.
 """
 import hashlib
 from pathlib import Path

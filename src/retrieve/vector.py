@@ -1,13 +1,29 @@
-"""Truy xuat theo vector, nhung qua Ollama (nomic-embed-text).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Goi thang HTTP bang thu vien chuan, khong them phu thuoc. Ho tro ca hai duong
-dan API cua Ollama: /api/embed (ban moi) va /api/embeddings (ban cu).
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Vector cua kho tri thuc duoc dem vao data/kb/, vi nhung 706 doan va nhung lai
-moi lan chay thi rat phi. Dem tu bo khi kho hoac ten mo hinh doi.
+File này tạo ra để:
+    1. Nhúng kho tri thức và truy vấn bằng nomic-embed-text
+    2. Lưu đệm vector để chạy lại không cần gọi Ollama
+    3. Xếp hạng theo độ tương đồng cosin
 
-Tu kiem truoc khi dung:
-    python -m src.retrieve.vector --kiem
+Ghi chú:
+    Truy xuat theo vector, nhung qua Ollama (nomic-embed-text).
+
+    Goi thang HTTP bang thu vien chuan, khong them phu thuoc. Ho tro ca hai duong
+    dan API cua Ollama: /api/embed (ban moi) va /api/embeddings (ban cu).
+
+    Vector cua kho tri thuc duoc dem vao data/kb/, vi nhung 706 doan va nhung lai
+    moi lan chay thi rat phi. Dem tu bo khi kho hoac ten mo hinh doi.
+
+    Tu kiem truoc khi dung:
+        python -m src.retrieve.vector --kiem
 """
 import hashlib
 import json

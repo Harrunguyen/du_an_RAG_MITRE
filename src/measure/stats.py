@@ -1,12 +1,28 @@
-"""Kiem dinh thong ke.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Dung dung cho tung tinh huong:
-  - wilson()   : khoang tin cay cho mot ti le. Luon di kem moi con so phan tram,
-                 nhat la khi n nho.
-  - mcnemar()  : so HAI cau hinh tren CUNG mot tap cua so. Day la phep so theo
-                 CAP, manh hon so hai ti le roi rac.
-  - fisher()   : so hai ti le tren hai tap DOC LAP.
-  - kappa()    : do dong thuan giua hai lan gan nhan (muc 3.3).
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
+
+File này tạo ra để:
+    1. Khoảng tin cậy Wilson cho một tỉ lệ
+    2. Kiểm định McNemar chính xác cho thiết kế cặp đôi
+    3. Kiểm định Fisher chính xác và hệ số Cohen kappa
+
+Ghi chú:
+    Kiem dinh thong ke.
+
+    Dung dung cho tung tinh huong:
+      - wilson()   : khoang tin cay cho mot ti le. Luon di kem moi con so phan tram,
+                     nhat la khi n nho.
+      - mcnemar()  : so HAI cau hinh tren CUNG mot tap cua so. Day la phep so theo
+                     CAP, manh hon so hai ti le roi rac.
+      - fisher()   : so hai ti le tren hai tap DOC LAP.
+      - kappa()    : do dong thuan giua hai lan gan nhan (muc 3.3).
 """
 import math
 from collections import Counter

@@ -1,12 +1,28 @@
-"""Kiem tra nhan (muc 6.7 ke hoach).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Bat ba loi nhan da biet o muc 4.3 va 4.6:
-  1. nhan wildcard T1098.xxx, T1110.xxx, T1135.xxx khong phai ma that;
-  2. Technique da bi revoked hoac deprecated o ban 20.1;
-  3. Tactic trong ten thu muc khong con hop le - 49 trong 266 cua so bi loi nay,
-     nen gold Tactic phai lay tu STIX chu khong lay tu ten thu muc.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Chay:  python tests/test_label_schema.py      hoac   pytest tests/
+File này tạo ra để:
+    1. Kiểm tra tính hợp lệ của tệp nhãn
+    2. Bảo đảm mọi Technique đều tồn tại và còn hiệu lực
+    3. Bảo đảm mã cửa sổ không trùng nhau
+
+Ghi chú:
+    Kiem tra nhan (muc 6.7 ke hoach).
+
+    Bat ba loi nhan da biet o muc 4.3 va 4.6:
+      1. nhan wildcard T1098.xxx, T1110.xxx, T1135.xxx khong phai ma that;
+      2. Technique da bi revoked hoac deprecated o ban 20.1;
+      3. Tactic trong ten thu muc khong con hop le - 49 trong 266 cua so bi loi nay,
+         nen gold Tactic phai lay tu STIX chu khong lay tu ten thu muc.
+
+    Chay:  python tests/test_label_schema.py      hoac   pytest tests/
 """
 import csv
 import hashlib

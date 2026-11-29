@@ -1,9 +1,24 @@
-"""Dung prompt co bang chung tu cac Technique da truy xuat.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Prompt viet bang tieng Anh co chu dich: kho tri thuc ATT&CK, ten Technique va
-ten truong log deu la tieng Anh, nen hoi bang tieng Anh giam mot buoc dich va
-tranh loi dich ten ky thuat. Day la chi tiet ky thuat ben trong, khong lien quan
-ngon ngu cua bao cao.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
+
+File này tạo ra để:
+    1. Dựng dòng mô tả cho mỗi ứng viên, có ba kiểu để so sánh
+    2. Ghép nhật ký, danh sách ứng viên và hướng dẫn thành prompt hoàn chỉnh
+
+Ghi chú:
+    Dung prompt co bang chung tu cac Technique da truy xuat.
+
+    Prompt viet bang tieng Anh co chu dich: kho tri thuc ATT&CK, ten Technique va
+    ten truong log deu la tieng Anh, nen hoi bang tieng Anh giam mot buoc dich va
+    tranh loi dich ten ky thuat. Day la chi tiet ky thuat ben trong, khong lien quan
+    ngon ngu cua bao cao.
 """
 HE_THONG = (
     "You are a SOC analyst mapping Windows event log evidence to MITRE ATT&CK "
@@ -54,6 +69,9 @@ DAI_UNG_VIEN_CA_HAI = 550
 TY_LE_MO_TA = 0.45
 
 
+# ------------------------------------------------------------------------
+# 1. Dựng dòng mô tả cho mỗi ứng viên, có ba kiểu để so sánh
+# ------------------------------------------------------------------------
 def _mo_ta_ung_vien(muc, dai=DAI_UNG_VIEN):
     """Mot dong gon cho moi ung vien: ma, ten, Tactic, va dau mo ta."""
     dau = " ".join(muc["van_ban"].split())[:dai]
@@ -124,6 +142,9 @@ VE_UNG_VIEN = {
 }
 
 
+# ------------------------------------------------------------------------
+# 2. Ghép nhật ký, danh sách ứng viên và hướng dẫn thành prompt hoàn chỉnh
+# ------------------------------------------------------------------------
 def dung(van_ban_cua_so, ung_vien, kho_theo_ma, gon=False, kieu="mo_ta", dai=None):
     """Tra ve danh sach tin nhan cho Ollama.
 

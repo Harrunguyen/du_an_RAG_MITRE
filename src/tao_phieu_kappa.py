@@ -1,31 +1,46 @@
-"""Tao phieu gan nhan cho phep do dong thuan noi bo (muc 3.3).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-    python -m src.tao_phieu_kappa --luot 1
-    python -m src.tao_phieu_kappa --luot 2      # sau sau tuan
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-MAU GIU NGUYEN giua hai luot (cung 50 cua so, cung hat giong), chi THU TU la
-khac, de luot 2 khong nho theo vi tri.
+File này tạo ra để:
+    1. Tạo phiếu gán nhãn cho phép đo đồng thuận nội bộ
+    2. Xáo thứ tự dòng giữa hai lượt gán
 
-== Vi sao KHONG co de xuat cua AI ==
+Ghi chú:
+    Tao phieu gan nhan cho phep do dong thuan noi bo (muc 3.3).
 
-Muc 3.1 mo ta Tang 2 la "AI de xuat, nguoi tham dinh". Neu cai AI do chinh la
-he thong dang duoc danh gia thi nhan vang bi nhiem: no se nghieng ve dung
-nhung gi he thong sinh ra, va con so cuoi cung bi thoi len. Khong sua duoc o
-khau phan tich.
+        python -m src.tao_phieu_kappa --luot 1
+        python -m src.tao_phieu_kappa --luot 2      # sau sau tuan
 
-Nen phieu nay gop mau kappa voi tap chung thuc khong-AI cua Tang 3: gan thu
-cong hoan toan. Phuc vu ca hai muc dich, tranh han nhiem, va it viec hon lam
-rieng hai bo.
+    MAU GIU NGUYEN giua hai luot (cung 50 cua so, cung hat giong), chi THU TU la
+    khac, de luot 2 khong nho theo vi tri.
 
-== Nhung gi NGUOI GAN NHAN duoc thay, va khong duoc thay ==
+    == Vi sao KHONG co de xuat cua AI ==
 
-Duoc thay: van ban cua so DA LOC (khong con ma ATT&CK lo trong noi dung), va
-nhan Tang 1 lay tu ten thu muc — day la su that co san, khong phai de xuat cua
-may.
+    Muc 3.1 mo ta Tang 2 la "AI de xuat, nguoi tham dinh". Neu cai AI do chinh la
+    he thong dang duoc danh gia thi nhan vang bi nhiem: no se nghieng ve dung
+    nhung gi he thong sinh ra, va con so cuoi cung bi thoi len. Khong sua duoc o
+    khau phan tich.
 
-KHONG duoc thay: duong dan va ten tep. Moc tam thuong B5 dat 31,2% macro chi
-bang cach doc ten tep (muc 5.1), nen de lo ten tep la bien viec gan nhan thanh
-tra chuoi.
+    Nen phieu nay gop mau kappa voi tap chung thuc khong-AI cua Tang 3: gan thu
+    cong hoan toan. Phuc vu ca hai muc dich, tranh han nhiem, va it viec hon lam
+    rieng hai bo.
+
+    == Nhung gi NGUOI GAN NHAN duoc thay, va khong duoc thay ==
+
+    Duoc thay: van ban cua so DA LOC (khong con ma ATT&CK lo trong noi dung), va
+    nhan Tang 1 lay tu ten thu muc — day la su that co san, khong phai de xuat cua
+    may.
+
+    KHONG duoc thay: duong dan va ten tep. Moc tam thuong B5 dat 31,2% macro chi
+    bang cach doc ten tep (muc 5.1), nen de lo ten tep la bien viec gan nhan thanh
+    tra chuoi.
 """
 import argparse
 import csv

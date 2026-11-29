@@ -1,12 +1,28 @@
-"""Chuan hoa log EVTX thanh van ban cho mo hinh doc.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Rang buoc cung: dau ra KHONG duoc chua bat ky manh nao cua duong dan hay ten tep.
-Ly do o muc 5.1 ke hoach: moc tam thuong doc token ten tep dat 35,2% macro, gap
-gan ba lan moc hop le manh nhat (13,1%). Neu ten tep lot vao day thi moi con so
-phia sau deu vo nghia. Xem src/leak.py va tests/test_no_path_leak.py.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Phu thuoc: python-evtx (thuan Python, khong can trinh bien dich).
-    pip install python-evtx
+File này tạo ra để:
+    1. Lọc các kênh rò rỉ nhãn ra khỏi nội dung nhật ký
+    2. Đọc tệp EVTX thành danh sách sự kiện có cấu trúc
+    3. Tóm tắt cửa sổ thành văn bản cho mô hình đọc
+
+Ghi chú:
+    Chuan hoa log EVTX thanh van ban cho mo hinh doc.
+
+    Rang buoc cung: dau ra KHONG duoc chua bat ky manh nao cua duong dan hay ten tep.
+    Ly do o muc 5.1 ke hoach: moc tam thuong doc token ten tep dat 35,2% macro, gap
+    gan ba lan moc hop le manh nhat (13,1%). Neu ten tep lot vao day thi moi con so
+    phia sau deu vo nghia. Xem src/leak.py va tests/test_no_path_leak.py.
+
+    Phu thuoc: python-evtx (thuan Python, khong can trinh bien dich).
+        pip install python-evtx
 """
 import re
 import xml.etree.ElementTree as ET
@@ -37,6 +53,9 @@ RE_KHO_DU_LIEU = re.compile(r"(evtx-to-mitre-attack|mdecrevoisier)", re.I)
 DAU_XOA = "[da-xoa-ma-attck]"
 
 
+# ------------------------------------------------------------------------
+# 1. Lọc các kênh rò rỉ nhãn ra khỏi nội dung nhật ký
+# ------------------------------------------------------------------------
 def loc_ro_ri(s):
     """Xoa moi ma ATT&CK va chu thich RuleName khoi mot gia tri truoc khi dung."""
     s = str(s)
@@ -46,6 +65,9 @@ def loc_ro_ri(s):
     return RE_MA_ATTCK.sub(DAU_XOA, s)
 
 
+# ------------------------------------------------------------------------
+# 2. Đọc tệp EVTX thành danh sách sự kiện có cấu trúc
+# ------------------------------------------------------------------------
 def _mo_evtx():
     try:
         from Evtx.Evtx import Evtx
@@ -135,6 +157,9 @@ def doc_su_kien(duong_dan, gioi_han=SU_KIEN_TOI_DA):
     return ra
 
 
+# ------------------------------------------------------------------------
+# 3. Tóm tắt cửa sổ thành văn bản cho mô hình đọc
+# ------------------------------------------------------------------------
 def tom_tat(su_kien, ky_tu_toi_da=KY_TU_TOI_DA):
     """Dung ban tom tat van ban tu danh sach su kien."""
     if not su_kien:

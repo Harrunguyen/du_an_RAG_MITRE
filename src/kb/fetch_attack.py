@@ -1,8 +1,23 @@
-"""Tai ban ATT&CK STIX da ghim va doi chieu sha256.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-    python -m src.kb.fetch_attack
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-File 55 MB nam trong data/ nen khong vao git; script nay la cach tai lai.
+File này tạo ra để:
+    1. Tải bản ATT&CK STIX đã ghim
+    2. Đối chiếu sha256 để bảo đảm đúng phiên bản
+
+Ghi chú:
+    Tai ban ATT&CK STIX da ghim va doi chieu sha256.
+
+        python -m src.kb.fetch_attack
+
+    File 55 MB nam trong data/ nen khong vao git; script nay la cach tai lai.
 """
 import sys
 import urllib.request

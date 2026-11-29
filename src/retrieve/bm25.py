@@ -1,7 +1,22 @@
-"""Truy xuat theo BM25. Tu viet, khong them phu thuoc.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-BM25 la mot ham xep hang dua tren tan suat tu: tu hiem ma xuat hien trong ca
-truy van lan tai lieu thi cong diem nhieu, tai lieu dai bi phat bot.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
+
+File này tạo ra để:
+    1. Tách từ và loại bỏ các từ quá phổ biến
+    2. Cài đặt BM25 và xếp hạng toàn bộ kho theo một truy vấn
+
+Ghi chú:
+    Truy xuat theo BM25. Tu viet, khong them phu thuoc.
+
+    BM25 la mot ham xep hang dua tren tan suat tu: tu hiem ma xuat hien trong ca
+    truy van lan tai lieu thi cong diem nhieu, tai lieu dai bi phat bot.
 """
 import math
 import re
@@ -23,10 +38,16 @@ K1 = 1.5
 B = 0.75
 
 
+# ------------------------------------------------------------------------
+# 1. Tách từ và loại bỏ các từ quá phổ biến
+# ------------------------------------------------------------------------
 def tach_tu(s):
     return [t for t in RE_TOKEN.findall(str(s).lower()) if t not in DUNG_TU]
 
 
+# ------------------------------------------------------------------------
+# 2. Cài đặt BM25 và xếp hạng toàn bộ kho theo một truy vấn
+# ------------------------------------------------------------------------
 class BM25:
     def __init__(self, tai_lieu):
         """tai_lieu: danh sach chuoi van ban."""

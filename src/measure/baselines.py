@@ -1,18 +1,34 @@
-"""Cac moc tam thuong tren bo EVTX (muc 5.1 ke hoach).
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Muc dich: biet mot cach doan ngu ngoc dat bao nhieu, de con so cua he thong co
-cho ma so sanh. Nguong dat cua de tai duoc dinh nghia tu day.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Hai loai moc, phai doc tach bach:
-  - moc HOP LE: chi dung dac trung co that trong log (Event ID, Channel,
-    Provider). He thong phai vuot han loai nay moi co y nghia.
-  - moc KHONG HOP LE: dung thong tin le ra khong duoc thay (token ten tep, ma
-    ATT&CK lo trong noi dung). Chung do do RO RI cua bo du lieu, khong phai do
-    do kho cua bai toan. Cao la tin xau.
+File này tạo ra để:
+    1. Đo sáu đường cơ sở tầm thường trên bộ EVTX
+    2. Phân biệt năng lực của hệ thống với độ dễ của bộ dữ liệu
+    3. Đo riêng đường cơ sở rò rỉ theo tên tệp
 
-Cach do: 1-NN leave-one-out voi do tuong tu Jaccard tren tap dac trung. Bao cao
-ca micro (theo cua so) va macro (trung binh theo Technique). MACRO LA CON SO
-CHINH vi phan bo lop lech.
+Ghi chú:
+    Cac moc tam thuong tren bo EVTX (muc 5.1 ke hoach).
+
+    Muc dich: biet mot cach doan ngu ngoc dat bao nhieu, de con so cua he thong co
+    cho ma so sanh. Nguong dat cua de tai duoc dinh nghia tu day.
+
+    Hai loai moc, phai doc tach bach:
+      - moc HOP LE: chi dung dac trung co that trong log (Event ID, Channel,
+        Provider). He thong phai vuot han loai nay moi co y nghia.
+      - moc KHONG HOP LE: dung thong tin le ra khong duoc thay (token ten tep, ma
+        ATT&CK lo trong noi dung). Chung do do RO RI cua bo du lieu, khong phai do
+        do kho cua bai toan. Cao la tin xau.
+
+    Cach do: 1-NN leave-one-out voi do tuong tu Jaccard tren tap dac trung. Bao cao
+    ca micro (theo cua so) va macro (trung binh theo Technique). MACRO LA CON SO
+    CHINH vi phan bo lop lech.
 """
 import collections
 import csv

@@ -1,22 +1,37 @@
 # -*- coding: utf-8 -*-
-"""Do thu: tach Event ID thanh MOT KENH DOI SANH RIENG, hop nhat voi BM25.
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Van de can khac phuc: log noi "EventID=4688, 4778, 5142", doan tri thuc noi
-"Remote Services" - khong co tu nao trung, nen BM25 bat tay khong. Nhung kho
-tri thuc CO Event ID nam trong phan Phat hien (471/706 Technique). Van de la
-BM25 tron chung vao hang nghin tu van xuoi nen tin hieu bi chim.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Phep thu truoc (src/measure/trong_so.py) chi doi trong so TRONG CUNG mot tui tu
-nen khong the bac cau noi nay. Day la mot kenh khac han.
+File này tạo ra để:
+    1. Tách Event ID thành một kênh đối sánh riêng
+    2. Lọc giữ các mã hiếm rồi hợp nhất điểm với BM25
+    3. Đo hiệu quả của kênh này trên tập phát triển
 
-Trong so IDF la bat buoc: ID Sysmon "1" co mat o 269 Technique, "4688" o 106,
-nen khop vao do gan nhu vo nghia; khop "5142" moi co thong tin.
+Ghi chú:
+    Do thu: tach Event ID thanh MOT KENH DOI SANH RIENG, hop nhat voi BM25.
 
-Phep do nay KHONG goi LLM.
+    Van de can khac phuc: log noi "EventID=4688, 4778, 5142", doan tri thuc noi
+    "Remote Services" - khong co tu nao trung, nen BM25 bat tay khong. Nhung kho
+    tri thuc CO Event ID nam trong phan Phat hien (471/706 Technique). Van de la
+    BM25 tron chung vao hang nghin tu van xuoi nen tin hieu bi chim.
 
-    python -m src.measure.kenh_id
+    Phep thu truoc (src/measure/trong_so.py) chi doi trong so TRONG CUNG mot tui tu
+    nen khong the bac cau noi nay. Day la mot kenh khac han.
 
-KY LUAT: chi do tren tap dev. Y tuong nghi ra SAU khi mo Cong 2.
+    Trong so IDF la bat buoc: ID Sysmon "1" co mat o 269 Technique, "4688" o 106,
+    nen khop vao do gan nhu vo nghia; khop "5142" moi co thong tin.
+
+    Phep do nay KHONG goi LLM.
+
+        python -m src.measure.kenh_id
+
+    KY LUAT: chi do tren tap dev. Y tuong nghi ra SAU khi mo Cong 2.
 """
 import collections
 import csv

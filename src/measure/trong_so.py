@@ -1,17 +1,32 @@
 # -*- coding: utf-8 -*-
-"""Do thu: danh trong so khac nhau cho tung phan cua doan tri thuc ATT&CK.
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Ly do: doan tri thuc hien la MOT tui tu phang. Hon 1.000 ky tu van xuoi khai
-quat cua ATT&CK dang pha loang 400-1.500 ky tu tu vung log nam trong phan
-"Phat hien". Ngoai ra dong "Nen tang" liet ke gan nhu y het nhau giua cac
-Technique va chua dung tu "windows" - mot trong bon tu hut truy van da ghi
-nhan truoc day (event, security, microsoft, windows).
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Phep do nay KHONG goi LLM. Chi BM25, nen chay het vai giay.
+File này tạo ra để:
+    1. Thử các cách đánh trọng số cho từng phần của đoạn tri thức
+    2. Đo tác động lên hit@8 và hit@20 ở mức Technique cha
+    3. So từng biến thể với bản gốc bằng McNemar
 
-    python -m src.measure.trong_so
+Ghi chú:
+    Do thu: danh trong so khac nhau cho tung phan cua doan tri thuc ATT&CK.
 
-KY LUAT: chi do tren tap dev. Day la y tuong nghi ra SAU khi da mo Cong 2.
+    Ly do: doan tri thuc hien la MOT tui tu phang. Hon 1.000 ky tu van xuoi khai
+    quat cua ATT&CK dang pha loang 400-1.500 ky tu tu vung log nam trong phan
+    "Phat hien". Ngoai ra dong "Nen tang" liet ke gan nhu y het nhau giua cac
+    Technique va chua dung tu "windows" - mot trong bon tu hut truy van da ghi
+    nhan truoc day (event, security, microsoft, windows).
+
+    Phep do nay KHONG goi LLM. Chi BM25, nen chay het vai giay.
+
+        python -m src.measure.trong_so
+
+    KY LUAT: chi do tren tap dev. Day la y tuong nghi ra SAU khi da mo Cong 2.
 """
 import csv
 import io

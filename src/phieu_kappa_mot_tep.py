@@ -1,11 +1,26 @@
-"""Gop phieu gan nhan thanh MOT tep de dien, roi doc nguoc lai thanh CSV.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-    python -m src.phieu_kappa_mot_tep --luot 1 --tao     # tao tep de dien
-    python -m src.phieu_kappa_mot_tep --luot 1 --doc     # doc nguoc vao CSV
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Ly do ton tai: mo CSV trong Excel roi lat qua lat lai 50 tep van ban o thu muc
-khac la cach lam kho so, va de dien nham dong. Tep nay dat van ban cua so ngay
-tren o can dien.
+File này tạo ra để:
+    1. Gộp phiếu gán nhãn thành một tệp duy nhất để điền
+    2. Đọc ngược tệp đã điền thành bảng kết quả
+
+Ghi chú:
+    Gop phieu gan nhan thanh MOT tep de dien, roi doc nguoc lai thanh CSV.
+
+        python -m src.phieu_kappa_mot_tep --luot 1 --tao     # tao tep de dien
+        python -m src.phieu_kappa_mot_tep --luot 1 --doc     # doc nguoc vao CSV
+
+    Ly do ton tai: mo CSV trong Excel roi lat qua lat lai 50 tep van ban o thu muc
+    khac la cach lam kho so, va de dien nham dong. Tep nay dat van ban cua so ngay
+    tren o can dien.
 """
 import argparse
 import csv

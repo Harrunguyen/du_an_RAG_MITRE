@@ -1,16 +1,32 @@
-"""Chia lai tap dev/test cua bo EVTX, phan tang theo Technique.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-Chay mot lan, ngay 11/11/2026, TRUOC khi mo tap test lan nao. Ly do: tap dev cu
-chi co 31 cua so nen khoang tin cay rong toi +-17 diem, khong du de chinh sieu
-tham so.
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Hai rang buoc:
-  - moi Technique phai con it nhat MOT cua so trong tap test, vi macro la trung
-    binh theo Technique; Technique nao khong co mau test thi khong tinh duoc.
-  - seed co dinh, de chay lai ra dung tap do.
+File này tạo ra để:
+    1. Chia 266 cửa sổ thành tập phát triển và tập kiểm tra
+    2. Phân tầng theo Technique để mọi lớp đều có mặt trong tập kiểm tra
+    3. Ghi mã băm sha256 của tập kiểm tra để khoá lại
 
-    python -m src.chia_tap --xem       # chi xem truoc, khong ghi
-    python -m src.chia_tap --ghi       # ghi that
+Ghi chú:
+    Chia lai tap dev/test cua bo EVTX, phan tang theo Technique.
+
+    Chay mot lan, ngay 11/11/2026, TRUOC khi mo tap test lan nao. Ly do: tap dev cu
+    chi co 31 cua so nen khoang tin cay rong toi +-17 diem, khong du de chinh sieu
+    tham so.
+
+    Hai rang buoc:
+      - moi Technique phai con it nhat MOT cua so trong tap test, vi macro la trung
+        binh theo Technique; Technique nao khong co mau test thi khong tinh duoc.
+      - seed co dinh, de chay lai ra dung tap do.
+
+        python -m src.chia_tap --xem       # chi xem truoc, khong ghi
+        python -m src.chia_tap --ghi       # ghi that
 """
 import argparse
 import collections

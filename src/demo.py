@@ -1,17 +1,33 @@
-"""Demo phat lai vet: chay mot cua so qua tron pipeline va in tung buoc.
+# -*- coding: utf-8 -*-
+"""
+Dự án công nghệ thông tin
+Trường Đại học Tôn Đức Thắng
 
-    python -m src.demo evtx-0007              # mot cua so trong bo danh gia
-    python -m src.demo evtx-0007 --so-sanh    # chay CA A va B20 canh nhau
-    python -m src.demo --liet-ke              # xem co nhung cua so nao
-    python -m src.demo --tep "C:\\tmp\\abc.evtx"   # mot tep .evtx bat ky
-    python -m src.demo --dan                  # dan van ban log tu ban phim
-    python -m src.demo --bat-may 10           # bat log Security 10 phut gan nhat
+Được làm ra với:
+    Nguyễn Thanh Phú - 52300238
+    Đặng Lâm Anh Vũ  - 52300270
+Giảng viên hướng dẫn: PGS.TS Trương Đình Tú
 
-Khong phai mo phong: moi con so in ra deu do chinh pipeline sinh ra tai cho.
+File này tạo ra để:
+    1. Chạy một cửa sổ qua trọn chuỗi xử lý và in ra từng bước
+    2. Phát lại vết đã lưu để demo không phải chờ mô hình
+    3. Cho phép dán nhật ký bất kỳ từ dòng lệnh
 
-Che do --so-sanh la phan dang trinh bay nhat: cung mot cua so log, tat RAG thi
-mo hinh tra loi theo tri nho, bat RAG thi no chi ra Technique kem dong log lam
-bang chung.
+Ghi chú:
+    Demo phat lai vet: chay mot cua so qua tron pipeline va in tung buoc.
+
+        python -m src.demo evtx-0007              # mot cua so trong bo danh gia
+        python -m src.demo evtx-0007 --so-sanh    # chay CA A va B20 canh nhau
+        python -m src.demo --liet-ke              # xem co nhung cua so nao
+        python -m src.demo --tep "C:\tmp\abc.evtx"   # mot tep .evtx bat ky
+        python -m src.demo --dan                  # dan van ban log tu ban phim
+        python -m src.demo --bat-may 10           # bat log Security 10 phut gan nhat
+
+    Khong phai mo phong: moi con so in ra deu do chinh pipeline sinh ra tai cho.
+
+    Che do --so-sanh la phan dang trinh bay nhat: cung mot cua so log, tat RAG thi
+    mo hinh tra loi theo tri nho, bat RAG thi no chi ra Technique kem dong log lam
+    bang chung.
 """
 import argparse
 import csv
