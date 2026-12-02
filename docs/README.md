@@ -1542,3 +1542,245 @@ Nhưng mức chặn vẫn là một hạn chế đáng ghi vì lý do khác: 960
 là cùng một mã 5145 lặp lại, nên 60 sự kiện lọt vào prompt gần như chỉ là bản sao
 của nhau. Điều này phù hợp với phép đo rằng nhóm cửa sổ trên 60 sự kiện có hit@20
 thấp nhất, 38,9%. Chưa chứng minh được quan hệ nhân quả từ một ca.
+
+### 29/11 — Mục 5.2.4 và đánh số lại bảng Chương 5
+
+Soạn Mục 5.2.4 "Tổng hợp các chỉ số cải tiến đo được", gồm hai bảng:
+- Bảng 5.3: bảy phép so sánh trong nội bộ đề tài, kèm kiểm định (2,16% → 29,19%
+  với p = 3,17e-12; Tactic 15,68% → 43,24% với p = 1,39e-8; mã không dùng được
+  3,2% → 0,0%; sụp về một mã 81,8% → 20,5%; kênh Event ID hit@8 44,9% → 50,8%
+  với p = 0,0074; mô hình 14b 9 đúng thêm / 0 sai thêm với p = 0,0039; văn bản
+  phát hiện 54,3% → 56,8% với p = 0,79 chưa đạt ý nghĩa).
+- Bảng 5.4: mười chỉ số báo cáo này đo mà công trình [1] không nêu. Đây là đối
+  chiếu về phạm vi đo, không phải về hiệu năng — không thể so điểm số vì đề tài
+  chưa từng chạy lại hệ thống của [1], và 94% Recall của họ với 29,19% của đề
+  tài đo hai thứ khác nhau (xem Mục 2.2.1).
+
+Lỗi tự gây ra và đã sửa: chèn Mục 5.2.4 vào trước Mục 5.3 làm số bảng Chương 5
+chạy sai thứ tự tài liệu (5.1, 5.2, 5.4, 5.5, 5.3). Đã đánh số lại: bảng mới
+thành 5.3 và 5.4, bảng "Các tính chất có giá trị ứng dụng" thành 5.5. Kiểm lại:
+25 bảng có chú thích, không trùng số, thứ tự khớp thứ tự tài liệu. Thân bài
+không tham chiếu bảng Chương 5 bằng số nên không có tham chiếu nào phải đổi.
+
+Tệp `Báo cáo cuối kỳ.docx` đang bị Word khoá nên không ghi được (PermissionError,
+không có byte nào bị ghi). Bản có Mục 5.2.4 xuất ra tên mới:
+`Báo cáo cuối kỳ (bản cập nhật 29-11).docx` — 554 đoạn, 26 bảng, đã bật
+updateFields để Word tự sinh lại mục lục. `Gửi GVHD/01 — Báo cáo cuối kỳ.docx`
+đã đồng bộ theo bản này.
+
+### 29/11 (tiếp) — Viết lại Mục 5.2.4 theo hướng đóng góp là phương pháp đo
+
+Bỏ bản 5.2.4 cũ (hai bảng: "chỉ số cải tiến" và "Cadet không nêu"). Lý do: đóng
+khung đóng góp bằng con số thì đề tài thua, vì 18,25% macro không đạt ngưỡng
+25,3%. Bản mới khẳng định đóng góp nằm ở quy trình đo, và con số là kết quả của
+việc áp dụng quy trình đó, không phải là đóng góp.
+
+Cấu trúc bản mới:
+- Lập luận: một con số độ chính xác tự nó không nói gì, vì nó phụ thuộc bốn
+  quyết định thường không được nêu — mức gộp nhãn, rò rỉ nhãn, đường cơ sở đối
+  chiếu, và ngưỡng đạt chọn trước hay sau khi thấy kết quả.
+- Nêu rõ giới hạn của khẳng định: đề tài KHÔNG phát minh các bước đo này; đăng
+  ký ngưỡng trước, chặn rò rỉ, đo đường cơ sở, bóc tách thành phần đều là thực
+  hành chuẩn. Đóng góp hẹp hơn: áp dụng chúng vào bài toán ánh xạ log sang
+  ATT&CK và công bố cả kết quả bất lợi.
+- Bảng 5.3 (mới): chín bước đo, mỗi bước gồm mục đích, kết quả trên đề tài, và
+  cột đối chiếu công trình [1] có nêu hay không. Bảng này gộp luôn nội dung của
+  bảng "Cadet không nêu" cũ nên bảng đó bị bỏ.
+- Đoạn riêng về lỗi định nghĩa hit@k do chính đề tài gây ra: 56,8%/79,0% tính
+  trên danh sách đã gộp Technique cùng cha, so với 53,1%/67,9% trên danh sách
+  thực đưa vào lời nhắc. Chênh 11 điểm ở k=20; 67,9% trùng khít trần của cấu
+  hình chính thức. Dạng sai sót không để lại dấu hiệu.
+- Bảng 5.4: bảy thay đổi đo được trong nội bộ đề tài, năm có ý nghĩa thống kê,
+  hai không đạt và được giữ lại đúng như đo được.
+- Ba khẳng định về phương pháp: đo trần truy xuất trước khi đầu tư vào khâu
+  sinh; tách lỗi theo khâu để biết sửa ở đâu; soát nhãn của cửa sổ bị dự đoán
+  sai để phân biệt lỗi hệ thống với lỗi nhãn.
+
+Sai sót tự phát hiện khi kiểm tham chiếu chéo: viết "ba trường hợp lệch nhãn
+trình bày ở Mục 4.4" — sai, 4.4 là phân rã lỗi, đúng phải là Mục 4.9.3. Đã sửa.
+Mục 2.2.1 kiểm lại là đúng.
+
+Kiểm lại tệp: 559 đoạn, 26 bảng, 25 bảng có chú thích, không trùng số, thứ tự
+bảng Chương 5 khớp thứ tự tài liệu (5.1 đến 5.5).
+
+Kiểm chồng chéo sau khi viết: Mục 5.2.2 ("Các phép đo bổ sung so với công trình
+[1]") và 5.2.3 ("Kỷ luật phương pháp") đã nói phần lớn nội dung Bảng 5.3 bằng
+văn xuôi. Không bỏ hai mục đó, vì mỗi mục có chi tiết bảng không chứa: 5.2.2 có
+quan hệ ngược về mật độ nhật ký (67,5% xuống 38,9%), ví dụ at.exe so với
+schtasks, evtx-0006, và mức Tactic 91,9%; 5.2.3 có khoá sha256, tệp đánh dấu mở
+tập kiểm tra, và việc lưu mã commit cùng mã băm cấu hình trong từng tệp kết quả.
+Thay vào đó đổi tiêu đề 5.2.4 thành "Tổng hợp: quy trình đo như một đóng góp" và
+thêm đoạn dẫn nhập nói rõ mục này không nêu nội dung mới mà gom 5.2.1 đến 5.2.3
+thành một bảng. Tệp sau cùng: 560 đoạn, 26 bảng.
+
+### 29/11 (tiếp) — Mục 5.2.5: những gì đề tài bổ sung cho hướng của [1]
+
+Phân vai để không trùng hai mục đã có: Mục 2.2.4 và Mục 5.2.2 nói về bổ sung
+PHƯƠNG PHÁP ĐO; Mục 5.2.5 mới nói về bổ sung HIỂU BIẾT BÀI TOÁN. Tiêu chí phân
+biệt là có dùng lại được ngay hay không — quy trình đo thì người khác phải tự áp
+dụng lại, còn tám phát hiện dưới đây là con số đã đo xong.
+
+Bảng 5.5 (mới), ba cột gồm phát hiện / con số / dùng lại được vào việc gì:
+trần truy xuất 62,2%; khoảng cách từ vựng at.exe so với schtasks với mã đúng xếp
+167/706; mức Tactic 43,24% và 91,9% có mặt trong ứng viên; ba nhãn sai trong bộ
+dữ liệu công khai (evtx-0006: nhãn T1047 nhưng "wmi" xuất hiện 0 lần trong 1023
+sự kiện, 960 sự kiện là EventID 5145); mật độ nhật ký 67,5% xuống 38,9% với
+Fisher p = 0,248; năm hướng cải tiến âm kèm p; bẫy đo hit@k trên nhãn phân cấp
+79,0% so với 67,9%; điểm dữ liệu đầu thấp phổ tài nguyên (7 tỉ tham số, CPU,
+15,25 GB RAM, không GPU).
+
+Ghi rõ giới hạn hiệu lực: tất cả đo trên một bộ dữ liệu, chỉ nhật ký Windows,
+185 cửa sổ, một mô hình, một phương pháp truy xuất; trong điều kiện của [1] thì
+là giả thuyết cần kiểm lại, không phải kết luận đã thiết lập.
+
+Bảng cũ "Các tính chất có giá trị ứng dụng" dồn từ 5.5 xuống 5.6. Kiểm lại: 26
+bảng có chú thích, không trùng số, thứ tự khớp thứ tự tài liệu; 567 đoạn, 27
+bảng; mọi tham chiếu "Mục x.y" trong báo cáo đều trỏ tới tiêu đề tồn tại.
+
+### 29/11 (tiếp) — Chuẩn hóa đánh số tiêu đề và cỡ chữ
+
+Triệu chứng: tiêu đề hiện số hai lần ("3.3.4 3.3.4.", "CHAPTER 3. Chương 3.").
+Chẩn đoán: styles.xml gắn w:numPr vào Heading1 đến Heading9 (cùng numId=1) nên
+Word tự sinh số, trong khi 82/88 tiêu đề đã có số gõ tay; bộ đếm tự động còn
+lệch với số gõ tay. Chọn hướng bỏ số tự động, giữ số gõ tay, vì mọi tham chiếu
+chéo trong báo cáo bám theo số gõ tay.
+
+Đã làm trên "Báo cáo cuối kỳ (bản cập nhật 29-11).docx", có sao lưu kèm so mã
+băm trước khi sửa:
+- Gỡ w:numPr khỏi 9 định nghĩa style Heading.
+- Gỡ w:numPr ở cấp đoạn trên 11 đoạn tiêu đề.
+- Cắt 9 liên kết w:pStyle trỏ ngược từ numbering.xml về Heading1-9. Không làm
+  bước này thì Word có thể gắn số lại khi áp dụng lại style.
+- docDefaults w:sz và w:szCs: 24 nửa-điểm thành 26, tức 12pt thành 13pt. Chỗ
+  12pt nằm ở nội dung bảng (style Normal không khai báo cỡ nên rơi về mặc định);
+  thân bài vốn đã 13pt vì style "Nội dung văn bản" tự đặt. Không có run nào bị
+  đặt cứng cỡ 12.
+- Dời w:updateFields từ vị trí 0 (sai lược đồ, do lần chèn bằng regex trước đó)
+  về đứng trước w:hdrShapeDefaults.
+
+Kiểm tra sau khi sửa: 1077 đoạn và 27 bảng không đổi; chữ toàn văn không đổi;
+0 đoạn và 0 style còn numPr; docDefaults 13pt; không còn run nào 12pt; chỉ một
+tiêu đề không bắt đầu bằng số là "Tài liệu tham khảo", đúng như mong đợi.
+
+### 30/11 — Sinh 5 hình cho báo cáo, và ba số liệu KHÔNG tái lập được
+
+Sinh 5 hình vào `Báo Cáo/Hình/`, PNG 300 DPI, DejaVu Serif (Liberation Serif
+thiếu dấu tiếng Việt), thang xám cộng gạch chéo để in trắng đen đọc được:
+Hình 3.1 kiến trúc, Hình 3.2 quy trình đo, Hình 4.1 phân rã lỗi, Hình 4.2 so
+sánh A với B′-20, Hình 4.3 đường cong hit@k. Mọi số trên hình tính trực tiếp từ
+`results/20261112-B20-evtx-test-s1.json`, không gõ tay.
+
+Tái lập ĐÚNG: A 2,16% và B20 29,19% micro mức cha, giống nhau cả 3 lượt; Tactic
+A 15,68% và B20 43,24%, tính lại từ kill_chain_phases của STIX 20.1; Tactic đúng
+có mặt trong 20 ứng viên 170/185 = 91,9%; trần truy xuất 115/185 = 62,2%; tỉ lệ
+chuyển đổi khâu sinh 54/115 = 47,0%; mất 37,8% ở truy xuất và 33,0% ở sinh.
+
+KHÔNG tái lập được, ba chỗ, cần sửa trong báo cáo:
+
+1. hit@k. Báo cáo viết "79,0% nếu gộp Technique cùng cha so với 67,9% trên danh
+   sách thực đưa vào lời nhắc, chênh 11 điểm ở k=20". Tính lại từ results:
+   tập phát triển thô 53,1% ở k=8 và 67,9% ở k=20; gộp cha 56,8% ở k=8 và 67,9%
+   ở k=20. Ở k=20 HAI CÁCH TÍNH BẰNG NHAU, và phải bằng nhau vì danh sách chỉ có
+   20 phần tử nên gộp rồi cắt 20 là lấy hết. Con số 79,0% không có trong results,
+   muốn có phải chạy lại chay_bm25 với pool lớn hơn 20. Ngoài ra 67,9% là trần
+   của TẬP PHÁT TRIỂN; trần của cấu hình chính thức trên tập kiểm tra là 62,2%.
+   Khác biệt thật chỉ nằm ở k=8: 53,1% so với 56,8%, chênh 3,7 điểm.
+
+2. Sụp về một mã, cấu hình B20. Báo cáo ghi 20,5%. Thực tế T1685.001 chiếm
+   37/185 = 20,0%, giống nhau cả ba lượt. Con số A 81,8% thì ĐÚNG, là trung bình
+   của 82,16 / 81,62 / 81,62.
+
+3. Mật độ nhật ký. Báo cáo ghi "67,5% ở nhóm một sự kiện xuống 38,9% ở nhóm trên
+   sáu mươi sự kiện". Tính lại theo tỉ lệ truy xuất đúng: 69,0% (20/29) ở nhóm
+   một sự kiện, 68,6% (48/70) nhóm 2-5, 59,3% (32/54) nhóm 6-20, 58,8% (10/17)
+   nhóm 21-60, 33,3% (5/15) nhóm trên 60. Đã thử nhiều cách chia nhóm và cả
+   thước đo độ chính xác cuối thay vì truy xuất, không cách nào ra 67,5%/38,9%.
+
+### 30/11 (tiếp) — ĐÍNH CHÍNH: ba "lỗi" hôm nay là tôi tính sai, báo cáo đúng
+
+Đã khôi phục báo cáo về nguyên trạng sau khi sửa nhầm. Cả ba chỗ tôi báo là sai
+đều tái lập được khi dùng ĐÚNG định nghĩa của báo cáo:
+
+1. Mật độ nhật ký 67,5% xuống 38,9%: ĐÚNG. Đo trên toàn bộ 266 cửa sổ (dev 81 +
+   test 185) với nhóm 1 / 2-3 / 4-10 / 11-60 / >60, cho đúng 67,5 / 68,4 / 64,6 /
+   62,0 / 38,9. Tôi đã sai vì đo trên 185 cửa sổ kiểm tra với cách chia nhóm khác.
+
+2. Sụp về một mã 20,5%: ĐÚNG. Đây là tỉ lệ cửa sổ CÓ CHỨA mã phổ biến nhất, tức
+   38/185 = 20,54%. Có 9 cửa sổ dự đoán nhiều hơn một mã nên con số này khác với
+   cách đếm theo pred[0] (37/185 = 20,0%) mà tôi đã dùng.
+
+3. hit@k 56,8% và 79,0%: ĐÚNG. Mục 3.8.1 định nghĩa rõ cách thứ hai là gộp
+   sub-technique cùng cha TRƯỚC KHI CẮT, tức lấy 20 Technique cha phân biệt đầu
+   tiên từ bảng xếp hạng sâu hơn. src/measure/retrieval.py lấy k_lay=50 rồi mới
+   gộp và cắt. Chạy lại `python3 -m src.measure.retrieval dev` cho hit@8 cha
+   56,8% và hit@20 cha 79,0%, khớp từng chữ số. Tôi sai vì chỉ gộp trong 20 ứng
+   viên đã cắt, nên tất nhiên ra bằng nhau ở k=20.
+
+Bài học: trước khi kết luận một số liệu trong báo cáo là sai, phải đọc định
+nghĩa của chính báo cáo và tìm hàm đo tương ứng trong src/, chứ không tự dựng
+lại phép đo từ results/ rồi so.
+
+### 30/11 (tiếp) — Chèn 5 hình vào báo cáo
+
+Chèn vào `Báo cáo cuối kỳ (bản cập nhật 29-11).docx`, có sao lưu trước:
+- Hình 3.1 Kiến trúc hệ thống, cuối Mục 3.1
+- Hình 3.2 Quy trình đo và các cổng kiểm soát, cuối Mục 3.12
+- Hình 4.1 Độ chính xác của hai cấu hình, cuối Mục 4.1
+- Hình 4.2 Phân rã lỗi theo khâu, trong Mục 4.4
+- Hình 4.3 Đường cong hit@k danh sách thô, trong Mục 4.4
+
+Ảnh đặt trong đoạn style "Hình ảnh", căn giữa, rộng 14 cm; chú thích đặt DƯỚI
+ảnh, style "Tên hình". Đổi tên tệp cho khớp thứ tự tài liệu: biểu đồ so sánh
+thành 4.1, phân rã lỗi thành 4.2. Thêm mục DANH MỤC HÌNH ngay sau DANH MỤC
+BẢNG, dùng trường TOC lọc theo style "Tên hình", và bật updateFields.
+
+Lỗi tự phát hiện và sửa: Hình 3.2 lần đầu rơi vào sau tiêu đề Chương 4 do mốc
+chèn tìm theo "4.1." thay vì theo tiêu đề chương; đã chuyển về trước tiêu đề
+Chương 4. Kiểm lại: 6 ảnh trong tài liệu (5 hình cộng logo trang bìa), 667 đoạn,
+27 bảng, 5 chú thích đúng thứ tự mục.
+
+### 30/11 (tiếp) — Dọn mã nguồn và hoàn tất tiêu đề chuẩn
+
+Phát hiện: hôm 29/11 chỉ sửa tiêu đề cho src/ và tests/ (36 tệp), bỏ sót 81 tệp
+còn lại. Quét lại toàn bộ: 117 tệp .py, 36 có tiêu đề chuẩn, 81 thiếu hoàn toàn,
+0 tệp sai cấu trúc một phần.
+
+Đã làm:
+- Thêm tiêu đề chuẩn cho 6 tệp __init__.py và tests/conftest.py. Các __init__.py
+  vốn rỗng nên phần "File này tạo ra để" ghi vai trò đánh dấu gói và nhóm mô-đun.
+- Xóa 74 kịch bản thăm dò ở thư mục gốc (01_ đến 80_) và 8 tệp .bak, tổng 685 KB,
+  theo yêu cầu. Trước khi xóa đã kiểm: không tệp nào được báo cáo cuối kỳ nhắc
+  tên, không tệp nào xuất hiện trong docs/README.md, không bị configs/ tham
+  chiếu. Chỉ có một tham chiếu duy nhất là câu ghi chú trong
+  src/phieu_soat_nhan.py nhắc 64_tao_phieu_gan_nhan.py; đã sửa câu đó thành
+  "kịch bản tạo phiếu gán nhãn giai đoạn giữa kỳ" để không trỏ tới tệp đã xóa.
+
+Kết quả: còn 43 tệp .py, cả 43 đều có tiêu đề chuẩn, tất cả biên dịch được.
+Thư mục gốc không còn tệp .py hay .bak nào.
+
+CẦN LÀM BẰNG TAY: commit và đẩy thay đổi này lên git.
+
+### 30/11 (tiếp) — Sửa lỗi Danh mục bảng và Danh mục hình trống
+
+Triệu chứng: cả hai danh mục hiện "No table of contents entries found." dù tài
+liệu có 26 đoạn style "Tên bảng" và 5 đoạn style "Tên hình".
+
+Nguyên nhân: trường mục lục viết dấu phân cách bằng CHẤM PHẨY
+    TOC \h \z \t "Tên bảng;1"
+trong khi word/settings.xml khai báo w:listSeparator = "," (và
+w:decimalSymbol = "."). Word không tách được chuỗi thành cặp tên style và cấp
+nên coi như không có style nào khớp. Lỗi này có từ hôm 29/11, khi dựng lại
+trường mục lục sau sự cố xoá nhầm.
+
+Đã sửa: đổi dấu chấm phẩy thành dấu phẩy ở cả hai trường, có sao lưu trước.
+    TOC \h \z \t "Tên bảng,1"
+    TOC \h \z \t "Tên hình,1"
+Lưu ý khi sửa: trường Danh mục hình đã được Word chuyển thành <w:fldSimple
+w:instr="..."> nên dấu nháy nằm trong thuộc tính và bị mã hoá thành &quot;.
+Cách thay thế theo chuỗi 'Tên bảng;1' -> 'Tên bảng,1' xử lý được cả hai dạng,
+còn cách khớp nguyên cụm có dấu nháy thì chỉ bắt được trường thứ nhất.
+
+Kiểm lại: không còn dấu ; trong trường danh mục, updateFields đã bật, 26 đoạn
+"Tên bảng" và 5 đoạn "Tên hình" nguyên vẹn, 667 đoạn, 27 bảng, 6 ảnh.
+
+CẦN LÀM BẰNG TAY: mở Word, Ctrl+A rồi F9, chọn cập nhật toàn bộ, rồi lưu.

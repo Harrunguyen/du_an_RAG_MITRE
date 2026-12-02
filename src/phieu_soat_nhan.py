@@ -31,7 +31,7 @@ Ghi chú:
     Neu biet dau la nhan cua bo du lieu, nguoi soat se nghieng ve no — "bo du lieu
     chac dung hon minh". Nen phieu chi hien HAI lua chon, thu tu xao ngau nhien, va
     khong noi cai nao tu dau. Dap an luu rieng o mot tep KHONG duoc mo truoc khi
-    soat xong. Cach nay lap lai dung chuan ma 64_tao_phieu_gan_nhan.py da dat ra o
+    soat xong. Cach nay lap lai dung chuan ma kich ban tao phieu gan nhan giai doan giua ky da dat ra o
     giai doan truoc.
 """
 import argparse
