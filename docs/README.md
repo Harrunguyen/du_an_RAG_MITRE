@@ -38,9 +38,8 @@ tuần 7 mở tập test (một lần duy nhất).
 2. Điền hai cột thời gian trong labels/apt29_steps.csv, hai người soát độc lập
 3. Chạy mốc tầm thường trên APT29, kèm mốc chỉ số thứ tự cửa sổ
 
-## Cập nhật 11/11/2026 — đề tài chỉ còn một người thực hiện
 
-Kế hoạch cuối kỳ đã viết lại cho một người. Bốn thay đổi:
+ Bốn thay đổi trong bản cuối cùng:
 
 1. **Bộ EVTX là bộ dữ liệu chính và bắt buộc.** APT29 chuyển thành tùy chọn,
    có điểm quyết định ở cuối tuần 8 (Cổng 3). Điều kiện để làm APT29: chương
